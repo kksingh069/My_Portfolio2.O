@@ -15,7 +15,7 @@ export const SITE = {
 
 export const SOCIALS = [
   { label: "GitHub",   href: "https://github.com/kksingh069" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/krishna-kant2/" },
   { label: "X / Twitter", href: "https://x.com/" },
   { label: "LeetCode", href: "https://leetcode.com/" },
 ];
