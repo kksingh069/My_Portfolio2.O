@@ -10,11 +10,11 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin, Observer);
 const LiquidEther = dynamic(() => import("./LiquidEther"), { ssr: false });
 
 const STATEMENT =
-  "I design, build and ship digital experiences that blend cinematic motion, immersive interaction and technical precision — from first sketch to production, every pixel intentional, every interaction purposeful.";
+  "I build and ship web applications end to end — clean, typed code, reliable APIs and fast, accessible interfaces. Design is my second language: it keeps everything I engineer simple to use and a pleasure to look at.";
 
 const FACTS = [
-  { k: "Currently", v: "Building immersive web" },
-  { k: "Focus", v: "WebGL · Motion · UI" },
+  { k: "Currently", v: "Building Tracewise — LLM observability" },
+  { k: "Focus", v: "Full-stack · AI apps · Clean UI" },
   { k: "Based in", v: `${SITE.location} — remote friendly` },
 ];
 
@@ -264,9 +264,9 @@ export default function AboutSection() {
         <span className="kks-eyebrow kks-about-eyebrow">(01) — About</span>
 
         <div ref={headRef} className="kks-about-headline">
-          <div className="kks-about-hl-line"><span className="kks-about-hl-inner">The person</span></div>
+          <div className="kks-about-hl-line"><span className="kks-about-hl-inner">The developer</span></div>
           <div className="kks-about-hl-line">
-            <span className="kks-about-hl-inner">behind the <em>pixels</em>.</span>
+            <span className="kks-about-hl-inner">behind the <em>code</em>.</span>
           </div>
         </div>
 
@@ -295,7 +295,7 @@ export default function AboutSection() {
             <path id="kksAboutCircle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
           </defs>
           <text>
-            <textPath href="#kksAboutCircle">Design ✦ Code ✦ Motion ✦ Design ✦ Code ✦ Motion ✦ </textPath>
+            <textPath href="#kksAboutCircle">Code ✦ Debug ✦ Deploy ✦ Code ✦ Debug ✦ Deploy ✦ </textPath>
           </text>
         </svg>
         <span className="kks-about-sticker-core">✦</span>

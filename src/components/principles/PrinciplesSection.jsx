@@ -104,7 +104,7 @@ export default function PrinciplesSection() {
             <span style={{ "--c": "#e5321c" }}><b>Signal</b>#E5321C</span>
             <span style={{ "--c": "#2b4bff" }}><b>Blue</b>#2B4BFF</span>
           </div>
-          <p className="kks-sw-quote">“Less, but better.”<span>— the rule I design by</span></p>
+          <p className="kks-sw-quote">“Less, but better.”<span>— the rule I build by</span></p>
         </div>
       </div>
     </section>

@@ -84,7 +84,7 @@ const fadeUp = (ready, delay) => ({
   transition: { delay, duration: 1, ease: EXPO },
 });
 
-const ROLES = ["Creative Development", "Frontend Engineering", "Motion & WebGL", "UI / UX"];
+const ROLES = ["Full-Stack Development", "Frontend Engineering", "APIs & Backend", "AI Apps", "UI / UX"];
 
 export default function HeroSection() {
   const ready = useSiteReady();
@@ -109,7 +109,7 @@ export default function HeroSection() {
         </motion.div>
         <motion.div className="kks-hero-meta-col" {...fadeUp(ready, 0.4)}>
           <span className="kks-hero-meta-k">Status</span>
-          <span className="kks-hero-status"><i />Open to collaborations</span>
+          <span className="kks-hero-status"><i />Open to remote roles</span>
         </motion.div>
       </div>
 
@@ -126,9 +126,9 @@ export default function HeroSection() {
           </h1>
 
           <motion.p className="kks-hero-lede" {...fadeUp(ready, 0.95)}>
-            A <em>creative developer</em> who designs and engineers immersive web
-            experiences — motion, 3D and interfaces that feel as good as they look.
-            I sit where taste meets code, so bold ideas ship as fast, memorable products.
+            A <em>software developer</em> who builds fast, scalable web apps — clean
+            code, solid APIs and smooth interfaces. With an eye for design, I turn
+            ideas into production-ready products people enjoy using.
           </motion.p>
 
           <motion.ul className="kks-hero-roles" {...fadeUp(ready, 1.08)}>

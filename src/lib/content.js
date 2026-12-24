@@ -6,7 +6,7 @@
 export const SITE = {
   name: "Krishna Kant Singh",
   initials: "KKS",
-  role: "Creative Developer",
+  role: "Software Developer",
   email: "kantkrishna542@gmail.com",
   location: "India",
   timezone: "Asia/Kolkata",
@@ -14,10 +14,10 @@ export const SITE = {
 };
 
 export const SOCIALS = [
-  { label: "GitHub",   href: "https://github.com/" },
+  { label: "GitHub",   href: "https://github.com/kksingh069" },
   { label: "LinkedIn", href: "https://www.linkedin.com/" },
   { label: "X / Twitter", href: "https://x.com/" },
-  { label: "Dribbble", href: "https://dribbble.com/" },
+  { label: "LeetCode", href: "https://leetcode.com/" },
 ];
 
 export const NAV = [
@@ -31,50 +31,50 @@ export const NAV = [
 /* ── Capabilities (Mondragon-style staggered list) ─────────── */
 export const CAPABILITIES = [
   {
-    title: "Creative Development",
-    note: "Ideas → shipped interactive products",
-    tags: ["Next.js", "React", "TypeScript"],
+    title: "Full-Stack Development",
+    note: "Ideas → production-ready web apps",
+    tags: ["Next.js", "React", "Node.js"],
     art: "orbit",
     indent: 0,
   },
   {
-    title: "WebGL & 3D",
-    note: "Shaders, particles, real-time scenes",
-    tags: ["Three.js", "R3F", "GLSL"],
+    title: "Frontend Engineering",
+    note: "Fast, typed, accessible interfaces",
+    tags: ["TypeScript", "Tailwind", "a11y"],
     art: "mesh",
     indent: 3,
   },
   {
-    title: "Motion Design",
-    note: "Scroll-driven stories that breathe",
-    tags: ["GSAP", "Framer Motion", "Lenis"],
+    title: "APIs & Backend",
+    note: "REST APIs, auth, SQL and databases",
+    tags: ["Express", "PostgreSQL", "MongoDB"],
     art: "wave",
     indent: 1,
   },
   {
-    title: "UI Engineering",
-    note: "Pixel-true, accessible interfaces",
-    tags: ["Tailwind", "Radix", "a11y"],
+    title: "AI & LLM Apps",
+    note: "Model fallbacks, tracing and cost control",
+    tags: ["LangGraph", "Gemini", "Groq"],
     art: "grid",
     indent: 4,
   },
   {
-    title: "Design Systems",
-    note: "Tokens, components, documentation",
-    tags: ["Figma", "Storybook", "shadcn"],
+    title: "Motion & 3D",
+    note: "Scroll animation, WebGL, real-time",
+    tags: ["GSAP", "Three.js", "Framer Motion"],
     art: "blocks",
     indent: 2,
   },
   {
-    title: "Performance",
-    note: "90+ Lighthouse, 60fps, small bundles",
-    tags: ["Core Web Vitals", "Edge", "SSR"],
+    title: "UI Design",
+    note: "A designer's eye for what I build",
+    tags: ["Figma", "Design systems", "UX"],
     art: "pulse",
     indent: 5,
   },
 ];
 
-/* ── Selected work (placeholder case studies — replace) ──────
+/* ── Selected work ─────────────────────────────────────────────
    Add a project = add one object here. Every field below shows up
    in the card AND in the glass drawer that opens when it's clicked.
 
@@ -85,107 +85,61 @@ export const CAPABILITIES = [
    ───────────────────────────────────────────────────────────── */
 export const PROJECTS = [
   {
-    id: "aether",
+    id: "tracewise",
     index: "01",
-    title: "Aether",
-    kind: "WebGL product launch",
+    title: "Tracewise",
+    kind: "LLM observability platform",
     year: "2026",
-    tags: ["Three.js", "GLSL", "GSAP"],
-    cover: "aether",
-    image: "",
-    role: "Creative development, WebGL",
-    duration: "8 weeks",
-    summary:
-      "A launch site for a concept audio product, built around a real-time 3D hero that reacts to sound and scroll. The goal: make people feel the product before they read a single spec.",
-    highlights: [
-      "Custom GLSL shader for the glowing core, tuned to stay at 60fps on mid-range phones",
-      "Scroll-scrubbed camera path choreographed with GSAP ScrollTrigger",
-      "Progressive loading — first paint under 1.5s, 3D streams in after",
-    ],
-    metrics: [
-      { value: "60", unit: "fps", label: "on mobile" },
-      { value: "1.4", unit: "s", label: "first paint" },
-      { value: "98", unit: "", label: "Lighthouse" },
-    ],
-    live: "",
-    code: "",
-  },
-  {
-    id: "monolith",
-    index: "02",
-    title: "Monolith",
-    kind: "Design system & docs",
-    year: "2025",
-    tags: ["React", "Storybook", "Tokens"],
-    cover: "monolith",
-    image: "",
-    role: "Design system lead",
-    duration: "4 months",
-    summary:
-      "A token-driven design system and documentation site that let a small team ship consistent UI across three products — one source of truth from Figma to code.",
-    highlights: [
-      "Design tokens synced from Figma to CSS variables automatically",
-      "40+ accessible React components with Storybook docs",
-      "Theming for light, dark and high-contrast out of the box",
-    ],
-    metrics: [
-      { value: "40", unit: "+", label: "components" },
-      { value: "3", unit: "", label: "products" },
-      { value: "AA", unit: "", label: "WCAG" },
-    ],
-    live: "",
-    code: "",
-  },
-  {
-    id: "pulse",
-    index: "03",
-    title: "Pulse",
-    kind: "Real-time analytics dashboard",
-    year: "2025",
-    tags: ["Next.js", "D3", "WebSockets"],
+    tags: ["Next.js", "Express", "PostgreSQL"],
     cover: "pulse",
     image: "",
-    role: "Frontend engineering, data viz",
-    duration: "10 weeks",
+    role: "Full-stack: design, API, database, SDK",
+    duration: "Built in phases, Dec 2026",
     summary:
-      "A live analytics dashboard that streams thousands of events per second into calm, readable charts — designed so the important change is the first thing you see.",
+      "Tracewise records every AI call an app makes — prompt, response, model, latency, tokens and cost — and shows every fallback between models, so teams can find slow calls and catch silent failures before users do.",
     highlights: [
-      "WebSocket stream batched into smooth 60fps chart updates",
-      "Custom D3 charts with animated transitions between states",
-      "Keyboard-first navigation and screen-reader friendly data tables",
+      "Zero-dependency JavaScript SDK that batches traces in the background, retries safely and masks emails, phone numbers and API keys before anything leaves the app",
+      "Dashboard built on PostgreSQL stored functions: p95 latency, error and fallback rates, cost per model, in the viewer's own time zone",
+      "Alerts on error rate, latency or cost to Slack/Discord, monthly budgets with 80% and 100% warnings",
+      "Prompt Lab: exact token counts, a shorter rewrite of any prompt, and a blind-scored test across models that picks the cheapest good answer",
+      "Evals with pass rules (valid JSON, word limits, AI judge) to catch a worse prompt before it ships",
+      "Teams with owner / member / viewer roles, single-use invite links and a full audit log",
+      "GitHub and Google sign-in (PKCE), database sessions, hashed API keys shown once, CSRF and SSRF protection",
     ],
     metrics: [
-      { value: "12k", unit: "", label: "events / s" },
-      { value: "<100", unit: "ms", label: "latency" },
-      { value: "6", unit: "", label: "chart types" },
+      { value: "80", unit: "", label: "API tests" },
+      { value: "8", unit: "", label: "SQL migrations" },
+      { value: "$0", unit: "", label: "to run" },
     ],
-    live: "",
-    code: "",
+    live: "https://tracewise-web.vercel.app",
+    code: "https://github.com/kksingh069/tracewise",
   },
   {
-    id: "drift",
-    index: "04",
-    title: "Drift",
-    kind: "Motion-led e-commerce",
-    year: "2024",
-    tags: ["Shopify", "GSAP", "Lenis"],
-    cover: "drift",
+    id: "career-os",
+    index: "02",
+    title: "Career OS",
+    kind: "AI career planning app",
+    year: "2026",
+    tags: ["Next.js", "LangGraph", "MongoDB"],
+    cover: "aether",
     image: "",
-    role: "Design & development",
-    duration: "6 weeks",
+    role: "Full-stack development, AI planning",
+    duration: "Side project, 2026",
     summary:
-      "A headless storefront where products float, tilt and settle as you scroll — motion used to guide the eye to what matters, not to decorate.",
+      "Career OS helps people turn a vague goal into a realistic plan: AI understands the goal and its constraints, warns when a plan is unrealistic, then creates editable roadmaps, tasks and routines — and reviews progress over time.",
     highlights: [
-      "Floating 3D product shards with CSS 3D transforms — no WebGL needed",
-      "Smooth inertial scrolling and page transitions between products",
-      "Headless Shopify checkout with instant cart updates",
+      "AI planning flow built with LangGraph: classify the goal, ask what's missing, then draft a plan the user approves",
+      "Model fallbacks across Gemini, Groq and local Ollama, so planning keeps working when one provider hits its limit",
+      "Every AI call traced in Tracewise: which model answered, each fallback, tokens and prompt version",
+      "Drag-and-drop roadmaps and tasks, progress charts and email reminders",
+      "Guided templates by domain plus a fully custom path for goals that fit no category",
     ],
     metrics: [
-      { value: "+32", unit: "%", label: "time on site" },
-      { value: "0.9", unit: "s", label: "LCP" },
-      { value: "4", unit: "", label: "weeks to launch" },
+      { value: "3", unit: "", label: "AI providers" },
+      { value: "2", unit: "", label: "planning paths" },
+      { value: "Live", unit: "", label: "on Vercel" },
     ],
-    live: "",
+    live: "https://career-os-beige-tau.vercel.app",
     code: "",
   },
 ];
@@ -194,38 +148,38 @@ export const PROJECTS = [
 export const PROCESS = [
   {
     no: "01",
-    title: "Discover",
-    body: "I start with the why — goals, audience, constraints. Research and references become a sharp creative direction.",
-    deliverables: ["Kick-off workshop", "Moodboards", "Tech audit"],
+    title: "Plan",
+    body: "I start with the why — goals, users, constraints. Requirements turn into a clear architecture and tech stack.",
+    deliverables: ["Requirements", "Architecture", "Tech audit"],
   },
   {
     no: "02",
-    title: "Design",
-    body: "Wireframes grow into high-fidelity screens and motion studies, so we feel the experience before we build it.",
-    deliverables: ["UI design", "Motion prototypes", "Design tokens"],
+    title: "Prototype",
+    body: "Quick wireframes and a working prototype, plus API contracts — so we can test the idea before writing the real thing.",
+    deliverables: ["Wireframes", "Prototype", "API contracts"],
   },
   {
     no: "03",
-    title: "Engineer",
-    body: "Clean, typed, component-driven code. Animation and WebGL tuned for 60fps on real devices, not just my laptop.",
-    deliverables: ["Next.js build", "CMS setup", "QA on devices"],
+    title: "Build",
+    body: "Clean, typed, component-driven code with tests. Front end, back end and data, tuned for real devices, not just my laptop.",
+    deliverables: ["Full-stack build", "Tests & CI", "QA on devices"],
   },
   {
     no: "04",
-    title: "Launch",
-    body: "SEO, analytics and performance budgets locked in. Then we ship — and I stay around to iterate.",
-    deliverables: ["Deployment", "Lighthouse 90+", "Handover docs"],
+    title: "Ship",
+    body: "Deployment, monitoring and performance budgets locked in. Then we ship — and I stay around to iterate.",
+    deliverables: ["Deployment", "Lighthouse 90+", "Docs & handover"],
   },
 ];
 
 /* ── Swiss "Principles" section ──────────────────────────── */
 export const PRINCIPLES = [
-  { no: "01", title: "Clarity first", body: "If it needs explaining, it needs redesigning. Hierarchy, contrast and rhythm do the talking." },
-  { no: "02", title: "Systems over screens", body: "Tokens, grids and components — so the hundredth page is as considered as the first." },
-  { no: "03", title: "Motion with meaning", body: "Every animation answers a question: where did that come from, where should I look next?" },
-  { no: "04", title: "Fast is a feature", body: "Beautiful is pointless at 4 seconds. Performance budgets are part of the design." },
+  { no: "01", title: "Readable code first", body: "Code is read far more than it's written. Clear names, small functions and types do the talking." },
+  { no: "02", title: "Systems over screens", body: "Components, APIs and tests — so the hundredth feature is as solid as the first." },
+  { no: "03", title: "Ship, then sharpen", body: "Working software beats perfect plans. Ship small, measure, then improve what matters." },
+  { no: "04", title: "Fast is a feature", body: "Beautiful is pointless at 4 seconds. Performance budgets are part of the build." },
 ];
 
 /* ── Toolkit marquee ───────────────────────────────────────── */
-export const TOOLKIT_A = ["Next.js", "React", "TypeScript", "GSAP", "Three.js", "GLSL", "Framer Motion"];
-export const TOOLKIT_B = ["Tailwind", "Node.js", "Figma", "Blender", "WebGL", "Lenis", "Vercel"];
+export const TOOLKIT_A = ["Next.js", "React", "TypeScript", "JavaScript", "Node.js", "Express", "PostgreSQL", "MongoDB"];
+export const TOOLKIT_B = ["Tailwind", "shadcn/ui", "LangGraph", "Gemini", "GSAP", "Three.js", "Figma", "Vercel"];

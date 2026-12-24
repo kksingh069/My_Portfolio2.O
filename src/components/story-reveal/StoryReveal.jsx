@@ -45,11 +45,11 @@ export default function StoryReveal() {
       <div className="kks-story-container">
 
         {/* Decorative Text */}
-        <div className="kks-story-label-top">Est. 2023 — Craft Index</div>
+        <div className="kks-story-label-top">Est. 2023 — Build Log</div>
         <div className="kks-story-label-bottom">Keep scrolling</div>
 
-        <div className="kks-story-title-left">Designed</div>
-        <div className="kks-story-title-right"><em>&amp;</em> Engineered</div>
+        <div className="kks-story-title-left">Engineered</div>
+        <div className="kks-story-title-right"><em>&amp;</em> Designed</div>
 
         {/* The panel that expands to full-screen */}
         <div className="kks-story-image-wrapper" data-header="dark">
@@ -59,9 +59,9 @@ export default function StoryReveal() {
             <span className="kks-story-blob kks-story-blob--c" />
             <div className="kks-story-grid" />
             <div className="kks-story-statement">
-              <span className="kks-story-mono">// where taste meets code</span>
-              <span className="kks-story-big">Craft <em>×</em> Code</span>
-              <span className="kks-story-mono kks-story-mono--right">60fps · a11y · pixel-true</span>
+              <span className="kks-story-mono">// where code meets craft</span>
+              <span className="kks-story-big">Code <em>×</em> Craft</span>
+              <span className="kks-story-mono kks-story-mono--right">clean · tested · 60fps</span>
             </div>
           </div>
         </div>

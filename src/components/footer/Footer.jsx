@@ -12,7 +12,7 @@ import "./footer.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const WORDS = ["iconic", "timeless", "bold", "yours"];
+const WORDS = ["scalable", "reliable", "fast", "yours"];
 
 function LocalTime() {
   const [time, setTime] = useState("");

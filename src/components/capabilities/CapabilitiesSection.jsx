@@ -84,8 +84,8 @@ export default function CapabilitiesSection() {
           <span className="kks-cap-title-clip"><span className="kks-cap-title-inner"><em>obsessed</em> with.</span></span>
         </h2>
         <p className="kks-cap-intro">
-          Half designer, half engineer. I sit where taste meets code — so nothing gets lost
-          in the handoff between a beautiful idea and a fast, working product.
+          Engineer first, with a designer's eye. I write clean, scalable code and still care
+          how it looks and feels — so you get a product that works great and looks great.
         </p>
       </header>
 

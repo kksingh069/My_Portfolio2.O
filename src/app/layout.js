@@ -17,18 +17,18 @@ import ScrollHUD from "@/components/fx/ScrollHUD";
 import EasterEgg from "@/components/fx/EasterEgg";
 
 export const metadata = {
-  title: "Krishna Kant Singh — Creative Developer",
+  title: "Krishna Kant Singh — Software Developer",
   description:
-    "Creative developer designing and engineering immersive web experiences — WebGL, motion design and pixel-true interfaces.",
+    "Software developer building fast, scalable web apps — clean code, solid APIs and polished interfaces.",
   openGraph: {
-    title: "Krishna Kant Singh — Creative Developer",
-    description: "WebGL, motion design and pixel-true interfaces. Selected work, process and contact.",
+    title: "Krishna Kant Singh — Software Developer",
+    description: "Full-stack web apps, APIs and polished interfaces. Selected work, process and contact.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Krishna Kant Singh — Creative Developer",
-    description: "WebGL, motion design and pixel-true interfaces.",
+    title: "Krishna Kant Singh — Software Developer",
+    description: "Full-stack web apps, APIs and polished interfaces.",
   },
 };
 
