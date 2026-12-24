@@ -107,7 +107,7 @@ export const PROJECTS = [
       "GitHub and Google sign-in (PKCE), database sessions, hashed API keys shown once, CSRF and SSRF protection",
     ],
     metrics: [
-      { value: "80", unit: "", label: "API tests" },
+      { value: "87", unit: "", label: "API tests" },
       { value: "8", unit: "", label: "SQL migrations" },
       { value: "$0", unit: "", label: "to run" },
     ],
