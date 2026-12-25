@@ -7,7 +7,7 @@ export const SITE = {
   name: "Krishna Kant Singh",
   initials: "KKS",
   role: "Software Developer",
-  email: "kantkrishna542@gmail.com",
+  email: "my.kk.works@gmail.com",
   location: "India",
   timezone: "Asia/Kolkata",
   available: true,
