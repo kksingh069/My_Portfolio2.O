@@ -3,23 +3,22 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { createBorderLight } from "./borderLight";
+import { createSoftLight } from "./softLight";
 import "./story-reveal.css";
 
 export default function StoryReveal() {
   const sectionRef = useRef(null);
   const lightRef = useRef(null);
+  const softRef = useRef(null);
 
   useLayoutEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const border = { shown: 0 }; // the scroll opens it, once the panel fills the screen
-    const [glow, ...lines] = lightRef.current.children;
-    const draw = createBorderLight(glow, lines);
-    let last = 0;
-    const tick = (time) => {
-      if (border.shown || last) draw(still ? 0 : time, border.shown); // and once more to clear it
-      last = border.shown;
-    };
+    const draw = createSoftLight(softRef.current, [...lightRef.current.children]);
+    let seen = false;
+    const view = new IntersectionObserver(([e]) => { seen = e.isIntersecting; });
+    view.observe(sectionRef.current);
+    const tick = (time) => { if (seen) draw(still ? 0 : time, border.shown); };
     gsap.ticker.add(tick);
 
     const ctx = gsap.context(() => {
@@ -54,7 +53,7 @@ export default function StoryReveal() {
 
     }, sectionRef);
 
-    return () => { gsap.ticker.remove(tick); ctx.revert(); };
+    return () => { gsap.ticker.remove(tick); view.disconnect(); ctx.revert(); };
   }, []);
 
   return (
@@ -71,9 +70,7 @@ export default function StoryReveal() {
         {/* The panel that expands to full-screen */}
         <div className="kks-story-image-wrapper" data-header="dark">
           <div className="kks-story-image kks-story-art" aria-hidden="true">
-            <span className="kks-story-blob kks-story-blob--a" />
-            <span className="kks-story-blob kks-story-blob--b" />
-            <span className="kks-story-blob kks-story-blob--c" />
+            <canvas ref={softRef} className="kks-story-soft" />
             <div className="kks-story-grid" />
             <div className="kks-story-statement">
               <span className="kks-story-mono">// where code meets craft</span>
@@ -82,7 +79,7 @@ export default function StoryReveal() {
             </div>
           </div>
           <div ref={lightRef} className="kks-story-light" aria-hidden="true">
-            <canvas /><canvas /><canvas /><canvas /><canvas />
+            <canvas /><canvas /><canvas /><canvas />
           </div>
         </div>
 

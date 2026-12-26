@@ -68,23 +68,9 @@
 .kks-story-art {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 110%, #1b2a8f 0%, #0a0a0a 60%);
+  background: #0a0a0a;
 }
-.kks-story-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.85;
-  mix-blend-mode: screen;
-}
-.kks-story-blob--a { width: 46vw; height: 46vw; left: -6vw; top: 10vh; background: #2b4bff; animation: kks-blob 14s ease-in-out infinite alternate; }
-.kks-story-blob--b { width: 34vw; height: 34vw; right: 4vw; top: -6vh; background: #ff5a36; animation: kks-blob 11s ease-in-out -3s infinite alternate-reverse; }
-.kks-story-blob--c { width: 28vw; height: 28vw; left: 40vw; bottom: -10vh; background: #7d93ff; animation: kks-blob 16s ease-in-out -6s infinite alternate; }
-@keyframes kks-blob {
-  0%   { transform: translate(0, 0) scale(1); }
-  50%  { transform: translate(6vw, -4vh) scale(1.15); }
-  100% { transform: translate(-4vw, 6vh) scale(0.9); }
-}
+.kks-story-soft { position: absolute; inset: 0; width: 100%; height: 100%; }
 .kks-story-grid {
   position: absolute;
   inset: 0;
@@ -149,14 +135,13 @@
   will-change: transform;
 }
 
-/* ── The light around the border, see borderLight.js ── */
+/* ── The light around the border, see softLight.js ── */
 .kks-story-light { position: absolute; inset: 0; pointer-events: none; }
 .kks-story-light canvas { position: absolute; display: block; }
-.kks-story-light canvas:nth-child(1) { inset: 0; width: 100%; height: 100%; }
-.kks-story-light canvas:nth-child(2) { left: 0; top: 0; width: 100%; height: 6px; }
-.kks-story-light canvas:nth-child(3) { right: 0; top: 0; width: 6px; height: 100%; }
-.kks-story-light canvas:nth-child(4) { left: 0; bottom: 0; width: 100%; height: 6px; }
-.kks-story-light canvas:nth-child(5) { left: 0; top: 0; width: 6px; height: 100%; }
+.kks-story-light canvas:nth-child(1) { left: 0; top: 0; width: 100%; height: 6px; }
+.kks-story-light canvas:nth-child(2) { right: 0; top: 0; width: 6px; height: 100%; }
+.kks-story-light canvas:nth-child(3) { left: 0; bottom: 0; width: 100%; height: 6px; }
+.kks-story-light canvas:nth-child(4) { left: 0; top: 0; width: 6px; height: 100%; }
 
 /* Responsive adjustments */
 @media (max-width: 900px) {

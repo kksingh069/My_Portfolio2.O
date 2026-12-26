@@ -26,23 +26,31 @@ function useSiteReady() {
   return ready;
 }
 
-/** One layer of the cable. The back one lies under the letters, the front one over them. */
-function Cable({ side, shape }) {
+/** One layer of the cable. The back one lies under the letters, the front one over them.
+    While it grows it is drawn through a mask; after that a plain picture takes over, which is lighter. */
+function Cable({ side, shape, drawn }) {
   const { line, frame: [x, y, w, h], front, height } = CABLE[shape];
   const id = `${side}-${shape}`;
+  const src = `/hero/cable-${shape}-${side}.webp`;
+  const box = { left: `calc(var(--u) * ${x})`, top: `calc(var(--u) * ${y})`, width: `calc(var(--u) * ${w})`, height: `calc(var(--u) * ${h})` };
   return (
-    <svg className={`kks-hero-cable kks-hero-cable--${side}`} viewBox={`0 0 100 ${height}`} aria-hidden="true">
-      <mask id={`draw-${id}`} maskUnits="userSpaceOnUse" x="-50" y="-50" width="250" height="350">
-        <path className="kks-hero-draw" d={line} pathLength="1000" />
-      </mask>
-      <clipPath id={`front-${id}`}>{front.map(([a, b, c, d]) => <rect key={a} x={a} y={b} width={c} height={d} />)}</clipPath>
-      <g className="kks-hero-masked" mask={`url(#draw-${id})`}>
-        <image href={`/hero/cable-${shape}-${side}.webp`} x={x} y={y} width={w} height={h} />
-      </g>
-      <g clipPath={side === "front" ? `url(#front-${id})` : undefined}>
-        <path className="kks-hero-light" d={line} pathLength="1000" />
-      </g>
-    </svg>
+    <>
+      <img className="kks-hero-photo" src={src} alt="" style={box} data-on={drawn || undefined} />
+      <svg className="kks-hero-cable" viewBox={`0 0 100 ${height}`} aria-hidden="true">
+        {!drawn && (
+          <>
+            <mask id={`draw-${id}`} maskUnits="userSpaceOnUse" x="-50" y="-50" width="250" height="350">
+              <path className="kks-hero-draw" d={line} pathLength="1000" />
+            </mask>
+            <image href={src} x={x} y={y} width={w} height={h} mask={`url(#draw-${id})`} />
+          </>
+        )}
+        <clipPath id={`front-${id}`}>{front.map(([a, b, c, d]) => <rect key={a} x={a} y={b} width={c} height={d} />)}</clipPath>
+        <g clipPath={side === "front" ? `url(#front-${id})` : undefined}>
+          <path className="kks-hero-light" d={line} pathLength="1000" />
+        </g>
+      </svg>
+    </>
   );
 }
 
@@ -50,6 +58,7 @@ export default function HeroSection() {
   const ready = useSiteReady();
   const root = useRef(null);
   const [shape, setShape] = useState("wide");
+  const [drawn, setDrawn] = useState(false);
   const [down, setDown] = useState(false);
   const [open, setOpen] = useState(false);
   const cards = useMemo(() => PROJECTS.slice(0, 3), []);
@@ -102,7 +111,7 @@ export default function HeroSection() {
         jump(tl, 0, 1.1, back);
       };
 
-      const finish = () => { all(".kks-hero-masked").forEach((g) => g.removeAttribute("mask")); };
+      const finish = () => setDrawn(true);
       if (still) {
         gsap.set([letters, ".kks-hero-button", ".kks-hero-late"], { opacity: 1 });
         finish();
@@ -117,18 +126,6 @@ export default function HeroSection() {
         .fromTo(".kks-hero-late", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: "power3.out" }, 2.3);
 
       idle = setInterval(() => { if (!document.hidden && scrollY < innerHeight / 2) lightRef.current(); }, 7000);
-
-      // Letters and cable slide a little against each other, so you feel the space between them.
-      const name = gsap.quickTo(".kks-hero-name", "x", { duration: 0.9, ease: "power3" });
-      const cable = gsap.quickTo(".kks-hero-cable", "x", { duration: 0.9, ease: "power3" });
-      const move = (e) => {
-        if (e.pointerType !== "mouse" || scrollY > innerHeight) return;
-        const at = e.clientX / innerWidth - 0.5;
-        name(at * -9);
-        cable(at * 7);
-      };
-      window.addEventListener("pointermove", move);
-      return () => window.removeEventListener("pointermove", move);
     }, root);
     return () => { clearInterval(idle); ctx.revert(); };
   }, [ready, shape]);
@@ -156,7 +153,7 @@ export default function HeroSection() {
   return (
     <section ref={root} className="kks-hero" data-shape={shape} data-parallax-exit="true" data-header="light">
       <div className="kks-hero-stage" style={{ "--h": CABLE[shape].height }}>
-        <Cable side="back" shape={shape} />
+        <Cable side="back" shape={shape} drawn={drawn} />
 
         <h1 className="kks-hero-name" aria-label={SITE.name}>
           {LINES[shape].map((line) => (
@@ -166,7 +163,7 @@ export default function HeroSection() {
           ))}
         </h1>
 
-        <Cable side="front" shape={shape} />
+        <Cable side="front" shape={shape} drawn={drawn} />
 
         <button
           type="button"
