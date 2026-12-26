@@ -391,10 +391,11 @@ export default function LiquidEther({
     // ── Main loop ──
     // Use -autoResumeDelay so auto-demo starts immediately without waiting
     let lastMouseT = -(p.current.autoResumeDelay + 1);
-    let lastT = 0, animId;
+    let lastT = 0, animId, seen = false;
 
     function loop(t) {
       animId = requestAnimationFrame(loop);
+      if (!seen) return; // off screen: 40 drawing passes a frame for nobody
       if (!vel) return; // FBOs not ready (e.g. second Strict Mode mount before resize fires)
       const dt = Math.min((t - lastT) * 0.001, 0.016666);
       lastT = t;
@@ -449,10 +450,13 @@ export default function LiquidEther({
       gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
     }
 
+    const view = new IntersectionObserver(([e]) => { seen = e.isIntersecting; });
+    view.observe(wrap);
     animId = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(animId);
+      view.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
       // Do NOT call loseContext() here — it permanently invalidates the canvas for the

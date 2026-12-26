@@ -165,9 +165,9 @@ export default function AboutSection() {
         cursorSize={55}
         isViscous
         viscous={30}
-        iterationsViscous={32}
-        iterationsPoisson={32}
-        resolution={0.5}
+        iterationsViscous={10}
+        iterationsPoisson={14}
+        resolution={0.35}
         isBounce={false}
         autoDemo
         autoSpeed={0.5}

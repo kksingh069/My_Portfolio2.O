@@ -60,7 +60,7 @@ export function createHeroScene(canvas, { still = false } = {}) {
   const { scene, camera } = stage;
 
   const weave = cloth();
-  const mat = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshLambertMaterial({ color: "#2342d6", map: weave }));
+  const mat = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshLambertMaterial({ color: "#3452d2", map: weave }));
   mat.rotation.x = -Math.PI / 2;
   mat.receiveShadow = true;
 
