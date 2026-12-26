@@ -45,6 +45,7 @@ export default function CableRun() {
     let tiles = [];
     let unit = 1;
     let stageAt = [0, 0];
+    let turn = [0, 1]; // between these heights the blue turns into the panel's colours
     let tip = 0;
 
     // All places are measured from the top of About, and from the left of the window.
@@ -107,6 +108,7 @@ export default function CableRun() {
         [w * 0.6, door - r * 7],
         [w * 0.6, door - r * 3.6],
       ];
+      turn = [list.bottom - r * 6, door - r * 6];
       rest = smooth(route);
       rest = rest.slice(rest.findIndex(([, y]) => y >= route[1][1] - 0.01));
       cutTiles(r);
@@ -135,7 +137,7 @@ export default function CableRun() {
           canvas.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
           canvas.hidden = true;
           l.box.append(canvas);
-          tiles.push({ canvas, x, y: l.top + y, w, h, ratio, from, to, moves, was: "" });
+          tiles.push({ canvas, x, y: l.top + y, w, h, ratio, from, to, moves, last: y + TILE >= l.section.offsetHeight, was: "" });
         }
       }
     };
@@ -173,7 +175,7 @@ export default function CableRun() {
         if (now === t.was) continue;
         t.was = now;
         t.canvas.hidden = empty;
-        if (!empty) drawTile(t, line, t.from - 2, t.to + 2, end, r);
+        if (!empty) drawTile(t, line, t.from - 2, t.to + 2, end, r, turn);
       }
     };
 

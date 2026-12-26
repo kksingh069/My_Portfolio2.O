@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
-import { ArrowUpRight, ArrowRight, X, GithubLogo } from "@phosphor-icons/react";
+import { ArrowUpRight, ArrowRight, X } from "@phosphor-icons/react";
 import WorkCover from "./WorkCover";
 import "./drawer.css";
 
@@ -24,12 +24,12 @@ const stagger = {
   show: { transition: { staggerChildren: 0.06, delayChildren: 0.25 } },
 };
 const rise = {
-  hidden: { y: 28, opacity: 0, filter: "blur(6px)" },
-  show: { y: 0, opacity: 1, filter: "blur(0px)", transition: { duration: 0.8, ease: EASE } },
+  hidden: { y: 20, opacity: 0 },
+  show: { y: 0, opacity: 1, transition: { duration: 0.8, ease: EASE } },
 };
 
 /**
- * ProjectDrawer — frosted-glass case-study panel that slides in from the right.
+ * ProjectDrawer — one quiet page about a project, that slides in from the right.
  * Opens over the page (portal to <body>, so the smooth-scroll transform
  * can't trap it), pauses page scrolling, closes on Esc / backdrop / ✕,
  * and lets you step to the next project without closing.
@@ -86,21 +86,14 @@ export default function ProjectDrawer({ projects, activeId, onClose, onChange })
             role="dialog"
             aria-modal="true"
             aria-label={`${project.title} — project details`}
-            initial={{ x: "105%", rotate: 2 }}
-            animate={{ x: 0, rotate: 0 }}
-            exit={{ x: "105%", rotate: 2, transition: { duration: 0.55, ease: [0.7, 0, 0.84, 0] } }}
+            initial={{ x: "105%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "105%", transition: { duration: 0.55, ease: [0.7, 0, 0.84, 0] } }}
             transition={{ duration: 0.9, ease: EASE }}
           >
-            <span className="kks-drawer-sheen" aria-hidden="true" />
-
-            <header className="kks-drawer-bar">
-              <span className="kks-drawer-crumb">
-                <b>{project.index}</b> / {String(projects.length).padStart(2, "0")} — Case study
-              </span>
-              <button ref={closeRef} type="button" className="kks-drawer-close" onClick={onClose} aria-label="Close project" data-cursor="Close">
-                <X size={18} weight="bold" />
-              </button>
-            </header>
+            <button ref={closeRef} type="button" className="kks-drawer-close" onClick={onClose} aria-label="Close project" data-cursor="Close">
+              <X size={20} />
+            </button>
 
             <div ref={panelRef} className="kks-drawer-scroll" data-lenis-prevent>
               <AnimatePresence mode="wait">
@@ -111,59 +104,32 @@ export default function ProjectDrawer({ projects, activeId, onClose, onChange })
                   animate="show"
                   exit={{ opacity: 0, y: -16, transition: { duration: 0.25 } }}
                 >
-                  <motion.div className="kks-drawer-media" variants={{
-                    hidden: { clipPath: "inset(100% 0% 0% 0% round 14px)" },
-                    show: { clipPath: "inset(0% 0% 0% 0% round 14px)", transition: { duration: 1.1, ease: EASE } },
-                  }}>
+                  <motion.p className="kks-drawer-name" variants={rise}>
+                    {project.title} <span>{project.kind}</span>
+                  </motion.p>
+                  <motion.h3 className="kks-drawer-idea" variants={rise}>{project.idea}</motion.h3>
+
+                  <motion.div className="kks-drawer-media" variants={rise}>
                     <ProjectMedia project={project} />
-                    <span className="kks-drawer-year">{project.year}</span>
                   </motion.div>
-
-                  <motion.p className="kks-drawer-kind" variants={rise}>{project.kind}</motion.p>
-                  <motion.h3 className="kks-drawer-title" variants={rise}>{project.title}</motion.h3>
-
-                  <motion.dl className="kks-drawer-meta" variants={rise}>
-                    <div><dt>Role</dt><dd>{project.role}</dd></div>
-                    <div><dt>Timeline</dt><dd>{project.duration}</dd></div>
-                    <div><dt>Year</dt><dd>{project.year}</dd></div>
-                  </motion.dl>
 
                   <motion.p className="kks-drawer-summary" variants={rise}>{project.summary}</motion.p>
-
-                  <motion.div className="kks-drawer-metrics" variants={rise}>
-                    {project.metrics?.map((m) => (
-                      <div key={m.label} className="kks-drawer-metric">
-                        <span className="kks-drawer-metric-v">{m.value}<small>{m.unit}</small></span>
-                        <span className="kks-drawer-metric-l">{m.label}</span>
-                      </div>
-                    ))}
-                  </motion.div>
-
-                  <motion.h4 className="kks-drawer-h" variants={rise}>Highlights</motion.h4>
-                  <ul className="kks-drawer-list">
-                    {project.highlights?.map((h, i) => (
-                      <motion.li key={i} variants={rise}>
-                        <span>{String(i + 1).padStart(2, "0")}</span>{h}
-                      </motion.li>
-                    ))}
-                  </ul>
-
-                  <motion.h4 className="kks-drawer-h" variants={rise}>Stack</motion.h4>
-                  <motion.ul className="kks-drawer-tags" variants={rise}>
-                    {project.tags.map((t) => <li key={t}>{t}</li>)}
+                  <motion.ul className="kks-drawer-list" variants={rise}>
+                    {project.highlights.map((h) => <li key={h}>{h}</li>)}
                   </motion.ul>
+                  <motion.p className="kks-drawer-made" variants={rise}>
+                    {project.role}. Made with {project.tags.join(", ")}, {project.year}.
+                  </motion.p>
 
-                  <motion.div className="kks-drawer-actions" variants={rise}>
-                    {project.live ? (
-                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="kks-drawer-btn kks-drawer-btn--solid">
-                        Visit live site <ArrowUpRight size={16} weight="bold" />
+                  <motion.div className="kks-drawer-links" variants={rise}>
+                    {project.live && (
+                      <a href={project.live} target="_blank" rel="noopener noreferrer">
+                        Visit live site <ArrowUpRight size={16} />
                       </a>
-                    ) : (
-                      <span className="kks-drawer-btn kks-drawer-btn--ghost is-soon">Live link coming soon</span>
                     )}
                     {project.code && (
-                      <a href={project.code} target="_blank" rel="noopener noreferrer" className="kks-drawer-btn kks-drawer-btn--ghost">
-                        <GithubLogo size={16} weight="bold" /> Source
+                      <a href={project.code} target="_blank" rel="noopener noreferrer">
+                        Source code <ArrowUpRight size={16} />
                       </a>
                     )}
                   </motion.div>
@@ -176,9 +142,9 @@ export default function ProjectDrawer({ projects, activeId, onClose, onChange })
                       onClick={() => onChange(next.id)}
                       data-cursor="Next"
                     >
-                      <span className="kks-drawer-next-k">Next project</span>
-                      <span className="kks-drawer-next-t">{next.title}</span>
-                      <span className="kks-drawer-next-orb"><ArrowRight size={18} weight="bold" /></span>
+                      <span>Next</span>
+                      {next.title}
+                      <ArrowRight size={26} />
                     </motion.button>
                   )}
                 </motion.div>
