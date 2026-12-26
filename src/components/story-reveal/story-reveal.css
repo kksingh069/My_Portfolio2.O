@@ -132,10 +132,10 @@
 /* ── The light around the border, see softLight.js ── */
 .kks-story-light { position: absolute; inset: 0; pointer-events: none; }
 .kks-story-light canvas { position: absolute; display: block; }
-.kks-story-light canvas:nth-child(1) { left: 0; top: 0; width: 100%; height: 6px; }
-.kks-story-light canvas:nth-child(2) { right: 0; top: 0; width: 6px; height: 100%; }
-.kks-story-light canvas:nth-child(3) { left: 0; bottom: 0; width: 100%; height: 6px; }
-.kks-story-light canvas:nth-child(4) { left: 0; top: 0; width: 6px; height: 100%; }
+.kks-story-light canvas:nth-child(1) { left: 0; top: 0; width: 100%; height: 2px; }
+.kks-story-light canvas:nth-child(2) { right: 0; top: 0; width: 2px; height: 100%; }
+.kks-story-light canvas:nth-child(3) { left: 0; bottom: 0; width: 100%; height: 2px; }
+.kks-story-light canvas:nth-child(4) { left: 0; top: 0; width: 2px; height: 100%; }
 
 /* The open panel is soft already: blurring it again under the header's glass only costs time */
 html[data-soft-ground] header * { backdrop-filter: none !important; }

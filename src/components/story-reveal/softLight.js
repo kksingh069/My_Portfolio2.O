@@ -108,7 +108,7 @@ export function createSoftLight(glow, lines) {
       }
       if (shown) {
         const light = strength(place[i], time, shown);
-        const a = Math.min(1, Math.exp(-edge[i] / (0.055 + 0.08 * light)) * light * 1.12);
+        const a = Math.min(1, Math.exp(-edge[i] / (0.015 + 0.022 * light)) * light * 1.12);
         colourAt(place[i] - turn, rgb);
         red += (rgb[0] - red) * a;
         green += (rgb[1] - green) * a;
