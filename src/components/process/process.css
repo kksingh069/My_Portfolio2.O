@@ -92,7 +92,7 @@
   border-left: 1px solid var(--kks-line-dark);
   overflow: hidden;
 }
-.kks-process-panel:nth-child(odd) { background: var(--kks-paper-2); }
+.kks-process-panel:nth-of-type(even) { background: var(--kks-paper-2); }
 
 .kks-pp-no {
   position: absolute;

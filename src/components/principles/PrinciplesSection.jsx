@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PRINCIPLES } from "@/lib/content";
+import { CableLayer } from "@/components/cable/CableRun";
 import "./principles.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -70,6 +71,7 @@ export default function PrinciplesSection() {
       <div className="kks-sw-circle" aria-hidden="true" />
       <span className="kks-sw-vertical" aria-hidden="true">Principles — Swiss edition — No. 04 — 2026</span>
 
+      <CableLayer />
       <div className="kks-sw-inner">
         <header className="kks-sw-head">
           <span className="kks-sw-label"><i />(04) Principles</span>

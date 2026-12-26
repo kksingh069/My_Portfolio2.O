@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CableLayer } from "@/components/cable/CableRun";
 import "./stats.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -103,6 +104,7 @@ export default function StatsSection() {
 
   return (
     <section ref={sectionRef} className="kks-stats-section" data-header="dark">
+      <CableLayer />
       <div className="kks-stats-inner">
 
         {/* ── Header ──────────────────────────────────────── */}

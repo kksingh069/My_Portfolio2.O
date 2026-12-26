@@ -26,14 +26,16 @@ export function smooth(points, steps) {
 const SHADOW = [[3.6, 0, 0.3, 0.02], [3, 0, 0.3, 0.03], ...[2.9, 2.65, 2.4, 2.15, 1.9, 1.65, 1.4].map((wide) => [wide, 0.62, 1.15, 0.062])]; // many thin layers: a soft edge
 const BODY = [[2, 0, "#4149cf"], [1.82, -0.06, "#3340d6"], [1.45, -0.2, "#3644ea"], [0.95, -0.36, "#3a49fb"]];
 
-// Before the dark panel the blue turns into the colours of the panel's own moving border.
+// On dark ground the blue turns into the colours of the Code × Craft panel's moving border.
 const LIGHTS = [[43, 75, 255], [138, 61, 255], [255, 46, 126], [255, 90, 54], [255, 176, 46]];
 // The same light as BODY: how much darker or lighter each layer is than the plain colour.
 const TONES = [-0.06, -0.2, 0, 0.16];
 
-/** The colour at height `y`, or null where the cable is still blue. `turn` = [where it starts, where it ends]. */
-function lightAt(y, [from, to]) {
-  const t = ((y - from) / (to - from)) * (LIGHTS.length - 1);
+/** The colour at height `y`, or null where the cable is blue. `stops` are [height, 0 (blue) to 1 (amber)]. */
+function lightAt(y, stops) {
+  const n = stops.findIndex(([at]) => at > y);
+  const [a, b] = n < 0 ? [stops.at(-1), stops.at(-1)] : [stops[Math.max(n - 1, 0)], stops[n]];
+  const t = (a[1] + (b[1] - a[1]) * (a === b ? 0 : (y - a[0]) / (b[0] - a[0]))) * (LIGHTS.length - 1);
   if (t <= 0) return null;
   const i = Math.min(Math.floor(t), LIGHTS.length - 2);
   return LIGHTS[i].map((v, k) => v + (LIGHTS[i + 1][k] - v) * Math.min(t - i, 1));
@@ -47,8 +49,9 @@ function stroke(c, points, wide, dx, dy) {
   c.stroke();
 }
 
-/** The plug at the end: a black grip and two steel pins. `turn` is the way it points. */
-function plug(c, [x, y], turn, r) {
+/** The plug at the end: a grip, black or on dark ground white, and two steel pins. `turn` is the way it points. */
+function plug(c, [x, y], turn, r, dark) {
+  const [collar, shine, grip, gleam, low] = dark ? ["#c9c8c2", "#ffffff", "#e4e3dd", "#ffffff", "#8b8a86"] : ["#26262a", "#55555c", "#1b1b1e", "#4c4c53", "#0a0a0a"];
   c.save();
   c.translate(x, y);
   c.rotate(turn);
@@ -62,7 +65,7 @@ function plug(c, [x, y], turn, r) {
     const g = c.createLinearGradient(0, -half, 0, half);
     g.addColorStop(0, b);
     g.addColorStop(0.35, a);
-    g.addColorStop(1, "#0a0a0a");
+    g.addColorStop(1, low);
     return g;
   };
   c.save();
@@ -77,13 +80,13 @@ function plug(c, [x, y], turn, r) {
     box(r * 2.6, r * 0.2, r * 1.5, r * 0.14, round("#c9ccd0", "#ffffff", r * 0.2));
     c.restore();
   }
-  box(-r * 1.1, r * 1.12, r * 1.5, r * 0.4, round("#26262a", "#55555c", r * 1.12));
-  box(0, r * 1.45, r * 2.8, r * 0.55, round("#1b1b1e", "#4c4c53", r * 1.45));
+  box(-r * 1.1, r * 1.12, r * 1.5, r * 0.4, round(collar, shine, r * 1.12));
+  box(0, r * 1.45, r * 2.8, r * 0.55, round(grip, gleam, r * 1.45));
   c.restore();
 }
 
-/** Draws the points `from` to `to` of the line in one tile. `end` is where the cable ends now, with its plug. `turn`: see lightAt. */
-export function drawTile({ canvas, x, y, w, h, ratio, last }, line, from, to, end, r, turn) {
+/** Draws the points `from` to `to` of the line in one tile. `end` is where the cable ends now, with its plug. `lights`: see lightAt. */
+export function drawTile({ canvas, x, y, w, h, ratio, overlap, dark }, line, from, to, end, r, lights) {
   const c = canvas.getContext("2d");
   c.setTransform(ratio, 0, 0, ratio, -x * ratio, -y * ratio);
   c.clearRect(x, y, w, h);
@@ -93,20 +96,20 @@ export function drawTile({ canvas, x, y, w, h, ratio, last }, line, from, to, en
     // Tiles overlap by one pixel, or a thin line shows between them. A see-through shadow must not lie there twice.
     c.save();
     c.beginPath();
-    c.rect(x, y, w, last ? h : h - 0.75);
+    c.rect(x, y, w - overlap[0], h - overlap[1]);
     c.clip();
     for (const [wide, dx, dy, dark] of SHADOW) {
       c.strokeStyle = `rgba(0,0,0,${dark})`;
       stroke(c, seen, wide * r, dx * r, dy * r);
     }
     c.restore();
-    const lit = y + h > turn[0];
+    const lit = lightAt(y, lights) || lightAt(y + h, lights);
     BODY.forEach(([wide, dy, blue], layer) => {
       c.strokeStyle = blue;
       if (lit) {
         const paint = c.createLinearGradient(0, y, 0, y + h);
         for (let i = 0; i <= 12; i++) {
-          const rgb = lightAt(y + (h * i) / 12, turn);
+          const rgb = lightAt(y + (h * i) / 12, lights);
           paint.addColorStop(i / 12, rgb ? toned(rgb, TONES[layer]) : blue);
         }
         c.strokeStyle = paint;
@@ -121,7 +124,7 @@ export function drawTile({ canvas, x, y, w, h, ratio, last }, line, from, to, en
       const steep = Math.abs(b[1] - a[1]) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1);
       const shine = Math.max(0, (steep - 0.3) / 0.7) ** 1.5;
       if (shine < 0.02) continue;
-      const rgb = lightAt(a[1], turn);
+      const rgb = lightAt(a[1], lights);
       const glint = rgb ? rgb.map((v) => Math.round(v + (255 - v) * 0.7)) : [186, 192, 255];
       for (const [wide, light] of [[0.52, 0.28], [0.22, 0.75]]) {
         c.strokeStyle = `rgba(${glint},${light * shine})`;
@@ -131,6 +134,6 @@ export function drawTile({ canvas, x, y, w, h, ratio, last }, line, from, to, en
   }
   if (end <= to && end > 3) {
     const [p, q] = [line[end - 3], line[end]];
-    plug(c, q, Math.atan2(q[1] - p[1], q[0] - p[0]), r);
+    plug(c, q, Math.atan2(q[1] - p[1], q[0] - p[0]), r, dark);
   }
 }

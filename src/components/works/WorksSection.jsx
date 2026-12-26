@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROJECTS } from "@/lib/content";
 import ProjectDrawer, { ProjectMedia } from "./ProjectDrawer";
+import { CableLayer } from "@/components/cable/CableRun";
 import "./works.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -126,6 +127,7 @@ export default function WorksSection() {
 
   return (
     <section ref={sectionRef} className="kks-works-section" id="work" data-header="dark">
+      <CableLayer />
       <span className="kks-crop kks-crop--tl" />
       <span className="kks-crop kks-crop--tr" />
 

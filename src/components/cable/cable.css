@@ -2,6 +2,10 @@
 .kks-cable { position: absolute; left: 50%; top: 0; z-index: 1; width: 100vw; height: 100%; margin-left: -50vw; pointer-events: none; }
 .kks-cable canvas { position: absolute; }
 .kks-about-section .kks-cable canvas { mix-blend-mode: normal; }
-@media (max-width: 900px), (max-aspect-ratio: 1/1) { .kks-cable { display: none; } }
-/* Where the cable runs, it takes the place of the thin blue ring */
-@media (min-width: 901px) and (min-aspect-ratio: 1/1) { .kks-about-arc { display: none; } }
+/* The process section moves sideways: there the cable lies on the whole track */
+.kks-process-track { position: relative; }
+.kks-process-track > .kks-cable { left: 0; width: 100%; margin: 0; }
+/* The words and cards lie on top of it */
+.kks-works-header, .kks-works-grid, .kks-process-intro { position: relative; z-index: 2; }
+/* It takes the place of the thin blue ring */
+.kks-about-arc { display: none; }

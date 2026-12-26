@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROCESS } from "@/lib/content";
+import { CableLayer } from "@/components/cable/CableRun";
 import "./process.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -100,6 +101,7 @@ export default function ProcessSection() {
       <div className="kks-process-progress"><div className="kks-process-progress-fill" /></div>
 
       <div ref={trackRef} className="kks-process-track">
+        <CableLayer />
         <div className="kks-process-intro">
           <span className="kks-eyebrow">(05) — Process</span>
           <h2 className="kks-process-title">
