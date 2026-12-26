@@ -61,8 +61,8 @@ export default function Starfield() {
       // Soft halo under the pointer
       if (ptr.on > 0.01) {
         const g = ctx.createRadialGradient(ptr.sx, ptr.sy, 0, ptr.sx, ptr.sy, R * 1.6);
-        g.addColorStop(0, `rgba(124, 201, 207, ${0.16 * ptr.on})`);
-        g.addColorStop(1, "rgba(124, 201, 207, 0)");
+        g.addColorStop(0, `rgba(125, 147, 255, ${0.16 * ptr.on})`);
+        g.addColorStop(1, "rgba(125, 147, 255, 0)");
         ctx.fillStyle = g;
         ctx.fillRect(ptr.sx - R * 1.6, ptr.sy - R * 1.6, R * 3.2, R * 3.2);
       }
@@ -91,7 +91,7 @@ export default function Starfield() {
             const b = near[j];
             const d = Math.hypot(a.px - b.px, a.py - b.py);
             if (d < LINK) {
-              ctx.strokeStyle = `rgba(238, 240, 238, ${Math.min(a.glow, b.glow) * (1 - d / LINK) * 0.55})`;
+              ctx.strokeStyle = `rgba(242, 241, 236, ${Math.min(a.glow, b.glow) * (1 - d / LINK) * 0.55})`;
               ctx.beginPath();
               ctx.moveTo(a.px, a.py);
               ctx.lineTo(b.px, b.py);
@@ -106,7 +106,7 @@ export default function Starfield() {
         const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * s.s + s.t));
         const a = Math.min(1, tw * (0.35 + s.z * 0.65) + s.glow);
         ctx.globalAlpha = a;
-        ctx.fillStyle = s.glow > 0.2 ? "#d8eeee" : s.z === 1 && s.r > 1 ? "#a5dbdd" : "#eef0ee";
+        ctx.fillStyle = s.glow > 0.2 ? "#cdd6ff" : s.z === 1 && s.r > 1 ? "#9db0ff" : "#f2f1ec";
         ctx.beginPath();
         ctx.arc(s.px, s.py, s.r * (0.6 + s.z * 0.6) * (1 + s.glow * 1.4), 0, Math.PI * 2);
         ctx.fill();

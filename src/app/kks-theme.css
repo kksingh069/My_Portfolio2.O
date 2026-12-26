@@ -7,12 +7,12 @@
   /* ink / paper / signal blue */
   --kks-ink: #0a0a0a;
   --kks-ink-2: #121212;
-  --kks-paper: #eef0ee;
-  --kks-paper-2: #e0e4e2;
-  --kks-blue: #1a7785;
-  --kks-blue-soft: #7cc9cf;
+  --kks-paper: #f2f1ec;
+  --kks-paper-2: #e8e6df;
+  --kks-blue: #2b4bff;
+  --kks-blue-soft: #7d93ff;
   --kks-line-dark: rgba(10, 10, 10, 0.12);
-  --kks-line-light: rgba(238, 240, 238, 0.12);
+  --kks-line-light: rgba(242, 241, 236, 0.12);
   --kks-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 

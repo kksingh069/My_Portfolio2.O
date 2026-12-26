@@ -160,7 +160,7 @@ export default function AboutSection() {
 
       {/* Navier-Stokes fluid simulation background */}
       <LiquidEther
-        colors={["#d2e9e8","#e4f1f0","#eef0ee"]}
+        colors={["#DCE4FF","#E9EEFF","#F2F1EC"]}
         mouseForce={20}
         cursorSize={55}
         isViscous
@@ -175,9 +175,9 @@ export default function AboutSection() {
         takeoverDuration={0.25}
         autoResumeDelay={3000}
         autoRampDuration={0.6}
-        color0="#d2e9e8"
-        color1="#e4f1f0"
-        color2="#eef0ee"
+        color0="#DCE4FF"
+        color1="#E9EEFF"
+        color2="#F2F1EC"
       />
 
       {/* Fine paper grid over the fluid */}
@@ -196,10 +196,10 @@ export default function AboutSection() {
       >
         <defs>
           <linearGradient id="arcGrad" x1="0" y1="0" x2="0" y2="900" gradientUnits="userSpaceOnUse">
-            <stop offset="0%"   stopColor="#17505c" />
-            <stop offset="35%"  stopColor="#1a7785" />
-            <stop offset="65%"  stopColor="#4fa7b1" />
-            <stop offset="100%" stopColor="#a5dbdd" />
+            <stop offset="0%"   stopColor="#1D3BE8" />
+            <stop offset="35%"  stopColor="#2B4BFF" />
+            <stop offset="65%"  stopColor="#5B78FF" />
+            <stop offset="100%" stopColor="#9DB0FF" />
           </linearGradient>
           <filter id="arcGlow" x="-40%" y="-10%" width="180%" height="120%">
             <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
@@ -210,8 +210,8 @@ export default function AboutSection() {
           </filter>
           <radialGradient id="arcTip">
             <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="45%" stopColor="#a5dbdd" />
-            <stop offset="100%" stopColor="#1a7785" stopOpacity="0" />
+            <stop offset="45%" stopColor="#9DB0FF" />
+            <stop offset="100%" stopColor="#2B4BFF" stopOpacity="0" />
           </radialGradient>
         </defs>
         {/* Thin guide ring — always visible, like a construction line */}

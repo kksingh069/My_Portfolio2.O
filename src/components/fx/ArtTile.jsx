@@ -15,13 +15,13 @@ export default function ArtTile({ kind, fit }) {
     case "orbit":
       return (
         <Svg par={par}>
-          <rect width="200" height="260" fill="#1a7785" />
+          <rect width="200" height="260" fill="#2b4bff" />
           {[90, 70, 50, 30].map((r, i) => (
-            <circle key={r} cx="100" cy="130" r={r} fill="none" stroke="#eef0ee" strokeOpacity={0.25 + i * 0.2} strokeWidth="1" />
+            <circle key={r} cx="100" cy="130" r={r} fill="none" stroke="#f2f1ec" strokeOpacity={0.25 + i * 0.2} strokeWidth="1" />
           ))}
-          <circle cx="170" cy="96" r="9" fill="#eef0ee" />
+          <circle cx="170" cy="96" r="9" fill="#f2f1ec" />
           <circle cx="100" cy="130" r="14" fill="#0a0a0a" />
-          <text x="14" y="244" fill="#eef0ee" fontFamily="monospace" fontSize="9" letterSpacing="2">CREATIVE/DEV</text>
+          <text x="14" y="244" fill="#f2f1ec" fontFamily="monospace" fontSize="9" letterSpacing="2">CREATIVE/DEV</text>
         </Svg>
       );
     case "mesh":
@@ -29,8 +29,8 @@ export default function ArtTile({ kind, fit }) {
         <Svg par={par}>
           <defs>
             <radialGradient id="artMesh" cx="30%" cy="30%" r="80%">
-              <stop offset="0%" stopColor="#f6d40c" />
-              <stop offset="45%" stopColor="#1a7785" />
+              <stop offset="0%" stopColor="#ff5a36" />
+              <stop offset="45%" stopColor="#7a2bff" />
               <stop offset="100%" stopColor="#0a0a0a" />
             </radialGradient>
           </defs>
@@ -44,13 +44,13 @@ export default function ArtTile({ kind, fit }) {
     case "wave":
       return (
         <Svg par={par}>
-          <rect width="200" height="260" fill="#eef0ee" />
+          <rect width="200" height="260" fill="#f2f1ec" />
           {Array.from({ length: 14 }, (_, i) => (
             <path
               key={i}
               d={`M-10 ${60 + i * 12} C40 ${30 + i * 12}, 80 ${100 + i * 12}, 120 ${60 + i * 12} S180 ${30 + i * 12}, 210 ${70 + i * 12}`}
               fill="none"
-              stroke={i === 7 ? "#1a7785" : "#0a0a0a"}
+              stroke={i === 7 ? "#2b4bff" : "#0a0a0a"}
               strokeWidth={i === 7 ? 3 : 1}
             />
           ))}
@@ -70,25 +70,25 @@ export default function ArtTile({ kind, fit }) {
                 width="24"
                 height="22"
                 rx="3"
-                fill={(c * 3 + r) % 7 === 0 ? "#1a7785" : "none"}
-                stroke="#eef0ee"
+                fill={(c * 3 + r) % 7 === 0 ? "#2b4bff" : "none"}
+                stroke="#f2f1ec"
                 strokeOpacity="0.25"
               />
             ))
           )}
-          <text x="14" y="250" fill="#eef0ee" fontFamily="monospace" fontSize="9" letterSpacing="2">8PX GRID</text>
+          <text x="14" y="250" fill="#f2f1ec" fontFamily="monospace" fontSize="9" letterSpacing="2">8PX GRID</text>
         </Svg>
       );
     case "blocks":
       return (
         <Svg par={par}>
-          <rect width="200" height="260" fill="#e0e4e2" />
+          <rect width="200" height="260" fill="#e8e6df" />
           <rect x="0" y="0" width="120" height="150" fill="#0a0a0a" />
-          <rect x="120" y="0" width="80" height="80" fill="#f6d40c" />
-          <rect x="120" y="80" width="80" height="70" fill="#eef0ee" />
-          <rect x="0" y="150" width="60" height="110" fill="#1a7785" />
+          <rect x="120" y="0" width="80" height="80" fill="#ff5a36" />
+          <rect x="120" y="80" width="80" height="70" fill="#f2f1ec" />
+          <rect x="0" y="150" width="60" height="110" fill="#2b4bff" />
           <circle cx="130" cy="205" r="38" fill="#0a0a0a" />
-          <text x="12" y="140" fill="#eef0ee" fontFamily="monospace" fontSize="9" letterSpacing="2">TOKENS</text>
+          <text x="12" y="140" fill="#f2f1ec" fontFamily="monospace" fontSize="9" letterSpacing="2">TOKENS</text>
         </Svg>
       );
     case "pulse":
@@ -99,13 +99,13 @@ export default function ArtTile({ kind, fit }) {
           <polyline
             points="0,170 30,170 42,120 54,200 66,90 80,170 120,170 132,140 144,170 200,170"
             fill="none"
-            stroke="#7cc9cf"
+            stroke="#5cff9d"
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          <text x="14" y="60" fill="#7cc9cf" fontFamily="monospace" fontSize="34" fontWeight="700">98</text>
-          <text x="14" y="78" fill="#7cc9cf" fillOpacity="0.6" fontFamily="monospace" fontSize="8" letterSpacing="2">LIGHTHOUSE</text>
-          <text x="14" y="244" fill="#7cc9cf" fontFamily="monospace" fontSize="9" letterSpacing="2">60 FPS</text>
+          <text x="14" y="60" fill="#5cff9d" fontFamily="monospace" fontSize="34" fontWeight="700">98</text>
+          <text x="14" y="78" fill="#5cff9d" fillOpacity="0.6" fontFamily="monospace" fontSize="8" letterSpacing="2">LIGHTHOUSE</text>
+          <text x="14" y="244" fill="#5cff9d" fontFamily="monospace" fontSize="9" letterSpacing="2">60 FPS</text>
         </Svg>
       );
   }

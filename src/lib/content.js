@@ -22,7 +22,6 @@ export const SOCIALS = [
 
 export const NAV = [
   { label: "About",   target: "#about" },
-  { label: "AI",      target: "#ai" },
   { label: "Work",    target: "#work" },
   { label: "Principles", target: "#principles" },
   { label: "Process", target: "#process" },

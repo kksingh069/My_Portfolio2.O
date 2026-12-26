@@ -11,7 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 const SECTIONS = [
   ["about", "01 / About"],
   ["capabilities", "02 / Capabilities"],
-  ["ai", "AI"],
   ["work", "03 / Work"],
   ["principles", "04 / Principles"],
   ["process", "05 / Process"],

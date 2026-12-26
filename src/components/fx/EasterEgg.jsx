@@ -6,7 +6,7 @@ import "./fx.css";
 
 /**
  * Easter eggs — "a site with nothing to discover feels built to be used once".
- *  • Press  G           → toggles the 12-column layout grid ("dev mode"), below the hero
+ *  • Press  G           → toggles the 12-column layout grid ("dev mode")
  *  • Type   k k s       → same, plus a toast
  *  • Open DevTools      → a hello message in the console
  */
@@ -16,8 +16,8 @@ export default function EasterEgg() {
 
   useEffect(() => {
     console.log(
-      "%c KKS %c Hey, curious dev 👋  Type “kks” to see the grid this site is built on.",
-      "background:#1a7785;color:#fff;font-weight:700;padding:4px 8px;border-radius:4px",
+      "%c KKS %c Hey, curious dev 👋  Press G (or type “kks”) to see the grid this site is built on.",
+      "background:#2b4bff;color:#fff;font-weight:700;padding:4px 8px;border-radius:4px",
       "color:#888;padding-left:6px"
     );
 
@@ -32,11 +32,11 @@ export default function EasterEgg() {
 
       if (buffer === "kks") {
         setGrid(true);
-        setToast("You found it — dev mode on. Below the hero, G toggles it.");
+        setToast("You found it — dev mode on. Press G to toggle.");
         buffer = "";
         return;
       }
-      if (k === "g" && scrollY > innerHeight * 0.8) { // in the hero, G is just a key
+      if (k === "g") {
         setGrid((g) => {
           setToast(!g ? "Grid on — 12 columns, 24px gutters." : "Grid off.");
           return !g;
