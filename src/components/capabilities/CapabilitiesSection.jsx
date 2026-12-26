@@ -23,7 +23,7 @@ export default function CapabilitiesSection() {
     const ctx = gsap.context(() => {
       // Title words rise from their masks
       gsap.from(".kks-cap-title-inner", {
-        yPercent: 110,
+        yPercent: 135,
         duration: 1.3,
         stagger: 0.12,
         ease: "power4.out",

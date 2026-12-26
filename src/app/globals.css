@@ -60,7 +60,7 @@
   --font-sans: var(--font-urbanist, var(--font-inter), ui-sans-serif, system-ui, sans-serif);
   --font-mono: var(--font-space-mono, ui-monospace, monospace);
   --font-serif: var(--font-playfair-display, ui-serif, Georgia, serif);
-  --font-display: var(--font-bebas-neue, var(--font-public-sans), ui-sans-serif, system-ui, sans-serif);
+  --font-display: var(--font-bebas-neue, ui-sans-serif, system-ui, sans-serif);
   --font-heading: var(--font-bebas-neue, var(--font-playfair-display));
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);

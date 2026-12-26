@@ -60,19 +60,15 @@
 
 /* ── Headline ─────────────────────────── */
 .kks-about-headline {
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
-  font-weight: 700;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
+  font-weight: 800;
   font-size: clamp(3.6rem, 8.4vw, 9.5rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
   color: var(--kks-ink);
   user-select: none;
 }
-.kks-about-headline em {
-  font-family: var(--font-playfair-display), serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.03em;
+.kks-about-headline em { font-style: normal;
   color: var(--kks-blue);
 }
 
@@ -80,7 +76,8 @@
 .kks-about-hl-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.14em;
 }
 .kks-about-hl-line + .kks-about-hl-line { padding-left: 1.1em; }
 .kks-about-hl-inner { display: inline-block; will-change: transform; }

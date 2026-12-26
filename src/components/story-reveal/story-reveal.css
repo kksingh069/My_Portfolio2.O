@@ -43,10 +43,10 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  font-family: var(--font-aeonik), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -0.05em;
   z-index: 5;
 }
 
@@ -57,10 +57,7 @@
 .kks-story-title-right {
   right: 4rem;
 }
-.kks-story-title-right em {
-  font-family: var(--font-playfair-display), serif;
-  font-style: italic;
-  font-weight: 400;
+.kks-story-title-right em { font-style: normal;
   color: var(--kks-blue);
 }
 
@@ -91,16 +88,13 @@
   color: #fff;
 }
 .kks-story-big {
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-weight: 800;
   font-size: clamp(3.5rem, 12vw, 13rem);
   letter-spacing: -0.06em;
   line-height: 0.85;
 }
-.kks-story-big em {
-  font-family: var(--font-playfair-display), serif;
-  font-style: italic;
-  font-weight: 400;
+.kks-story-big em { font-style: normal;
   color: var(--kks-blue-soft);
 }
 .kks-story-mono {

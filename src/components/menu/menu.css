@@ -68,12 +68,12 @@
 
 /* Menu item text */
 .kks-menu-text {
-  font-family: var(--font-bebas-neue), sans-serif;
-  font-size: clamp(4rem, 8vw, 9rem);
-  font-weight: 400;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
+  font-size: clamp(3.2rem, 6.4vw, 7.2rem);
+  font-weight: 800;
   color: #0a0a0a;
   line-height: 1;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.045em;
   text-transform: uppercase;
   position: relative;
   z-index: 3;
@@ -118,12 +118,12 @@
 .kks-marquee-segment {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-bebas-neue), sans-serif;
-  font-size: clamp(3rem, 6.5vw, 8rem);
-  font-weight: 400;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
+  font-size: clamp(2.6rem, 5.4vw, 6.6rem);
+  font-weight: 800;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.95);
-  letter-spacing: 0.04em;
+  letter-spacing: -0.045em;
   padding: 0 0.5rem;
   line-height: 1;
 }

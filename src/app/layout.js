@@ -1,4 +1,4 @@
-import { interTight, jetbrainsMono, instrumentSerif, inter, playfairDisplay, publicSans, bebasNeue, spaceMono, urbanist, archivoBlack, archivo, spaceGrotesk, albertSans, plusJakartaSans } from "@/lib/fonts";
+import { interTight, jetbrainsMono, instrumentSerif, inter, playfairDisplay, bebasNeue, spaceMono, urbanist, albertSans } from "@/lib/fonts";
 import "./globals.css";
 import "./kks-theme.css";
 import "../components/menu/menu.css";
@@ -41,7 +41,7 @@ export default function RootLayout({ children }) {
     <html
       suppressHydrationWarning
       lang="en"
-      className={`${interTight.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${inter.variable} ${playfairDisplay.variable} ${publicSans.variable} ${bebasNeue.variable} ${spaceMono.variable} ${urbanist.variable} ${archivoBlack.variable} ${archivo.variable} ${spaceGrotesk.variable} ${albertSans.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${interTight.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${inter.variable} ${playfairDisplay.variable} ${bebasNeue.variable} ${spaceMono.variable} ${urbanist.variable} ${albertSans.variable} h-full antialiased`}
     >
       <head>
         {/* Runs before paint: skip the loader instantly on repeat visits (no flash) */}

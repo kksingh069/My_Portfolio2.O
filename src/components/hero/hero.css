@@ -54,11 +54,11 @@
 :is(.kks-hero-say a, .kks-hero-card):focus-visible { outline: 3px solid var(--kks-blue); outline-offset: 4px; }
 
 /* The projects, thrown on the table */
-.kks-hero-card { position: absolute; top: calc(var(--u) * 29); width: calc(var(--u) * 13.5); padding: calc(var(--u) * 0.6) calc(var(--u) * 0.6) 0; background: #fff; color: var(--kks-ink); box-shadow: 0 1px 2px rgba(10, 10, 10, 0.2), 0 18px 32px -10px rgba(10, 10, 10, 0.45); text-decoration: none; visibility: hidden; cursor: none; }
+.kks-hero-card { position: absolute; top: calc(var(--u) * 27); width: calc(var(--u) * 13.5); padding: calc(var(--u) * 0.6) calc(var(--u) * 0.6) 0; background: #fff; color: var(--kks-ink); box-shadow: 0 1px 2px rgba(10, 10, 10, 0.2), 0 18px 32px -10px rgba(10, 10, 10, 0.45); text-decoration: none; visibility: hidden; cursor: none; }
 .kks-hero-card:nth-last-child(3) { left: calc(var(--u) * 53); }
-.kks-hero-card:nth-last-child(2) { left: calc(var(--u) * 67.5); top: calc(var(--u) * 32); }
+.kks-hero-card:nth-last-child(2) { left: calc(var(--u) * 67.5); top: calc(var(--u) * 29.5); }
 .kks-hero-card:nth-last-child(1) { left: calc(var(--u) * 82); }
-.kks-hero-card-art { position: relative; display: block; aspect-ratio: 1; overflow: hidden; }
+.kks-hero-card-art { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; }
 .kks-hero-card-art img { width: 100%; height: 100%; object-fit: cover; }
 .kks-hero-card-art .kks-cover-word { font-size: calc(var(--u) * 2.4); }
 .kks-hero-card b { display: block; padding: calc(var(--u) * 0.6) 0 calc(var(--u) * 0.75); font-size: calc(var(--u) * 1.35); letter-spacing: -0.02em; }

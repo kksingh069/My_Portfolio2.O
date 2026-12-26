@@ -47,16 +47,13 @@
 
 .kks-process-title {
   margin: 0;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
-  font-weight: 700;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
+  font-weight: 800;
   font-size: clamp(3rem, 6vw, 6.5rem);
   line-height: 0.95;
   letter-spacing: -0.045em;
 }
-.kks-process-title em {
-  font-family: var(--font-playfair-display), serif;
-  font-style: italic;
-  font-weight: 400;
+.kks-process-title em { font-style: normal;
   color: var(--kks-blue);
 }
 
@@ -101,7 +98,7 @@
   position: absolute;
   right: -4vw;
   bottom: -6vh;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-weight: 800;
   font-size: clamp(16rem, 30vw, 30rem);
   line-height: 0.8;
@@ -129,7 +126,7 @@
 }
 .kks-pp-title {
   margin: 1.4rem 0 1.2rem;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-weight: 800;
   font-size: clamp(3rem, 5.4vw, 6rem);
   letter-spacing: -0.05em;

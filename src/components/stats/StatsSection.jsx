@@ -33,7 +33,7 @@ export default function StatsSection() {
 
       // ── Headline clip reveal (each line slides up from mask) ──
       gsap.from(".kks-stats-hl-inner", {
-        yPercent: 108,
+        yPercent: 135,
         duration: 1.4,
         stagger: 0.14,
         ease: "power4.out",

@@ -76,7 +76,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-archivo), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-weight: 700;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
@@ -89,7 +89,7 @@
 .kks-sw-title {
   grid-column: 1 / span 8;
   margin: 0 0 5rem;
-  font-family: var(--font-archivo), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-weight: 800;
   font-size: clamp(4rem, 12.5vw, 13.5rem);
   line-height: 0.84;
@@ -97,7 +97,7 @@
   text-transform: lowercase;
 }
 .kks-sw-title b { color: var(--sw-red); }
-.kks-sw-hl { display: block; overflow: hidden; padding-bottom: 0.04em; }
+.kks-sw-hl { display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.16em; }
 .kks-sw-hl:nth-child(2) { padding-left: 2.2em; }
 .kks-sw-hl-inner { display: block; will-change: transform; }
 
@@ -125,7 +125,7 @@
 }
 .kks-sw-no {
   display: block;
-  font-family: var(--font-archivo), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-weight: 800;
   font-size: 3.4rem;
   line-height: 1;
@@ -135,7 +135,7 @@
 }
 .kks-sw-item-t {
   margin: 0 0 0.7rem;
-  font-family: var(--font-archivo), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-weight: 700;
   font-size: 1.25rem;
   letter-spacing: -0.02em;
@@ -161,7 +161,7 @@
 }
 .kks-sw-specimen { display: flex; align-items: flex-end; gap: 1rem; }
 .kks-sw-aa {
-  font-family: var(--font-archivo), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-weight: 800;
   font-size: clamp(4rem, 8vw, 7.5rem);
   line-height: 0.8;
@@ -193,13 +193,13 @@
 .kks-sw-swatches span:hover { height: 9.5rem; }
 .kks-sw-swatches span.is-light { color: var(--kks-ink); box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.15); }
 .kks-sw-swatches b {
-  font-family: var(--font-archivo), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-size: 0.85rem;
   letter-spacing: -0.01em;
 }
 .kks-sw-quote {
   margin: 0;
-  font-family: var(--font-archivo), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-weight: 700;
   font-size: 1.6rem;
   line-height: 1.05;

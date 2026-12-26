@@ -16,7 +16,7 @@
   position: absolute;
   right: -2rem;
   top: 4rem;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
   font-weight: 800;
   font-size: clamp(14rem, 34vw, 34rem);
   line-height: 0.8;
@@ -42,21 +42,17 @@
 }
 
 .kks-cap-title {
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
-  font-weight: 700;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
+  font-weight: 800;
   font-size: clamp(3rem, 7.4vw, 8rem);
   line-height: 0.92;
   letter-spacing: -0.045em;
   margin: 0;
 }
-.kks-cap-title em {
-  font-family: var(--font-playfair-display), serif;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: -0.02em;
+.kks-cap-title em { font-style: normal;
   color: var(--kks-blue);
 }
-.kks-cap-title-clip { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.kks-cap-title-clip { display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.14em; }
 .kks-cap-title-inner { display: block; will-change: transform; }
 
 .kks-cap-intro {
@@ -109,8 +105,8 @@
 
 .kks-cap-name {
   position: relative;
-  font-family: var(--font-archivo), sans-serif;
-  font-weight: 700;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
+  font-weight: 800;
   font-size: clamp(1.8rem, 4.2vw, 4.4rem);
   line-height: 1;
   letter-spacing: -0.02em;

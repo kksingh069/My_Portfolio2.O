@@ -90,7 +90,7 @@ export default function AboutSection() {
       // ── Headline: each line rises out of its own mask ──
       if (headRef.current) {
         gsap.from(headRef.current.querySelectorAll(".kks-about-hl-inner"), {
-          yPercent: 110,
+          yPercent: 135,
           stagger: 0.14,
           duration: 1.4,
           ease: "power4.out",

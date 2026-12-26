@@ -95,7 +95,7 @@ export default function Footer() {
 
       // Headline lines rise, staggered
       gsap.from(".kks-ft-hl-inner", {
-        yPercent: 115,
+        yPercent: 135,
         duration: 1.4,
         stagger: 0.12,
         ease: "power4.out",
