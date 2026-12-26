@@ -1,3 +1,4 @@
+import CableRun from "@/components/cable/CableRun";
 import HeroSection from "@/components/hero/HeroSection";
 import AboutSection from "@/components/about/AboutSection";
 import CapabilitiesSection from "@/components/capabilities/CapabilitiesSection";
@@ -28,6 +29,7 @@ export default function Home() {
         <ProcessSection />
         <StatsSection />
         <ToolkitMarquee />
+        <CableRun />
       </main>
       <Footer />
     </>

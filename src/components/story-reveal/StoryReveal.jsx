@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { createSoftLight } from "./softLight";
+import { CableLayer } from "@/components/cable/CableRun";
 import "./story-reveal.css";
 
 export default function StoryReveal() {
@@ -60,6 +61,7 @@ export default function StoryReveal() {
 
   return (
     <section ref={sectionRef} className="kks-story-section" data-no-fade data-header="light">
+      <CableLayer />
       <div className="kks-story-container">
 
         {/* Decorative Text */}

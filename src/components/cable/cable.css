@@ -1,0 +1,6 @@
+/* As wide as the window, also while its section is still narrower */
+.kks-cable { position: absolute; left: 50%; top: 0; z-index: 1; width: 100vw; height: 100%; margin-left: -50vw; pointer-events: none; }
+.kks-about-section .kks-cable { mix-blend-mode: normal; }
+@media (max-width: 900px), (max-aspect-ratio: 1/1) { .kks-cable { display: none; } }
+/* Where the cable runs, it takes the place of the thin blue ring */
+@media (min-width: 901px) and (min-aspect-ratio: 1/1) { .kks-about-arc { display: none; } }

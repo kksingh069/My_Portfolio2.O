@@ -1,0 +1,110 @@
+// Draws the cable on a 2D canvas, with the same light and colours as the rendered one in the hero.
+
+/** A smooth line through the points, as many short steps of about `step` pixels. */
+export function smooth(points, step = 8) {
+  const all = [points[0], ...points, points[points.length - 1]];
+  const out = [];
+  for (let i = 1; i < all.length - 2; i++) {
+    const [a, b, c, d] = [all[i - 1], all[i], all[i + 1], all[i + 2]];
+    const gap = (p, q) => Math.max(1e-3, Math.hypot(q[0] - p[0], q[1] - p[1]) ** 0.5);
+    const tb = gap(a, b);
+    const tc = tb + gap(b, c);
+    const td = tc + gap(c, d);
+    const n = Math.max(2, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / step));
+    const mix = (u, v, tu, tv, t) => [0, 1].map((k) => (u[k] * (tv - t) + v[k] * (t - tu)) / (tv - tu));
+    for (let k = 0; k < n; k++) {
+      const t = tb + ((tc - tb) * k) / n;
+      const [p, q, r] = [mix(a, b, 0, tb, t), mix(b, c, tb, tc, t), mix(c, d, tc, td, t)];
+      out.push(mix(mix(p, q, 0, tc, t), mix(q, r, tb, td, t), tb, tc, t));
+    }
+  }
+  return [...out, points[points.length - 1]];
+}
+
+// Widths and moves in parts of the cable's radius. Moved up a little, a narrower and brighter
+// stroke makes a flat line look round.
+const SHADOW = [[3.6, 0, 0.3, 0.02], [3, 0, 0.3, 0.03], ...[2.9, 2.65, 2.4, 2.15, 1.9, 1.65, 1.4].map((wide) => [wide, 0.62, 1.15, 0.062])]; // many thin layers: a soft edge
+const BODY = [[2, 0, "#4149cf"], [1.82, -0.06, "#3340d6"], [1.45, -0.2, "#3644ea"], [0.95, -0.36, "#3a49fb"]];
+
+function stroke(c, points, wide, dx, dy) {
+  c.beginPath();
+  points.forEach(([x, y], i) => (i ? c.lineTo(x + dx, y + dy) : c.moveTo(x + dx, y + dy)));
+  c.lineWidth = wide;
+  c.stroke();
+}
+
+/** The plug at the end: a black grip and two steel pins. `turn` is the way it points. */
+function plug(c, [x, y], turn, r) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(turn);
+  const box = (x0, half, long, round, fill) => {
+    c.fillStyle = fill;
+    c.beginPath();
+    c.roundRect(x0, -half, long, half * 2, round);
+    c.fill();
+  };
+  const round = (a, b, half) => {
+    const g = c.createLinearGradient(0, -half, 0, half);
+    g.addColorStop(0, b);
+    g.addColorStop(0.35, a);
+    g.addColorStop(1, "#0a0a0a");
+    return g;
+  };
+  c.save();
+  c.rotate(-turn);
+  c.translate(r * 0.6, r * 1.15);
+  c.rotate(turn);
+  for (const grow of [0.45, 0.33, 0.21, 0.09, -0.03, -0.15]) box(-r * (0.4 + grow), r * (1.4 + grow), r * (3 + grow * 2), r * (0.6 + grow), "rgba(0,0,0,0.06)");
+  c.restore();
+  for (const side of [-0.62, 0.62]) {
+    c.save();
+    c.translate(0, side * r);
+    box(r * 2.6, r * 0.2, r * 1.5, r * 0.14, round("#c9ccd0", "#ffffff", r * 0.2));
+    c.restore();
+  }
+  box(-r * 1.1, r * 1.12, r * 1.5, r * 0.4, round("#26262a", "#55555c", r * 1.12));
+  box(0, r * 1.45, r * 2.8, r * 0.55, round("#1b1b1e", "#4c4c53", r * 1.45));
+  c.restore();
+}
+
+/** Draws `points` in a canvas whose top left corner is at `top` of the same page. */
+export function drawCable(canvas, points, { top, r, end }) {
+  const c = canvas.getContext("2d");
+  const ratio = canvas.width / canvas.clientWidth;
+  c.setTransform(ratio, 0, 0, ratio, 0, 0);
+  c.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+  const room = r * 6;
+  const from = points.findIndex(([, y]) => y > top - room);
+  if (from < 0 || points.length < 3) return;
+  let to = points.length;
+  while (to > from && points[to - 1][1] > top + canvas.clientHeight + room) to--;
+  const seen = points.slice(Math.max(0, from - 1), to + 1);
+  if (seen.length < 2) return;
+  c.translate(0, -top);
+  c.lineJoin = c.lineCap = "round";
+  for (const [wide, dx, dy, dark] of SHADOW) {
+    c.strokeStyle = `rgba(0,0,0,${dark})`;
+    stroke(c, seen, wide * r, dx * r, dy * r);
+  }
+  for (const [wide, dy, colour] of BODY) {
+    c.strokeStyle = colour;
+    stroke(c, seen, wide * r, 0, dy * r);
+  }
+  // The shine is strong where the cable runs down the page, and gone where it runs across.
+  for (let i = 0; i + 4 < seen.length; i += 4) {
+    const part = seen.slice(i, i + 5);
+    const [a, b] = [part[0], part[4]];
+    const steep = Math.abs(b[1] - a[1]) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1);
+    if (steep < 0.35) continue;
+    c.lineCap = "butt";
+    for (const [wide, light] of [[0.52, 0.28], [0.22, 0.75]]) {
+      c.strokeStyle = `rgba(186,192,255,${light * steep * steep})`;
+      stroke(c, part, wide * r, -0.2 * r, -0.2 * r * (1 - steep));
+    }
+  }
+  if (end) {
+    const [p, q] = [points[points.length - 4] || points[0], points[points.length - 1]];
+    plug(c, q, Math.atan2(q[1] - p[1], q[0] - p[0]), r);
+  }
+}

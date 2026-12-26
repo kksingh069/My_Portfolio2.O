@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger, ScrollSmoother, ScrollToPlugin, Observer } from "gsap/all";
 import dynamic from "next/dynamic";
 import { SITE } from "@/lib/content";
+import { CableLayer } from "@/components/cable/CableRun";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin, Observer);
 
@@ -182,6 +183,8 @@ export default function AboutSection() {
 
       {/* Fine paper grid over the fluid */}
       <div className="kks-about-grid" aria-hidden="true" />
+
+      <CableLayer />
 
       <span className="kks-crop kks-crop--tr kks-about-crop" />
       <span className="kks-crop kks-crop--br kks-about-crop" />

@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CAPABILITIES } from "@/lib/content";
 import ArtTile from "@/components/fx/ArtTile";
+import { CableLayer } from "@/components/cable/CableRun";
 import "./capabilities.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -76,6 +77,8 @@ export default function CapabilitiesSection() {
       <span className="kks-crop kks-crop--tr" />
 
       <div className="kks-cap-ghost" aria-hidden="true">06</div>
+
+      <CableLayer />
 
       <header className="kks-cap-header">
         <span className="kks-eyebrow">(02) — Capabilities</span>
