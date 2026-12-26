@@ -1,11 +1,10 @@
 // One keyboard key, modelled in code: a real cap has a dished top, tapered sides,
-// a hollow underside and a cross-shaped stem. The hero and the AI section share it.
+// a hollow underside and a cross-shaped stem. It is the yellow K of the keyboard in the hero.
 import * as THREE from "three";
 
 const AROUND = 160; // points around the cap
-const CREAM = "#efe8d8";
-const INK = "#171613";
-const EMBER = "#e4572e";
+const YELLOW = "#f6cf0c";
+const INK = "#17191a";
 
 // Points of a rounded square. A higher `n` makes the corners tighter.
 function ring({ size, y, n, z = 0 }) {
@@ -65,7 +64,7 @@ function stem() {
   return new THREE.ExtrudeGeometry(shape, { depth: 0.72, bevelEnabled: false, curveSegments: 40 }).rotateX(-Math.PI / 2).translate(0, 0.12, 0);
 }
 
-// The print on the cap: a big letter, and "KK" small in the corner.
+// The print on the cap: a K in its corner.
 function printer() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1024;
@@ -73,22 +72,18 @@ function printer() {
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
   map.anisotropy = 8;
-  const family = `${getComputedStyle(document.documentElement).getPropertyValue("--font-inter-tight") || "Inter Tight"}, Arial, sans-serif`;
-  const print = (letter) => {
-    c.fillStyle = CREAM;
+  const font = `600 340px ${getComputedStyle(document.documentElement).getPropertyValue("--font-inter-tight") || "Inter Tight"}, Arial, sans-serif`;
+  const print = () => {
+    c.fillStyle = YELLOW;
     c.fillRect(0, 0, 1024, 1024);
-    c.textBaseline = "alphabetic";
     c.fillStyle = INK;
-    c.font = `700 ${letter.length > 1 ? 150 : 330}px ${family}`;
-    c.textAlign = "left";
-    c.fillText(letter, 270, 545);
-    c.fillStyle = EMBER;
-    c.font = `700 92px ${family}`;
-    c.textAlign = "right";
-    c.fillText("KK", 760, 745);
+    c.font = font;
+    c.fillText("K", 255, 525);
     map.needsUpdate = true;
   };
-  return { map, print, ready: document.fonts.load(`700 100px ${family}`, "K").catch(() => {}) };
+  print();
+  document.fonts.load(font, "K").then(print).catch(() => {}); // again, once the font is here
+  return map;
 }
 
 // Tiny speckles, like the moulded plastic of a real key.
@@ -100,9 +95,8 @@ const grain = (shader) => {
 };
 
 export function createKeycap() {
-  const { map, print, ready } = printer();
-  const cap = new THREE.MeshStandardMaterial({ map, roughness: 0.52 });
-  const plain = new THREE.MeshStandardMaterial({ color: CREAM, roughness: 0.7 });
+  const cap = new THREE.MeshStandardMaterial({ map: printer(), roughness: 0.52 });
+  const plain = new THREE.MeshStandardMaterial({ color: YELLOW, roughness: 0.7 });
   cap.onBeforeCompile = grain;
   plain.onBeforeCompile = grain;
 
@@ -113,9 +107,5 @@ export function createKeycap() {
     mesh.receiveShadow = true;
     group.add(mesh);
   }
-
-  let letter = "K";
-  print(letter);
-  ready.then(() => print(letter)); // again, once the font is here
-  return { group, prints: () => map.version, setLetter: (next) => { if (next !== letter) print((letter = next)); } };
+  return { group };
 }

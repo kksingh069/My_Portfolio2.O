@@ -10,9 +10,9 @@ export default function WorkCover({ kind, title }) {
         <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" className="kks-cover-svg">
           <defs>
             <radialGradient id="aetherG" cx="50%" cy="42%" r="60%">
-              <stop offset="0%" stopColor="#9fb2ff" />
-              <stop offset="35%" stopColor="#2b4bff" />
-              <stop offset="100%" stopColor="#060a24" />
+              <stop offset="0%" stopColor="#a5dbdd" />
+              <stop offset="35%" stopColor="#1a7785" />
+              <stop offset="100%" stopColor="#071d23" />
             </radialGradient>
           </defs>
           <rect width="800" height="1000" fill="url(#aetherG)" />
@@ -44,24 +44,24 @@ export default function WorkCover({ kind, title }) {
     return (
       <div className="kks-cover kks-cover--pulse">
         <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" className="kks-cover-svg">
-          <rect width="800" height="1000" fill="#0b1f15" />
+          <rect width="800" height="1000" fill="#0f2f37" />
           {Array.from({ length: 11 }, (_, i) => (
-            <line key={i} x1="0" x2="800" y1={100 + i * 80} y2={100 + i * 80} stroke="#5cff9d" strokeOpacity="0.08" />
+            <line key={i} x1="0" x2="800" y1={100 + i * 80} y2={100 + i * 80} stroke="#7cc9cf" strokeOpacity="0.08" />
           ))}
           {Array.from({ length: 16 }, (_, i) => {
             const h = 80 + ((i * 53) % 260);
-            return <rect key={i} x={60 + i * 44} y={820 - h} width="26" height={h} fill="#5cff9d" fillOpacity={0.15 + (i % 4) * 0.12} />;
+            return <rect key={i} x={60 + i * 44} y={820 - h} width="26" height={h} fill="#7cc9cf" fillOpacity={0.15 + (i % 4) * 0.12} />;
           })}
           <polyline
             className="kks-pulse-line"
             points="0,520 80,500 140,540 200,420 260,470 330,300 400,380 470,260 540,330 610,200 680,250 800,140"
             fill="none"
-            stroke="#5cff9d"
+            stroke="#7cc9cf"
             strokeWidth="5"
             strokeLinejoin="round"
           />
-          <text x="60" y="140" fill="#5cff9d" fontFamily="monospace" fontSize="96" fontWeight="700">p95</text>
-          <text x="64" y="180" fill="#5cff9d" fillOpacity="0.6" fontFamily="monospace" fontSize="22" letterSpacing="6">LATENCY, COST, FALLBACKS</text>
+          <text x="60" y="140" fill="#7cc9cf" fontFamily="monospace" fontSize="96" fontWeight="700">p95</text>
+          <text x="64" y="180" fill="#7cc9cf" fillOpacity="0.6" fontFamily="monospace" fontSize="22" letterSpacing="6">LATENCY, COST, FALLBACKS</text>
         </svg>
       </div>
     );

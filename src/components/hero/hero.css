@@ -1,104 +1,101 @@
 /* ═══════════════════════════════════════
-   Hero: one key on a blue desk mat, a name, a sentence
+   Hero: a desk seen from above, with four small pieces of text around the keyboard
    ═══════════════════════════════════════ */
 
 .kks-hero {
-  --cream: #f4eddc;
   position: relative;
+  container-type: size; /* the photo is measured against the hero: cqw, cqh */
   width: 100%;
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
-  /* a woven desk mat under a lamp */
-  background:
-    radial-gradient(75% 95% at 52% 34%, rgba(86, 116, 255, 0.5), rgba(86, 116, 255, 0) 70%),
-    radial-gradient(110% 120% at 55% 40%, rgba(2, 8, 70, 0) 45%, rgba(2, 8, 70, 0.62) 100%),
-    url("/hero/weave.png") 0 0 / 64px 64px,
-    #2340c4;
-  color: var(--cream);
+  background: #2a1d18;
+  color: #fff;
   font-family: var(--font-inter-tight), Arial, sans-serif;
 }
 
-/* heroScene.js knows these sizes */
-.kks-hero-key { position: absolute; left: 63%; top: 0; width: 76svh; height: 80svh; min-height: 448px; transform: translateX(-50%); }
-.kks-hero-key canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s; }
-.kks-hero-key canvas[data-ready] { opacity: 1; }
-.kks-hero-key canvas[data-lost] { display: none; }
-.kks-hero-key[data-state="picture"], .kks-hero-key:has(canvas[data-lost]) { background: url("/hero/key.webp") center / contain no-repeat; }
+/* The photo covers the hero. It is a box with the photo's own shape, so the outlines in keys.json fit it. */
+.kks-desk { position: absolute; inset: 0; overflow: hidden; }
+.kks-desk-photo {
+  --w: max(103cqw, 183cqh);
+  position: absolute;
+  left: calc((100cqw - var(--w)) * 0.35);
+  top: calc((100cqh - var(--w) * 9 / 16) * 0.5);
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+}
+.kks-desk-photo img { display: block; width: 100%; height: 100%; user-select: none; }
+.kks-desk-photo i { position: absolute; inset: 0; background: url("/hero/desk-wide-down.webp") 0 0 / 100% 100%; }
 
 .kks-hero-name {
   position: absolute;
   left: 3rem;
-  right: 3rem;
-  bottom: 1.6rem;
+  top: 4.9rem;
   margin: 0;
-  display: flex;
-  justify-content: space-between;
   font-weight: 700;
-  font-size: min(10.9vw, 30vh);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
+  font-size: min(7.7cqw, 17cqh);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: pre;
   pointer-events: none;
 }
-/* Each word rises out of its own mask. The padding keeps the g whole. */
-.kks-hero-name > span { overflow: hidden; padding: 0 0.04em 0.2em 0; margin-bottom: -0.2em; }
-.kks-hero-name > span > span { display: inline-block; }
+.kks-hero-name span { opacity: 0; }
+.kks-hero-name span[data-on] { opacity: 1; }
+
+/* The rest comes when the name is typed */
+.kks-hero-say, .kks-hero-hint, .kks-hero-new { opacity: 0; transition: opacity 0.9s; }
+.kks-hero[data-typed] :is(.kks-hero-say, .kks-hero-hint, .kks-hero-new) { opacity: 1; }
 
 .kks-hero-say {
   position: absolute;
   left: 3rem;
-  top: 50%;
-  width: 17.5rem;
-  margin-top: -6.5rem;
-  font-size: 1.32rem;
+  bottom: 2.6rem;
+  width: min(15.5rem, 17.5cqw);
+  font-size: clamp(1rem, 1.35cqw, 1.32rem);
   font-weight: 500;
-  line-height: 1.32;
-  letter-spacing: -0.012em;
+  line-height: 1.34;
+  letter-spacing: -0.01em;
 }
 .kks-hero-say p { margin: 0; }
-.kks-hero-say a {
-  display: inline-block;
-  margin-top: 1.3rem;
-  padding: 0.3rem 0;
-  border-bottom: 2px solid currentColor;
-  color: inherit;
+.kks-hero-say a { display: inline-block; margin-top: 1.1rem; padding: 0.3rem 0; border-bottom: 2px solid; color: inherit; text-decoration: none; cursor: none; }
+
+.kks-hero-hint { position: absolute; left: 3.2rem; top: calc(5.6rem + min(7.7cqw, 17cqh)); margin: 0; font-size: 1.05rem; font-weight: 500; pointer-events: none; }
+.kks-hero-hint--touch { display: none; }
+
+/* The newest project, like a photo left on the desk */
+.kks-hero-new {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.9rem;
+  width: clamp(9.5rem, 13cqw, 13rem);
+  padding: 0.45rem 0.45rem 0;
+  background: #fff;
+  color: #17191a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 26px -6px rgba(0, 0, 0, 0.6);
+  font-size: 0.92rem;
+  font-weight: 600;
   text-decoration: none;
   cursor: none;
+  rotate: 3deg;
+  transition: opacity 0.9s, rotate 0.4s var(--kks-ease-out);
 }
+.kks-hero-new:hover { rotate: 0deg; }
+.kks-hero-new img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.kks-hero-new span { display: block; padding: 0.5rem 0.1rem 0.6rem; }
+:is(.kks-hero-say a, .kks-hero-new):focus-visible { outline: 3px solid #f6d40c; outline-offset: 4px; }
 
-/* An invisible button over the key */
-.kks-hero-press {
-  position: absolute;
-  left: 63%;
-  top: 43%;
-  width: min(44vh, 34vw);
-  height: min(44vh, 34vw);
-  transform: translate(-50%, -50%);
-  border: 0;
-  border-radius: 24%;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: none;
-  touch-action: manipulation;
-}
-.kks-hero-press:focus-visible, .kks-hero-say a:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
-.kks-hero-hint { position: absolute; left: 128%; top: 46%; font-size: 1rem; font-weight: 500; white-space: nowrap; opacity: 0.85; }
-.kks-hero-hint--touch { display: none; }
-.kks-hero-key[data-state="picture"] + .kks-hero-press { display: none; }
 @media (pointer: coarse) {
   .kks-hero-hint--keys { display: none; }
-  .kks-hero-hint--touch { display: block; }
+  .kks-hero-hint--touch { display: inline; }
 }
 
-@media (max-width: 900px), (max-aspect-ratio: 1/1) {
-  .kks-hero-name { left: 1.25rem; right: 1.25rem; bottom: 1.4rem; flex-direction: column; font-size: min(21.5vw, 13svh); line-height: 0.88; }
-  .kks-hero-say { left: 1.25rem; top: auto; bottom: calc(min(21.5vw, 13svh) * 2.64 + 3.2rem); width: min(19rem, 74vw); margin: 0; font-size: 1.08rem; }
-  .kks-hero-say a { margin-top: 0.7rem; }
-  .kks-hero-key { left: 0; width: 100%; height: 56svh; min-height: 0; transform: none; mask-image: linear-gradient(#000 80%, transparent); }
-  .kks-hero-press { left: 0; top: 0; width: 100%; height: 52svh; transform: none; border-radius: 0; }
-  .kks-hero-hint { left: 0; right: 0; top: 5.4rem; text-align: center; }
+@media (max-aspect-ratio: 1/1) {
+  .kks-desk-photo { --w: max(104cqw, 58.5cqh); left: calc((100cqw - var(--w)) * 0.5); top: calc((100cqh - var(--w) * 16 / 9) * 0.5); aspect-ratio: 9 / 16; }
+  .kks-desk-photo i { background-image: url("/hero/desk-tall-down.webp"); }
+  .kks-hero-name { left: 1.25rem; right: 1.25rem; top: 5rem; font-size: min(17cqw, 10cqh); line-height: 0.92; white-space: pre-wrap; }
+  .kks-hero-hint { display: none; }
+  .kks-hero-say { left: 1.25rem; bottom: 1.8rem; width: min(17rem, 62cqw); font-size: 1.08rem; }
+  .kks-hero-new { display: none; }
 }
 
 /* ═══════════════════════════════════════

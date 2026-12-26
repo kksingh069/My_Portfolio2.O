@@ -100,9 +100,9 @@ export default function PrinciplesSection() {
           </div>
           <div className="kks-sw-swatches">
             <span style={{ "--c": "#0a0a0a" }}><b>Ink</b>#0A0A0A</span>
-            <span style={{ "--c": "#f4f3ef" }} className="is-light"><b>Paper</b>#F4F3EF</span>
-            <span style={{ "--c": "#e5321c" }}><b>Signal</b>#E5321C</span>
-            <span style={{ "--c": "#2b4bff" }}><b>Blue</b>#2B4BFF</span>
+            <span style={{ "--c": "#f0f2f0" }} className="is-light"><b>Paper</b>#F0F2F0</span>
+            <span style={{ "--c": "#1a7785" }}><b>Teal</b>#1A7785</span>
+            <span style={{ "--c": "#f6d40c" }} className="is-light"><b>Key</b>#F6D40C</span>
           </div>
           <p className="kks-sw-quote">“Less, but better.”<span>— the rule I build by</span></p>
         </div>

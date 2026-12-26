@@ -11,7 +11,7 @@ import { SITE } from "@/lib/content";
 const menuItems = [
   { id: "about",   target: "#about",   number: "01", label: "ABOUT",   marqueeText: "MY JOURNEY",     color: "#6b8f71", reverse: false },
   { id: "work",    target: "#work",    number: "02", label: "WORK",    marqueeText: "SELECTED WORKS", color: "#b07d4f", reverse: true },
-  { id: "process", target: "#process", number: "03", label: "PROCESS", marqueeText: "HOW I BUILD",    color: "#2b4bff", reverse: false },
+  { id: "process", target: "#process", number: "03", label: "PROCESS", marqueeText: "HOW I BUILD",    color: "#1a7785", reverse: false },
   { id: "contact", target: "#contact", number: "04", label: "CONTACT", marqueeText: "LET'S CONNECT",  color: "#5a7a9e", reverse: true },
 ];
 

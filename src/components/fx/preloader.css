@@ -6,9 +6,9 @@
 .kpl {
   --p: 0;                                   /* 0 → 1, written by JS every frame */
   --kpl-ink: #0a0a0a;
-  --kpl-paper: #f2f1ec;
-  --kpl-dim: rgba(242, 241, 236, 0.45);
-  --kpl-accent: #7d93ff;
+  --kpl-paper: #eef0ee;
+  --kpl-dim: rgba(238, 240, 238, 0.45);
+  --kpl-accent: #7cc9cf;
   position: fixed;
   inset: 0;
   z-index: 10000;
@@ -37,7 +37,7 @@ html.kks-seen .kpl { display: none; }
 .kpl-grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(90deg, rgba(242, 241, 236, 0.045) 1px, transparent 1px);
+  background-image: linear-gradient(90deg, rgba(238, 240, 238, 0.045) 1px, transparent 1px);
   background-size: calc(100vw / 12) 100%;
   pointer-events: none;
 }
@@ -71,7 +71,7 @@ html.kks-seen .kpl { display: none; }
 /* Outline waiting to be filled */
 .kpl-word--ghost {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 241, 236, 0.16);
+  -webkit-text-stroke: 1px rgba(238, 240, 238, 0.16);
 }
 /* Solid fill grows outward from the centre line as --p goes 0 → 1 */
 .kpl-word--fill { color: var(--kpl-paper); }
@@ -103,7 +103,7 @@ html.kks-seen .kpl { display: none; }
   margin: -5px 0 0 -5px;
   border-radius: 50%;
   background: var(--kpl-accent);
-  box-shadow: 0 0 0 4px rgba(125, 147, 255, 0.15), 0 0 24px rgba(125, 147, 255, 0.8);
+  box-shadow: 0 0 0 4px rgba(124, 201, 207, 0.15), 0 0 24px rgba(124, 201, 207, 0.8);
 }
 .kpl-count {
   position: absolute;

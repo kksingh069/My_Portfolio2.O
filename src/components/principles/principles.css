@@ -3,8 +3,8 @@
    ═══════════════════════════════════════ */
 
 .kks-sw-section {
-  --sw-red: #e5321c;
-  --sw-paper: #f4f3ef;
+  --sw-red: #1a7785;
+  --sw-paper: #f0f2f0;
   position: relative;
   width: 100%;
   background: var(--sw-paper);

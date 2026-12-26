@@ -1,4 +1,4 @@
-// The AI section's scene: the key from the hero, turning in a dark room, lit only by
+// The AI section's scene: the yellow key from the hero, turning in a dark room, lit only by
 // the light that runs around the edge of the screen.
 import * as THREE from "three";
 import { gsap } from "gsap";
@@ -19,6 +19,14 @@ const border = {
     }
     float dust(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
+    // The colours of the desk, once around: the yellow key, daylight, the teal keys, blue sky, daylight.
+    vec3 lights(float at) {
+      float s = fract(at) * 5.0;
+      float f = smoothstep(0.0, 1.0, fract(s));
+      vec3 key = vec3(1.0, 0.76, 0.12), day = vec3(0.78, 0.82, 0.8), teal = vec3(0.06, 0.6, 0.68), sky = vec3(0.16, 0.42, 0.95);
+      return s < 1.0 ? mix(key, day, f) : s < 2.0 ? mix(day, teal, f) : s < 3.0 ? mix(teal, sky, f) : s < 4.0 ? mix(sky, day, f) : mix(day, key, f);
+    }
+
     void main() {
       vec2 p = gl_FragCoord.xy;
       vec2 half_ = size * 0.5;
@@ -33,8 +41,8 @@ const border = {
       // 0 at the middle of the bottom, once around the screen to 1.
       float at = fract(atan(c.x / half_.x, -c.y / half_.y) / 6.2831853);
 
-      float light = 0.14 + 0.72 * near(at, time * 0.045, 0.15) + 0.5 * near(at, 0.55 + time * 0.031, 0.1);
-      light *= 0.86 + 0.14 * sin(at * 37.7 + time * 0.9);
+      float light = 0.42 + 0.6 * near(at, time * 0.045, 0.16) + 0.45 * near(at, 0.55 + time * 0.031, 0.12);
+      light *= 0.88 + 0.12 * sin(at * 37.7 + time * 0.9);
 
       // A press sends two lights from the bottom, one along each side, to the top.
       float run = pulse * 0.5;
@@ -43,9 +51,10 @@ const border = {
 
       float wide = unit * (0.05 + 0.075 * clamp(light, 0.0, 1.4));
       float haze = exp(-edge / wide) * light;
-      float line = exp(-edge / (unit * 0.006)) * light;
-      vec3 room = vec3(0.043, 0.036, 0.033);
-      vec3 colour = room + vec3(0.62, 0.15, 0.03) * haze + vec3(0.3, 0.13, 0.03) * haze * haze + vec3(1.0, 0.72, 0.42) * line;
+      float line = exp(-edge / (unit * 0.008)) * light;
+      vec3 room = vec3(0.047, 0.055, 0.059);
+      vec3 hue = lights(at + time * 0.02);
+      vec3 colour = room + hue * (haze * 0.42 + haze * haze * 0.25) + mix(hue, vec3(1.0), 0.45) * line;
       gl_FragColor = vec4(colour + (dust(p) - 0.5) / 170.0, 1.0);
     }`,
 };
@@ -71,9 +80,9 @@ export function createAiScene(glowCanvas, keyCanvas, pose) {
   glow.scene.add(back);
 
   const key = createKeycap();
-  const warm = new THREE.PointLight("#ff9a4d", 0, 0, 1.6);
-  const ember = new THREE.PointLight("#ff4a1c", 0, 0, 1.6);
-  const soft = new THREE.DirectionalLight("#ffe9cf", 1.5);
+  const sunny = new THREE.PointLight("#ffe9a0", 0, 0, 1.6);
+  const cool = new THREE.PointLight("#dcecf5", 0, 0, 1.6);
+  const soft = new THREE.DirectionalLight("#ffffff", 1.6);
   soft.position.set(-3, 4, 5);
   const stage = createStage(keyCanvas, {
     fov: 18,
@@ -86,17 +95,17 @@ export function createAiScene(glowCanvas, keyCanvas, pose) {
       // The lamps follow the lights on the border, so the key is lit from the same side.
       const a = time * 0.045 * Math.PI * 2;
       const b = (0.55 + time * 0.031) * Math.PI * 2;
-      warm.position.set(Math.sin(a) * 5, -Math.cos(a) * 3.4, 1.8);
-      ember.position.set(Math.sin(b) * 5, -Math.cos(b) * 3.4, 1.2);
-      warm.intensity = 52 * pose.glow + 90 * touch.down;
-      ember.intensity = 55 * pose.glow;
-      soft.intensity = 1.5 - pose.glow;
+      sunny.position.set(Math.sin(a) * 5, -Math.cos(a) * 3.4, 1.8);
+      cool.position.set(Math.sin(b) * 5, -Math.cos(b) * 3.4, 1.2);
+      sunny.intensity = 52 * pose.glow + 90 * touch.down;
+      cool.intensity = 55 * pose.glow;
+      soft.intensity = 1.6 - 0.7 * pose.glow;
     },
   });
   stage.camera.position.z = 8.3;
   // The middle of the key, not its foot, is what it turns around.
   key.group.children.forEach((m) => { m.position.y -= 0.55; });
-  stage.scene.add(key.group, warm, ember, soft);
+  stage.scene.add(key.group, sunny, cool, soft);
 
   return {
     press: () => {

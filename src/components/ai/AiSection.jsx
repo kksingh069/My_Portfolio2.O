@@ -1,6 +1,6 @@
 "use client";
-// How I use AI, told with one key: it turns in the dark as you scroll, the screen's border
-// starts to glow, and a press shows what happens when a model does not answer.
+// How I use AI, told with one key: it turns in the dark as you scroll, the light around
+// the screen grows, and a press shows what happens when a model does not answer.
 import { Fragment, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -31,7 +31,7 @@ export default function AiSection() {
     let gone = false;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     // The scroll moves this pose at once; the 3D scene picks it up when it has loaded.
-    const pose = { turnX: 1.12, turnY: 0.3, up: 0, size: 0.84, glow: 0 };
+    const pose = { turnX: 1.12, turnY: 0.3, up: 0, size: 0.84, glow: 0.45 };
     const end = { turnX: 1.0, turnY: -0.42 + Math.PI * 2, up: -0.24, size: 0.68, glow: 1 };
 
     const ctx = gsap.context(() => {
@@ -45,7 +45,7 @@ export default function AiSection() {
         .to(pose, { turnX: end.turnX + Math.PI * 2, turnY: end.turnY, duration: 1.1, ease: "sine.inOut" }, 1.1)
         .to(".kks-ai-first .kks-ai-letter", { opacity: 0, stagger: 0.006, duration: 0.12 }, 1.15)
         .to(pose, { size: end.size, up: end.up, duration: 0.8, ease: "sine.inOut" }, 1.4)
-        .to(pose, { glow: 1, duration: 1.3, ease: "power1.in" }, 0.9)
+        .to(pose, { glow: 1, duration: 1.4, ease: "power1.inOut" }, 0.1)
         .fromTo(".kks-ai-title .kks-ai-letter", { opacity: 0, filter: "blur(0.18em)", x: "0.25em" }, { opacity: 1, filter: "blur(0em)", x: 0, stagger: 0.035, duration: 0.25 }, 1.5)
         .fromTo(".kks-ai-late", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.25 }, 2.2)
         .to({}, { duration: 0.7 }); // time to look, and to press

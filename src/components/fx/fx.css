@@ -65,9 +65,9 @@ html[data-ground="light"] .kks-hud { color: var(--kks-ink); }
 }
 .kks-devgrid-col {
   position: relative;
-  background: rgba(43, 75, 255, 0.07);
-  border-left: 1px solid rgba(43, 75, 255, 0.35);
-  border-right: 1px solid rgba(43, 75, 255, 0.35);
+  background: rgba(26, 119, 133, 0.07);
+  border-left: 1px solid rgba(26, 119, 133, 0.35);
+  border-right: 1px solid rgba(26, 119, 133, 0.35);
   transform-origin: top;
 }
 .kks-devgrid-col span {
