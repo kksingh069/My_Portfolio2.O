@@ -16,9 +16,11 @@ export default function StoryReveal() {
     const border = { shown: 0 }; // the scroll opens it, once the panel fills the screen
     const draw = createSoftLight(softRef.current, [...lightRef.current.children]);
     let seen = false;
-    const view = new IntersectionObserver(([e]) => { seen = e.isIntersecting; });
+    const flat = () => document.documentElement.toggleAttribute("data-soft-ground", seen && border.shown > 0);
+    const view = new IntersectionObserver(([e]) => { seen = e.isIntersecting; flat(); });
     view.observe(sectionRef.current);
-    const tick = (time) => { if (seen) draw(still ? 0 : time, border.shown); };
+    // Every second frame is enough for light this slow.
+    const tick = (time, _, frame) => { if (seen && frame % 2 === 0) draw(still ? 0 : time, border.shown); };
     gsap.ticker.add(tick);
 
     const ctx = gsap.context(() => {
@@ -48,7 +50,7 @@ export default function StoryReveal() {
       }, 0);
 
       // Fully open: light runs around the border, from the bottom up both sides
-      tl.to(border, { shown: 1, duration: 0.18, ease: "none" }, 0.5)
+      tl.to(border, { shown: 1, duration: 0.18, ease: "none", onUpdate: flat }, 0.5)
         .to({}, { duration: 0.25 });
 
     }, sectionRef);

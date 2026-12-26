@@ -143,6 +143,9 @@
 .kks-story-light canvas:nth-child(3) { left: 0; bottom: 0; width: 100%; height: 6px; }
 .kks-story-light canvas:nth-child(4) { left: 0; top: 0; width: 6px; height: 100%; }
 
+/* The open panel is soft already: blurring it again under the header's glass only costs time */
+html[data-soft-ground] header * { backdrop-filter: none !important; }
+
 /* Responsive adjustments */
 @media (max-width: 900px) {
   .kks-story-image-wrapper {
