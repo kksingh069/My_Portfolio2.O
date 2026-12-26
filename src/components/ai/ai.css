@@ -14,7 +14,19 @@
 .kks-ai-glow { position: absolute; inset: 0; width: 100%; height: 100%; }
 .kks-ai-key { position: absolute; left: 50%; top: 50%; width: min(68svh, 100vw); height: min(68svh, 100vw); transform: translate(-50%, -50%); }
 .kks-ai canvas[data-lost] { display: none; }
-.kks-ai[data-picture] .kks-ai-press, .kks-ai:has(.kks-ai-key[data-lost]) .kks-ai-press { background: url("/hero/key.webp") center / contain no-repeat; }
+/* No 3D here, or it stopped: a picture of the key, in the middle for the whole scroll */
+.kks-ai[data-picture]::before, .kks-ai:has(.kks-ai-key[data-lost])::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: min(36vh, 54vw);
+  height: min(36vh, 54vw);
+  background: url("/hero/key-only.webp") center / contain no-repeat;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s;
+}
+.kks-ai:has(.kks-ai-press:active)::before { transform: translate(-50%, -50%) scale(0.95); }
 .kks-ai-word { display: inline-block; white-space: nowrap; }
 .kks-ai-letter { display: inline-block; }
 
