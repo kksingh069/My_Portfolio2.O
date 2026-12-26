@@ -85,15 +85,15 @@ function plug(c, [x, y], turn, r, dark) {
   c.restore();
 }
 
-/** Draws the points `from` to `to` of the line in one tile. `end` is where the cable ends now, with its plug. `lights`: see lightAt. */
-export function drawTile({ canvas, x, y, w, h, ratio, overlap, dark }, line, from, to, end, r, lights) {
+/** Paints the points `from` to `to` of the cable, without the plug. `lights`: see lightAt. */
+function paint(canvas, { x, y, w, h, ratio, overlap }, line, from, to, r, lights) {
   const c = canvas.getContext("2d");
   c.setTransform(ratio, 0, 0, ratio, -x * ratio, -y * ratio);
   c.clearRect(x, y, w, h);
-  const seen = line.slice(Math.max(0, from), Math.min(to, end) + 1);
+  const seen = line.slice(Math.max(0, from), to + 1);
   if (seen.length > 1) {
     c.lineJoin = c.lineCap = "round";
-    // Tiles overlap by one pixel, or a thin line shows between them. A see-through shadow must not lie there twice.
+    // Tiles overlap a little, or a thin line shows between them. A see-through shadow must not lie there twice.
     c.save();
     c.beginPath();
     c.rect(x, y, w - overlap[0], h - overlap[1]);
@@ -107,12 +107,12 @@ export function drawTile({ canvas, x, y, w, h, ratio, overlap, dark }, line, fro
     BODY.forEach(([wide, dy, blue], layer) => {
       c.strokeStyle = blue;
       if (lit) {
-        const paint = c.createLinearGradient(0, y, 0, y + h);
+        const blend = c.createLinearGradient(0, y, 0, y + h);
         for (let i = 0; i <= 12; i++) {
           const rgb = lightAt(y + (h * i) / 12, lights);
-          paint.addColorStop(i / 12, rgb ? toned(rgb, TONES[layer]) : blue);
+          blend.addColorStop(i / 12, rgb ? toned(rgb, TONES[layer]) : blue);
         }
-        c.strokeStyle = paint;
+        c.strokeStyle = blend;
       }
       stroke(c, seen, wide * r, 0, dy * r);
     });
@@ -132,7 +132,36 @@ export function drawTile({ canvas, x, y, w, h, ratio, overlap, dark }, line, fro
       }
     }
   }
-  if (end <= to && end > 3) {
+}
+
+/** Draws one tile. `end` is where the cable ends now, with its plug.
+    The tile's piece of cable is painted once, in `tile.whole`. While the plug is on the tile, that
+    picture is only uncovered up to the plug: painting it again on every frame was too slow. */
+export function drawTile(tile, line, end, r, lights) {
+  const { canvas, x, y, w, h, ratio, from, to, moves, dark } = tile;
+  if (end > to || moves) {
+    tile.whole = null;
+    paint(canvas, tile, line, from - 2, Math.min(to + 2, end), r, lights);
+  }
+  if (end > to) return;
+  const c = canvas.getContext("2d");
+  if (!moves) {
+    if (!tile.whole) {
+      tile.whole = document.createElement("canvas");
+      [tile.whole.width, tile.whole.height] = [canvas.width, canvas.height];
+      paint(tile.whole, tile, line, from - 2, to + 2, r, lights);
+    }
+    c.setTransform(ratio, 0, 0, ratio, -x * ratio, -y * ratio);
+    c.clearRect(x, y, w, h);
+    c.lineJoin = "round";
+    c.lineCap = "butt";
+    c.strokeStyle = "#000";
+    stroke(c, line.slice(Math.max(0, from - 2), end + 1), r * 7, 0, 0);
+    c.globalCompositeOperation = "source-in";
+    c.drawImage(tile.whole, x, y, canvas.width / ratio, canvas.height / ratio);
+    c.globalCompositeOperation = "source-over";
+  }
+  if (end > 3) {
     const [p, q] = [line[end - 3], line[end]];
     plug(c, q, Math.atan2(q[1] - p[1], q[0] - p[0]), r, dark);
   }

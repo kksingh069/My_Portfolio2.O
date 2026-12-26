@@ -10,6 +10,7 @@ import "./cable.css";
 
 const RADIUS = 1.6; // in the hero's units, like the rendered cable
 const TILE = 200; // px. The cable is painted on small canvases, and only the ones that change
+const OVER = 4; // px that a tile lies over the next one. Sizes in fours fit the pixels of a 125% screen too
 const HEAD = 24; // steps between two points of the moving first part, always as many
 
 // The part of the hero's cable that comes in from below, from the bottom to its highest point.
@@ -67,11 +68,10 @@ function cutTiles(layers, line, r, start) {
       const moves = start && from < HEAD * 4;
       if (moves) seen.push(start.far);
       const [min, max] = k ? [l.left, l.left + innerWidth] : [low, high];
-      const side = Math.floor(clampTo(Math.min(...seen) - room, min, max));
-      const thick = Math.ceil(clampTo(Math.max(...seen) + room, min, max) - side);
+      const side = Math.floor(clampTo(Math.min(...seen) - room, min, max) / 4) * 4;
+      const thick = Math.ceil((clampTo(Math.max(...seen) + room, min, max) - side) / 4) * 4;
       if (thick <= 0) continue;
-      const final = at + TILE >= size;
-      const long = Math.min(TILE + 1, size - at);
+      const long = Math.min(TILE + OVER, size - at);
       const [x, y, w, h] = k ? [side, begin, thick, long] : [begin, side, long, thick];
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(w * ratio);
@@ -79,8 +79,8 @@ function cutTiles(layers, line, r, start) {
       canvas.style.cssText = `left:${x - l.left}px;top:${y - l.top}px;width:${w}px;height:${h}px`;
       canvas.hidden = true;
       l.box.append(canvas);
-      // Tiles overlap by one pixel
-      const overlap = final ? [0, 0] : k ? [0, 0.75] : [0.75, 0];
+      const over = Math.max(0, long - TILE);
+      const overlap = k ? [0, over] : [over, 0];
       tiles.push({ canvas, x, y, w, h, ratio, from, to, moves, overlap, dark: l.dark, was: "" });
     }
   }
@@ -121,7 +121,7 @@ function createPart(plan, r, fromHero) {
         if (now === t.was) continue;
         t.was = now;
         t.canvas.hidden = empty;
-        if (!empty) drawTile(t, line, t.from - 2, t.to + 2, end, r, lights);
+        if (!empty) drawTile(t, line, end, r, lights);
       }
       return tip;
     },
