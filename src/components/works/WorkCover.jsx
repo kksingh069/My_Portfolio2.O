@@ -60,8 +60,8 @@ export default function WorkCover({ kind, title }) {
             strokeWidth="5"
             strokeLinejoin="round"
           />
-          <text x="60" y="140" fill="#5cff9d" fontFamily="monospace" fontSize="96" fontWeight="700">+248%</text>
-          <text x="64" y="180" fill="#5cff9d" fillOpacity="0.6" fontFamily="monospace" fontSize="22" letterSpacing="6">LIVE · 12,480 EVENTS/S</text>
+          <text x="60" y="140" fill="#5cff9d" fontFamily="monospace" fontSize="96" fontWeight="700">p95</text>
+          <text x="64" y="180" fill="#5cff9d" fillOpacity="0.6" fontFamily="monospace" fontSize="22" letterSpacing="6">LATENCY, COST, FALLBACKS</text>
         </svg>
       </div>
     );

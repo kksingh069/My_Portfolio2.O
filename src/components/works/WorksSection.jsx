@@ -167,8 +167,8 @@ export default function WorksSection() {
           </span>
         </h2>
         <p className="kks-works-sub">
-          A few things I’ve designed and built — from WebGL launches to design systems.
-          Each one shipped to real users.
+          Three products I designed, built and put online myself: the idea, the screens,
+          the API and the database.
         </p>
       </header>
 

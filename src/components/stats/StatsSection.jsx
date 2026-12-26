@@ -8,8 +8,8 @@ import "./stats.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  { value: 2,   suffix: "",  label: "Full-stack products\nlive in production" },
-  { value: 80,  suffix: "",  label: "Automated tests on\nthe Tracewise API" },
+  { value: 3,   suffix: "",  label: "Full-stack products\nlive in production" },
+  { value: 216, suffix: "",  label: "Automated tests in\nEvendoor and Tracewise" },
   { value: 3,   suffix: "",  label: "AI providers with\nautomatic fallback" },
   { value: 100, suffix: "%", label: "Free & open-source\nstack, $0 to run" },
 ];

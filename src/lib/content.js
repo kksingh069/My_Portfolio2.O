@@ -22,6 +22,7 @@ export const SOCIALS = [
 
 export const NAV = [
   { label: "About",   target: "#about" },
+  { label: "AI",      target: "#ai" },
   { label: "Work",    target: "#work" },
   { label: "Principles", target: "#principles" },
   { label: "Process", target: "#process" },
@@ -85,8 +86,38 @@ export const CAPABILITIES = [
    ───────────────────────────────────────────────────────────── */
 export const PROJECTS = [
   {
-    id: "tracewise",
+    id: "evendoor",
     index: "01",
+    title: "Evendoor",
+    kind: "Rent deposit app for tenants",
+    year: "2026",
+    tags: ["Next.js", "Express", "PostgreSQL"],
+    cover: "",
+    image: "/work/evendoor.jpg",
+    role: "Full-stack: idea, design, API, database",
+    duration: "Built in phases, Dec 2026",
+    summary:
+      "Evendoor helps tenants in India get their rent deposit back. It keeps dated photos of the home from the first day, compares them with the last day, and lets the tenant and the landlord settle every cut with a reason, an amount and a bill.",
+    highlights: [
+      "Move-in report on the phone: room-by-room photos and a dated PDF, made in the browser even without internet",
+      "Private link for the landlord, with no account needed, in English and Hindi",
+      "Fair settlement: a cut can be explained, lowered or removed, never raised, and the app works out the refund",
+      "Checks a rent agreement inside the browser, so the document is never uploaded for it",
+      "A letter with the amount, a last date and the proof, for when the money doesn't come",
+      "Every PDF gets a fingerprint and a date, so anyone can check that it was not changed",
+      "Admin area that shows counts and progress, but never people's photos or papers",
+    ],
+    metrics: [
+      { value: "128", unit: "", label: "automated tests" },
+      { value: "2", unit: "", label: "languages for landlords" },
+      { value: "$0", unit: "", label: "to run" },
+    ],
+    live: "https://evendoor.vercel.app",
+    code: "https://github.com/kksingh069/evendoor",
+  },
+  {
+    id: "tracewise",
+    index: "02",
     title: "Tracewise",
     kind: "LLM observability platform",
     year: "2026",
@@ -116,7 +147,7 @@ export const PROJECTS = [
   },
   {
     id: "career-os",
-    index: "02",
+    index: "03",
     title: "Career OS",
     kind: "AI career planning app",
     year: "2026",

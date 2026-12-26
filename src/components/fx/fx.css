@@ -16,6 +16,8 @@
   color: #fff;
   pointer-events: none;
 }
+.kks-hud { transition: opacity 0.4s; }
+.kks-hud[data-intro] { opacity: 0; } /* the name is there */
 .kks-hud-track {
   width: 1px;
   height: 64px;

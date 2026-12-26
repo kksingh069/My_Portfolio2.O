@@ -11,6 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 const SECTIONS = [
   ["about", "01 / About"],
   ["capabilities", "02 / Capabilities"],
+  ["ai", "AI"],
   ["work", "03 / Work"],
   ["principles", "04 / Principles"],
   ["process", "05 / Process"],
@@ -63,7 +64,7 @@ export default function ScrollHUD() {
   }, []);
 
   return (
-    <div className="kks-hud" aria-hidden="true">
+    <div className="kks-hud" data-intro={label.startsWith("00") || undefined} aria-hidden="true">
       <div className="kks-hud-track"><div ref={fillRef} className="kks-hud-fill" /></div>
       <div className="kks-hud-label">
         <span className="kks-hud-section" key={label}>{label}</span>
