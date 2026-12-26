@@ -9,7 +9,7 @@ import { firstPart, isWide, secondPart } from "./routes";
 import "./cable.css";
 
 const RADIUS = 1.6; // in the hero's units, like the rendered cable
-const TILE = 260; // px. The cable is painted on small canvases, and only the ones that change
+const TILE = 200; // px. The cable is painted on small canvases, and only the ones that change
 const HEAD = 24; // steps between two points of the moving first part, always as many
 
 // The part of the hero's cable that comes in from below, from the bottom to its highest point.
@@ -99,7 +99,6 @@ function createPart(plan, r, fromHero) {
   // How far the page has to be for the plug to get to each point
   let most = -Infinity;
   const when = whole(0).map((p) => (most = Math.max(most, reach(p))));
-  const plugged = Math.ceil((r * 5) / 10); // the plug reaches this many points further
   let seen = false;
   return {
     remove: () => tiles.forEach((t) => t.canvas.remove()),
@@ -116,8 +115,9 @@ function createPart(plan, r, fromHero) {
       if (Math.abs(want - tip) < 0.4) tip = want;
       const end = Math.round(tip);
       for (const t of tiles) {
-        const empty = end < t.from - plugged || end < 1;
-        const now = `${empty ? "" : end > t.to + plugged ? "full" : end}${t.moves && !empty ? ` ${Math.round(line[HEAD][0])}` : ""}`;
+        // `from` and `to` already lie a plug's length outside the tile
+        const empty = end < t.from || end < 1;
+        const now = `${empty ? "" : end > t.to ? "full" : end}${t.moves && !empty ? ` ${Math.round(line[HEAD][0])}` : ""}`;
         if (now === t.was) continue;
         t.was = now;
         t.canvas.hidden = empty;
