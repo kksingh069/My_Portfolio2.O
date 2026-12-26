@@ -18,6 +18,6 @@ export const playfairDisplay = Playfair_Display({ subsets: ['latin'], variable: 
 export const spaceMono = Space_Mono({ weight: ['400', '700'], subsets: ['latin'], variable: '--font-space-mono' });
 
 /* Inter Tight is the font of every heading */
-export const interTight = Inter_Tight({ weight: ['500', '700', '800'], subsets: ['latin'], variable: '--font-inter-tight', display: 'swap' });
+export const interTight = Inter_Tight({ weight: ['500', '600', '700', '800'], subsets: ['latin'], variable: '--font-inter-tight', display: 'swap' });
 export const jetbrainsMono = JetBrains_Mono({ weight: ['400', '500'], subsets: ['latin'], variable: '--font-jetbrains-mono', display: 'swap' });
 export const instrumentSerif = Instrument_Serif({ weight: ['400'], style: ['normal', 'italic'], subsets: ['latin'], variable: '--font-instrument-serif', display: 'swap' });

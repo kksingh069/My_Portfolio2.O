@@ -23,7 +23,7 @@
 .kks-works-title {
   margin: 0;
   font-family: var(--font-inter-tight), Arial, sans-serif;
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(3.5rem, 11vw, 12rem);
   line-height: 0.86;
   letter-spacing: -0.055em;
@@ -90,7 +90,7 @@
 .kks-work-title {
   margin: 0;
   font-family: var(--font-inter-tight), Arial, sans-serif;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.45rem;
   letter-spacing: -0.035em;
   line-height: 1.1;
@@ -129,7 +129,7 @@
   left: 6%;
   bottom: 4%;
   font-family: var(--font-inter-tight), Arial, sans-serif;
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(3rem, 7vw, 7.5rem);
   letter-spacing: -0.06em;
   line-height: 0.85;
