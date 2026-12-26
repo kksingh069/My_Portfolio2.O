@@ -31,7 +31,7 @@ export default function HeroKey({ ready }) {
     };
     const up = () => sceneRef.current?.release();
     const move = (e) => {
-      if (!still && e.pointerType === "mouse") sceneRef.current?.look((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
+      if (!still && e.pointerType === "mouse" && scrollY < innerHeight / 2) sceneRef.current?.look((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
     };
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);

@@ -21,13 +21,15 @@ function cloth() {
   const t = new THREE.CanvasTexture(canvas);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(44, 44);
-  t.anisotropy = 8;
+  t.anisotropy = 4;
   return t;
 }
 
 export function createHeroScene(canvas, { still = false } = {}) {
   const key = createKeycap();
   const at = { x: 0, y: 0 }; // where the pointer is, -1 to 1
+  const lean = { x: 0, y: 0 }; // follows it softly
+  let drawn = "";
   const pose = { drop: still ? 0 : 5, down: 0, turn: still ? 0 : -1.1 };
 
   const stage = createStage(canvas, {
@@ -42,17 +44,23 @@ export function createHeroScene(canvas, { still = false } = {}) {
     },
     onFrame: (_, dt) => {
       const ease = 1 - Math.exp(-5 * dt);
-      key.group.rotation.x += (at.y * 0.09 - key.group.rotation.x) * ease;
-      key.group.rotation.z += (-at.x * 0.09 - key.group.rotation.z) * ease;
+      lean.x += (at.x - lean.x) * ease;
+      lean.y += (at.y - lean.y) * ease;
+      const now = [lean.x, lean.y, pose.drop, pose.down, pose.turn].map((n) => n.toFixed(3)).join() + key.prints();
+      if (now === drawn) return false;
+      drawn = now;
+      key.group.rotation.x = lean.y * 0.09;
+      key.group.rotation.z = -lean.x * 0.09;
       key.group.rotation.y = -0.32 + pose.turn;
       key.group.position.y = 0.36 + pose.drop - pose.down * 0.3;
-      lamp.position.x += (-4.2 + at.x * 1.6 - lamp.position.x) * ease;
+      lamp.position.x = -4.2 + lean.x * 1.6;
+      return true;
     },
   });
   const { scene, camera } = stage;
 
   const weave = cloth();
-  const mat = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: "#2342d6", map: weave, bumpMap: weave, bumpScale: 0.8, roughness: 0.95 }));
+  const mat = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshLambertMaterial({ color: "#2342d6", map: weave }));
   mat.rotation.x = -Math.PI / 2;
   mat.receiveShadow = true;
 
@@ -65,8 +73,8 @@ export function createHeroScene(canvas, { still = false } = {}) {
   const lamp = new THREE.SpotLight("#fff1dc", 420, 0, 0.62, 0.95, 2);
   lamp.position.set(-4.2, 9.5, -3.4);
   lamp.castShadow = true;
-  lamp.shadow.mapSize.set(2048, 2048);
-  lamp.shadow.radius = 7;
+  lamp.shadow.mapSize.set(1024, 1024);
+  lamp.shadow.radius = 4;
   lamp.shadow.bias = -0.0004;
   lamp.shadow.normalBias = 0.03;
   lamp.shadow.camera.near = 3;

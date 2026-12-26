@@ -101,8 +101,8 @@ const grain = (shader) => {
 
 export function createKeycap() {
   const { map, print, ready } = printer();
-  const cap = new THREE.MeshPhysicalMaterial({ map, roughness: 0.56, clearcoat: 0.12, clearcoatRoughness: 0.5 });
-  const plain = new THREE.MeshPhysicalMaterial({ color: CREAM, roughness: 0.7 });
+  const cap = new THREE.MeshStandardMaterial({ map, roughness: 0.52 });
+  const plain = new THREE.MeshStandardMaterial({ color: CREAM, roughness: 0.7 });
   cap.onBeforeCompile = grain;
   plain.onBeforeCompile = grain;
 
@@ -117,5 +117,5 @@ export function createKeycap() {
   let letter = "K";
   print(letter);
   ready.then(() => print(letter)); // again, once the font is here
-  return { group, setLetter: (next) => { if (next !== letter) print((letter = next)); } };
+  return { group, prints: () => map.version, setLetter: (next) => { if (next !== letter) print((letter = next)); } };
 }
