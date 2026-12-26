@@ -1,4 +1,4 @@
-/* A dark room. The canvas draws the key and the light around the screen's edge. */
+/* A dark room. One canvas draws the light around the screen's edge, the other the key. */
 .kks-ai {
   --cream: #f4eddc;
   position: relative;
@@ -6,12 +6,15 @@
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
-  background: #0b0908;
+  background: radial-gradient(80% 80% at 50% 50%, #0b0908 60%, #7a2408 130%); /* under the glow, and without 3D */
   color: var(--cream);
   font-family: var(--font-inter-tight), Arial, sans-serif;
 }
 .kks-ai p { margin: 0; }
-.kks-ai-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kks-ai-glow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kks-ai-key { position: absolute; left: 50%; top: 50%; width: min(68svh, 100vw); height: min(68svh, 100vw); transform: translate(-50%, -50%); }
+.kks-ai canvas[data-lost] { display: none; }
+.kks-ai[data-picture] .kks-ai-press, .kks-ai:has(.kks-ai-key[data-lost]) .kks-ai-press { background: url("/hero/key.webp") center / contain no-repeat; }
 .kks-ai-word { display: inline-block; white-space: nowrap; }
 .kks-ai-letter { display: inline-block; }
 

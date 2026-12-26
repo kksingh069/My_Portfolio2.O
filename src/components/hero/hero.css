@@ -9,11 +9,22 @@
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
-  background: #1a2fa6; /* until the scene is drawn, and without WebGL */
+  /* a woven desk mat under a lamp */
+  background:
+    radial-gradient(75% 95% at 52% 34%, rgba(86, 116, 255, 0.5), rgba(86, 116, 255, 0) 70%),
+    radial-gradient(110% 120% at 55% 40%, rgba(2, 8, 70, 0) 45%, rgba(2, 8, 70, 0.62) 100%),
+    url("/hero/weave.png") 0 0 / 64px 64px,
+    #2340c4;
   color: var(--cream);
   font-family: var(--font-inter-tight), Arial, sans-serif;
 }
-.kks-hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* heroScene.js knows these sizes */
+.kks-hero-key { position: absolute; left: 63%; top: 0; width: 76svh; height: 80svh; min-height: 448px; transform: translateX(-50%); }
+.kks-hero-key canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s; }
+.kks-hero-key canvas[data-ready] { opacity: 1; }
+.kks-hero-key canvas[data-lost] { display: none; }
+.kks-hero-key[data-state="picture"], .kks-hero-key:has(canvas[data-lost]) { background: url("/hero/key.webp") center / contain no-repeat; }
 
 .kks-hero-name {
   position: absolute;
@@ -75,6 +86,7 @@
 .kks-hero-press:focus-visible, .kks-hero-say a:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
 .kks-hero-hint { position: absolute; left: 128%; top: 46%; font-size: 1rem; font-weight: 500; white-space: nowrap; opacity: 0.85; }
 .kks-hero-hint--touch { display: none; }
+.kks-hero-key[data-state="picture"] + .kks-hero-press { display: none; }
 @media (pointer: coarse) {
   .kks-hero-hint--keys { display: none; }
   .kks-hero-hint--touch { display: block; }
@@ -84,6 +96,7 @@
   .kks-hero-name { left: 1.25rem; right: 1.25rem; bottom: 1.4rem; flex-direction: column; font-size: min(21.5vw, 13svh); line-height: 0.88; }
   .kks-hero-say { left: 1.25rem; top: auto; bottom: calc(min(21.5vw, 13svh) * 2.64 + 3.2rem); width: min(19rem, 74vw); margin: 0; font-size: 1.08rem; }
   .kks-hero-say a { margin-top: 0.7rem; }
+  .kks-hero-key { left: 0; width: 100%; height: 56svh; min-height: 0; transform: none; mask-image: linear-gradient(#000 80%, transparent); }
   .kks-hero-press { left: 0; top: 0; width: 100%; height: 52svh; transform: none; border-radius: 0; }
   .kks-hero-hint { left: 0; right: 0; top: 5.4rem; text-align: center; }
 }

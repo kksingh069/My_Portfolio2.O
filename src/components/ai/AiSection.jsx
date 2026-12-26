@@ -21,9 +21,11 @@ const Letters = ({ text }) => text.split(" ").map((word, i) => (
 
 export default function AiSection() {
   const root = useRef(null);
-  const canvas = useRef(null);
+  const glow = useRef(null);
+  const key = useRef(null);
   const scene = useRef(null);
   const [presses, setPresses] = useState(0);
+  const [picture, setPicture] = useState(false); // no 3D here: a photo of the key
 
   useEffect(() => {
     let gone = false;
@@ -51,8 +53,8 @@ export default function AiSection() {
 
     import("./aiScene").then(({ createAiScene }) => {
       if (gone) return;
-      scene.current = createAiScene(canvas.current, pose);
-    }).catch(() => {}); // no WebGL: the words tell it alone
+      scene.current = createAiScene(glow.current, key.current, pose);
+    }).catch(() => { if (!gone) setPicture(true); });
 
     return () => {
       gone = true;
@@ -68,8 +70,9 @@ export default function AiSection() {
   };
 
   return (
-    <section ref={root} id="ai" className="kks-ai" data-no-fade data-header="dark">
-      <canvas ref={canvas} className="kks-ai-canvas" aria-hidden="true" />
+    <section ref={root} id="ai" className="kks-ai" data-picture={picture || undefined} data-no-fade data-header="dark">
+      <canvas ref={glow} className="kks-ai-glow" aria-hidden="true" />
+      <canvas ref={key} className="kks-ai-key" aria-hidden="true" />
 
       <div className="kks-ai-first" aria-hidden="true">
         <p className="kks-ai-big"><Letters text="One key press." /></p>

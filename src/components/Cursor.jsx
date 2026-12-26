@@ -8,6 +8,7 @@ export default function Cursor() {
   const [isHovering, setIsHovering] = useState(false);
   const [hoverType, setHoverType] = useState("normal"); // "label", "menu", "logo", "text", "normal"
   const [label, setLabel] = useState("");
+  const [ground, setGround] = useState("dark"); // what is under the cursor
   const [enabled, setEnabled] = useState(true);
   const [inTrail, setInTrail] = useState(false); // footer swaps in its own card-trail cursor
   const cursorX = useMotionValue(-100);
@@ -34,6 +35,7 @@ export default function Cursor() {
       const target = e.target;
       if (!(target instanceof Element)) return;
       const tag = target.tagName.toLowerCase();
+      setGround(target.closest("[data-header]")?.getAttribute("data-header") || document.querySelector(".kks-header")?.dataset.theme || "dark");
 
       // Footer has its own cursor (FooterTrail) — step aside there,
       // except over the link columns / bottom bar.
@@ -113,33 +115,29 @@ export default function Cursor() {
           width: 92,
           height: 92,
           borderRadius: "50%",
-          boxShadow: "0 0 40px 10px rgba(255, 255, 255, 0.25)",
         };
       case "menu":
         return {
           width: 64,
           height: 64,
           borderRadius: "50%",
-          boxShadow: "0 0 40px 10px rgba(255, 255, 255, 0.4)",
         };
       case "logo":
         return {
           width: 60,
           height: 60,
           borderRadius: "50%",
-          boxShadow: "0 0 35px 8px rgba(255, 255, 255, 0.35)",
         };
       case "text":
         return {
           width: 54,
           height: 54,
           borderRadius: "50%",
-          boxShadow: "0 0 32px 8px rgba(255, 255, 255, 0.28)",
         };
       default:
         return isHovering
-          ? { width: 56, height: 56, borderRadius: "50%", boxShadow: "0 0 30px 8px rgba(255, 255, 255, 0.35)" }
-          : { width: 20, height: 20, borderRadius: "50%", boxShadow: "0 0 24px 5px rgba(255, 255, 255, 0.3)" };
+          ? { width: 56, height: 56, borderRadius: "50%" }
+          : { width: 20, height: 20, borderRadius: "50%" };
     }
   };
 
@@ -147,7 +145,9 @@ export default function Cursor() {
 
   return (
     <motion.div
-      className="pointer-events-none fixed left-0 top-0 z-[9999] mix-blend-difference"
+      className="pointer-events-none fixed left-0 top-0 z-[9999] kks-cursor"
+      data-ground={ground}
+      data-ring={(isHovering && hoverType !== "label") || undefined}
       style={{
         x: smoothX,
         y: smoothY,
@@ -157,7 +157,7 @@ export default function Cursor() {
       transition={{ type: "spring", stiffness: 220, damping: 24, mass: 0.9 }}
     >
       <motion.div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 kks-cursor-dot"
         animate={getInnerLayout()}
         transition={{ type: "spring", stiffness: 220, damping: 24, mass: 0.9 }}
       >

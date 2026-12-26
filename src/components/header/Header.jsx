@@ -28,8 +28,7 @@ export default function Header() {
     let frame = 0;
     const probe = () => {
       if (++frame % 5) return;
-      const y = 44;
-      const pick = (x) => {
+      const pick = (x, y = 44) => {
         const stack = document.elementsFromPoint(x, y);
         for (const el of stack) {
           if (el.closest("header")) continue;
@@ -40,6 +39,7 @@ export default function Header() {
       };
       const t = pick(window.innerWidth - 120) || pick(60) || "dark";
       setTheme((prev) => (prev === t ? prev : t));
+      document.documentElement.dataset.ground = pick(24, window.innerHeight - 40) || "dark"; // for the scroll HUD, bottom left
     };
     gsap.ticker.add(probe);
     return () => gsap.ticker.remove(probe);

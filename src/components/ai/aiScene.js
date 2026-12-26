@@ -43,7 +43,7 @@ const border = {
 
       float wide = unit * (0.05 + 0.075 * clamp(light, 0.0, 1.4));
       float haze = exp(-edge / wide) * light;
-      float line = exp(-edge / (unit * 0.0045)) * light;
+      float line = exp(-edge / (unit * 0.006)) * light;
       vec3 room = vec3(0.043, 0.036, 0.033);
       vec3 colour = room + vec3(0.62, 0.15, 0.03) * haze + vec3(0.3, 0.13, 0.03) * haze * haze + vec3(1.0, 0.72, 0.42) * line;
       gl_FragColor = vec4(colour + (dust(p) - 0.5) / 170.0, 1.0);
@@ -51,35 +51,38 @@ const border = {
 };
 
 // `pose` is what the scroll changes. AiSection moves its numbers.
-export function createAiScene(canvas, pose) {
-  const key = createKeycap();
+// Two canvases: the border is soft, so it is drawn small and stretched; the key is sharp.
+export function createAiScene(glowCanvas, keyCanvas, pose) {
   const touch = { down: 0, pulse: 0 };
 
   const uniforms = { size: { value: new THREE.Vector2() }, time: { value: 0 }, glow: { value: 0 }, pulse: { value: 0 } };
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ ...border, uniforms, depthTest: false, depthWrite: false, toneMapped: false }));
+  const glow = createStage(glowCanvas, {
+    ratio: 0.4,
+    antialias: false,
+    onSize: () => glow.renderer.getDrawingBufferSize(uniforms.size.value),
+    onFrame: (time) => {
+      uniforms.time.value = time;
+      uniforms.glow.value = pose.glow;
+      uniforms.pulse.value = touch.pulse;
+    },
+  });
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ ...border, uniforms, depthTest: false, toneMapped: false }));
   back.frustumCulled = false;
-  back.renderOrder = -1;
+  glow.scene.add(back);
 
+  const key = createKeycap();
   const warm = new THREE.PointLight("#ff9a4d", 0, 0, 1.6);
   const ember = new THREE.PointLight("#ff4a1c", 0, 0, 1.6);
   const soft = new THREE.DirectionalLight("#ffe9cf", 1.5);
   soft.position.set(-3, 4, 5);
-
-  const stage = createStage(canvas, {
-    fov: 26,
+  const stage = createStage(keyCanvas, {
+    fov: 18,
     room: 0.05,
-    onSize: (w, h) => {
-      camera.position.set(0, 0, h > w ? 12.5 : 8.6);
-      renderer.getDrawingBufferSize(uniforms.size.value);
-    },
     onFrame: (time) => {
       const g = key.group;
       g.rotation.set(pose.turnX, pose.turnY, 0);
       g.position.y = pose.up + Math.sin(time * 0.9) * 0.04 - touch.down * 0.12;
       g.scale.setScalar(pose.size * (1 - touch.down * 0.05));
-      uniforms.time.value = time;
-      uniforms.glow.value = pose.glow;
-      uniforms.pulse.value = touch.pulse;
       // The lamps follow the lights on the border, so the key is lit from the same side.
       const a = time * 0.045 * Math.PI * 2;
       const b = (0.55 + time * 0.031) * Math.PI * 2;
@@ -90,10 +93,10 @@ export function createAiScene(canvas, pose) {
       soft.intensity = 1.5 - pose.glow;
     },
   });
-  const { scene, camera, renderer } = stage;
+  stage.camera.position.z = 8.3;
   // The middle of the key, not its foot, is what it turns around.
   key.group.children.forEach((m) => { m.position.y -= 0.55; });
-  scene.add(back, key.group, warm, ember, soft);
+  stage.scene.add(key.group, warm, ember, soft);
 
   return {
     press: () => {
@@ -102,6 +105,7 @@ export function createAiScene(canvas, pose) {
     },
     destroy: () => {
       gsap.killTweensOf(touch);
+      glow.destroy();
       stage.destroy();
     },
   };

@@ -12,22 +12,22 @@
   display: flex;
   align-items: flex-end;
   gap: 0.6rem;
-  mix-blend-mode: difference;
-  color: #fff;
+  color: var(--kks-paper);
   pointer-events: none;
 }
-.kks-hud { transition: opacity 0.4s; }
+.kks-hud { transition: opacity 0.4s, color 0.4s; }
+html[data-ground="light"] .kks-hud { color: var(--kks-ink); }
 .kks-hud[data-intro] { opacity: 0; } /* the name is there */
 .kks-hud-track {
   width: 1px;
   height: 64px;
-  background: rgba(255, 255, 255, 0.25);
+  background: color-mix(in srgb, currentColor 25%, transparent);
   overflow: hidden;
 }
 .kks-hud-fill {
   width: 100%;
   height: 100%;
-  background: #fff;
+  background: currentColor;
   transform: scaleY(0);
   transform-origin: top;
 }
@@ -109,6 +109,11 @@
 }
 
 /* ── Cursor label (contextual cursor) ──── */
+/* The cursor: a dot, a ring over text and links, or a disc with a word */
+.kks-cursor { --dot: var(--kks-paper); --word: var(--kks-ink); }
+.kks-cursor[data-ground="light"] { --dot: var(--kks-ink); --word: var(--kks-paper); }
+.kks-cursor-dot { background: var(--dot); transition: background-color 0.25s; }
+.kks-cursor[data-ring] .kks-cursor-dot { background: color-mix(in srgb, var(--dot) 14%, transparent); border: 1.5px solid var(--dot); }
 .kks-cursor-label {
   position: absolute;
   inset: 0;
@@ -119,7 +124,7 @@
   font-size: 0.6rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #000;
+  color: var(--word);
   white-space: nowrap;
 }
 
