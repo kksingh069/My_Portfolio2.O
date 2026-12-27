@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { PaperPlaneTilt } from "@phosphor-icons/react";
 import { useMenu } from "@/components/menu/MenuContext";
 import Magnetic from "@/components/fx/Magnetic";
+import { openTalk } from "@/components/talk/TalkModal";
 import { scrollToTarget } from "@/lib/scrollTo";
 
 const dotVariants = {
@@ -77,7 +78,8 @@ export default function Header() {
             <Magnetic strength={0.4}>
             <motion.a
               href="#contact"
-              onClick={(e) => { e.preventDefault(); scrollToTarget("#contact"); }}
+              onClick={(e) => { e.preventDefault(); openTalk(); }}
+              aria-haspopup="dialog"
               className="kks-hdr-talk flex items-center gap-2 cursor-pointer bg-white rounded-full"
               style={{ padding: "0.42rem 1.0rem" }}
               whileHover={{ scale: 1.03 }}

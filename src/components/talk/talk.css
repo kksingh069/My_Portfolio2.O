@@ -1,0 +1,154 @@
+/* ═══════════════════════════════════════
+   "Let's talk" — a box in the middle, with a form that reads like code
+   ═══════════════════════════════════════ */
+
+.kks-talk-root {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  display: grid;
+  padding: 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(10, 10, 10, 0.72);
+}
+.kks-talk {
+  position: relative;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 19rem 1fr;
+  width: min(100%, 58rem);
+  overflow: hidden;
+  border-radius: 10px;
+  outline: 0;
+  background: var(--kks-paper);
+  color: var(--kks-ink);
+  font-family: var(--font-albert-sans), sans-serif;
+}
+
+/* ── Left: the title and the direct ways ── */
+.kks-talk-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: 2.2rem 2rem;
+  background: var(--kks-blue);
+  color: #fff;
+}
+.kks-talk h2 {
+  margin: 0;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
+  font-weight: 600;
+  font-size: 4.6rem;
+  letter-spacing: -0.06em;
+  line-height: 0.88;
+}
+.kks-talk-direct p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.kks-talk-direct a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 0.98rem;
+  text-decoration: none;
+}
+.kks-talk-direct a svg { flex: none; }
+.kks-talk-direct a svg:last-child { margin-left: auto; transition: transform 0.4s var(--kks-ease-out); }
+.kks-talk-direct a:hover svg:last-child { transform: translate(3px, -3px); }
+
+/* ── Right: talk({ … }) ── */
+.kks-talk-main { padding: 2.2rem 2.4rem 2rem; }
+.kks-talk-code { margin: 0; font-family: var(--font-space-mono), monospace; font-size: 1.05rem; line-height: 1.5; }
+.kks-talk-code b { color: var(--kks-blue); font-weight: 400; }
+.kks-talk-field { margin: 0.7rem 0 0 1.4rem; }
+.kks-talk-field label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.7rem;
+  font-family: var(--font-space-mono), monospace;
+}
+.kks-talk-key { color: var(--kks-blue); font-size: 1rem; }
+.kks-talk-ask { color: rgba(10, 10, 10, 0.64); font-size: 0.86rem; }
+.kks-talk-field input,
+.kks-talk-field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(10, 10, 10, 0.28);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--kks-ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  resize: none;
+  cursor: text;
+}
+.kks-talk-field input:focus,
+.kks-talk-field textarea:focus { border-color: var(--kks-blue); outline: 2px solid var(--kks-blue); outline-offset: -1px; }
+.kks-talk-field.is-wrong .kks-talk-ask { color: #b3200e; }
+.kks-talk-field.is-wrong :is(input, textarea) { border-color: #b3200e; }
+.kks-talk-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.kks-talk-end { display: flex; align-items: center; justify-content: space-between; margin-top: 0.9rem; }
+.kks-talk-send {
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--kks-ink);
+  color: var(--kks-paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+.kks-talk-send:hover { background: var(--kks-blue); }
+.kks-talk-send:disabled { opacity: 0.6; }
+.kks-talk-failed { margin: 1rem 0 0; font-size: 0.95rem; line-height: 1.5; color: #b3200e; }
+.kks-talk-failed a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.kks-talk-sent { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 26rem; }
+.kks-talk-sent h3 {
+  margin: 0.6rem 0 0.7rem;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
+  font-weight: 600;
+  font-size: 3rem;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.kks-talk-sent p:not(.kks-talk-code) { margin: 0 0 1.8rem; font-size: 1.05rem; line-height: 1.5; overflow-wrap: anywhere; }
+
+.kks-talk-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--kks-ink);
+  transition: transform 0.5s var(--kks-ease-out);
+}
+.kks-talk-close:hover { transform: rotate(90deg); }
+.kks-talk :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .kks-talk-root { padding: 0.75rem; }
+  .kks-talk { grid-template-columns: 1fr; }
+  .kks-talk-side { gap: 1.1rem; padding: 1.4rem 1.3rem 0.6rem; }
+  .kks-talk h2 { font-size: 2.7rem; line-height: 1; }
+  .kks-talk-direct p { display: none; }
+  .kks-talk-main { padding: 1.2rem 1.3rem 1.4rem; }
+  .kks-talk-field { margin-left: 0; }
+  .kks-talk-close { top: 0.8rem; right: 0.7rem; color: #fff; }
+  .kks-talk-sent { min-height: 20rem; }
+}

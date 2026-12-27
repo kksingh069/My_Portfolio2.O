@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ArrowUp, Copy, Check } from "@phosphor-icons/react";
 import Magnetic from "@/components/fx/Magnetic";
 import { SITE, SOCIALS, NAV } from "@/lib/content";
+import { openTalk } from "@/components/talk/TalkModal";
 import { scrollToTarget } from "@/lib/scrollTo";
 import Starfield from "./Starfield";
 import "./footer.css";
@@ -153,7 +154,7 @@ export default function Footer() {
 
           <div className="kks-ft-cta-row">
             <Magnetic strength={0.3} className="kks-ft-cta-wrap">
-              <a href={`mailto:${SITE.email}`} className="kks-ft-cta">
+              <a href={`mailto:${SITE.email}`} className="kks-ft-cta" onClick={(e) => { e.preventDefault(); openTalk(); }} aria-haspopup="dialog">
                 <span className="kks-ft-cta-fill" />
                 <span className="kks-ft-cta-label">
                   <span className="kks-ft-cta-line"><em>Talk to</em> {SITE.initials}</span>

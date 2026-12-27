@@ -10,6 +10,7 @@ import Header from "@/components/header/Header";
 import Cursor from "@/components/Cursor";
 import Menu from "@/components/menu/Menu";
 import { MenuProvider } from "@/components/menu/MenuContext";
+import TalkModal from "@/components/talk/TalkModal";
 import SmoothScroll from "@/lib/SmoothScroll";
 import SectionReveal from "@/lib/SectionReveal";
 import Preloader from "@/components/fx/Preloader";
@@ -63,6 +64,7 @@ export default function RootLayout({ children }) {
           <EasterEgg />
           <Header />
           <Menu />
+          <TalkModal whatsapp={Boolean(process.env.WHATSAPP_NUMBER)} />
           <div id="smooth-wrapper">
             <div id="smooth-content">
               {children}
