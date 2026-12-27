@@ -64,7 +64,6 @@
   position: relative;
   aspect-ratio: 1 / 0.86;
   container-type: inline-size;
-  perspective: 900px;
 }
 .kks-folder[data-colour="paper"] { --folder: #f2f1ec; --behind: #c9c7bd; --on: var(--kks-ink); }
 .kks-folder[data-colour="blue"] { --folder: #2b4bff; --behind: #1b32b8; --on: #fff; }
@@ -100,10 +99,13 @@
   color: var(--on);
   box-shadow: 0 -10px 24px rgba(10, 10, 10, 0.22);
   transform-origin: 50% 100%;
-  transform: rotateX(calc(var(--fan) * -20deg));
   transition: transform var(--ease);
 }
-.kks-folder-front::before { left: 0; width: 38%; }
+/* Only an open folder is 3D: three of them all the time slow the scroll down */
+.kks-folder.is-open .kks-folder-front,
+.kks-work-card:hover .kks-folder-front,
+.kks-work-card:focus-visible .kks-folder-front { transform: perspective(900px) rotateX(-20deg); }
+.kks-folder-front::before { width: 38%; }
 
 .kks-sheet {
   position: absolute;
