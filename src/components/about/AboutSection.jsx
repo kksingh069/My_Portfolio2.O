@@ -16,7 +16,7 @@ const STATEMENT =
 const FACTS = [
   { k: "Currently", v: "Building Evendoor — rent deposit app" },
   { k: "Focus", v: "Full-stack · AI apps · Clean UI" },
-  { k: "Based in", v: `${SITE.location} — remote friendly` },
+  { k: "Based in", v: SITE.location },
 ];
 
 export default function AboutSection() {

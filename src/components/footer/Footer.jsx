@@ -210,7 +210,7 @@ export default function Footer() {
             <div className="kks-ft-col">
               <span className="kks-ft-col-label">Local time</span>
               <p className="kks-ft-time"><LocalTime /> <small>IST · UTC+5:30</small></p>
-              <p className="kks-ft-note">Based in {SITE.location}.<br />Open to remote work.</p>
+              <p className="kks-ft-note">Based in {SITE.location}.</p>
             </div>
 
             <div className="kks-ft-col kks-ft-col--end">
