@@ -355,6 +355,12 @@
   font-size: 1.05rem;
   cursor: none;
 }
+.kks-ft-soon {
+  font-family: var(--font-albert-sans), sans-serif;
+  font-size: 1.05rem;
+  color: rgba(242, 241, 236, 0.68);
+}
+.kks-ft-soon small { margin-left: 0.3rem; font-size: 0.8rem; }
 .kks-ft-link-roll {
   position: relative;
   display: inline-block;

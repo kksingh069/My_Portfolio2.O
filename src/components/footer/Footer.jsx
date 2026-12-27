@@ -181,10 +181,14 @@ export default function Footer() {
               <ul>
                 {SOCIALS.map((s) => (
                   <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="kks-ft-link" data-cursor="Open">
-                      <span className="kks-ft-link-roll"><span data-text={s.label}>{s.label}</span></span>
-                      <ArrowUpRight size={12} weight="bold" />
-                    </a>
+                    {s.href ? (
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="kks-ft-link" data-cursor="Open">
+                        <span className="kks-ft-link-roll"><span data-text={s.label}>{s.label}</span></span>
+                        <ArrowUpRight size={12} weight="bold" />
+                      </a>
+                    ) : (
+                      <span className="kks-ft-soon">{s.label} <small>soon</small></span>
+                    )}
                   </li>
                 ))}
               </ul>
