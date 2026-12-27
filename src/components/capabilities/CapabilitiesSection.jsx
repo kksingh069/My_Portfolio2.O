@@ -87,8 +87,8 @@ export default function CapabilitiesSection() {
           <span className="kks-cap-title-clip"><span className="kks-cap-title-inner"><em>obsessed</em> with.</span></span>
         </h2>
         <p className="kks-cap-intro">
-          Engineer first, with a designer's eye. I write clean, scalable code and still care
-          how it looks and feels — so you get a product that works great and looks great.
+          An engineer with an exacting eye. I pair rigorous architecture with meticulous
+          interface craft, so the product is as strong inside as it looks outside.
         </p>
       </header>
 

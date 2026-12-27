@@ -69,7 +69,7 @@ export default function StoryReveal() {
         <div className="kks-story-label-bottom">Keep scrolling</div>
 
         <div className="kks-story-title-left">Engineered</div>
-        <div className="kks-story-title-right"><em>&amp;</em> Designed</div>
+        <div className="kks-story-title-right"><em>&amp;</em> Crafted</div>
 
         {/* The panel that expands to full-screen */}
         <div className="kks-story-image-wrapper" data-header="dark">

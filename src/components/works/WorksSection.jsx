@@ -140,8 +140,7 @@ export default function WorksSection() {
           </span>
         </h2>
         <p className="kks-works-sub">
-          Three products I designed, built and put online myself: the idea, the screens,
-          the API and the database.
+          Three products I conceived, architected and launched independently, end to end.
         </p>
       </header>
 

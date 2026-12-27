@@ -182,7 +182,7 @@ export default function HeroSection() {
         <span className="kks-hero-hint kks-hero-late" aria-hidden="true"><span data-gone={open || undefined}>press it</span></span>
 
         <div className="kks-hero-say kks-hero-late">
-          <p>Software developer in India. I build web apps, from the database to the button you press.</p>
+          <p>I engineer digital products with depth, from the database to the button you press.</p>
           <a href="#work" data-cursor="Explore" onClick={go}>See my work</a>
         </div>
 

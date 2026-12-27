@@ -33,43 +33,43 @@ export const NAV = [
 export const CAPABILITIES = [
   {
     title: "Full-Stack Development",
-    note: "Ideas → production-ready web apps",
+    note: "Ideas → production-grade products",
     tags: ["Next.js", "React", "Node.js"],
     art: "orbit",
     indent: 0,
   },
   {
     title: "Frontend Engineering",
-    note: "Fast, accessible interfaces",
+    note: "High-performance, accessible interfaces",
     tags: ["JavaScript", "Tailwind", "a11y"],
     art: "mesh",
     indent: 3,
   },
   {
     title: "APIs & Backend",
-    note: "REST APIs, auth, SQL and databases",
+    note: "Resilient APIs, secure access, robust data models",
     tags: ["Express", "PostgreSQL", "MongoDB"],
     art: "wave",
     indent: 1,
   },
   {
     title: "AI & LLM Apps",
-    note: "Model fallbacks, tracing and cost control",
+    note: "Fallbacks, observability, cost control",
     tags: ["LangGraph", "Gemini", "Groq"],
     art: "grid",
     indent: 4,
   },
   {
     title: "Motion & 3D",
-    note: "Scroll animation, WebGL, real-time",
+    note: "Immersive motion, WebGL, real-time rendering",
     tags: ["GSAP", "Three.js", "Framer Motion"],
     art: "blocks",
     indent: 2,
   },
   {
-    title: "UI Design",
-    note: "A designer's eye for what I build",
-    tags: ["Figma", "Design systems", "UX"],
+    title: "Interface Craft",
+    note: "Visual precision, down to the last pixel",
+    tags: ["Figma", "Component systems", "UX"],
     art: "pulse",
     indent: 5,
   },
@@ -94,7 +94,7 @@ export const PROJECTS = [
     tags: ["Next.js", "Express", "PostgreSQL"],
     cover: "",
     image: "/work/evendoor.jpg",
-    role: "Full-stack: idea, design, API, database",
+    role: "Full-stack: concept, interface, API, database",
     duration: "Built in phases, Dec 2026",
     idea: "Your deposit is your money. Proof brings it back.",
     summary:
@@ -119,7 +119,7 @@ export const PROJECTS = [
     tags: ["Next.js", "Express", "PostgreSQL"],
     cover: "pulse",
     image: "",
-    role: "Full-stack: design, API, database, SDK",
+    role: "Full-stack: interface, API, database, SDK",
     duration: "Built in phases, Dec 2026",
     idea: "When an AI app fails, it rarely says so. Tracewise does.",
     summary:
@@ -169,15 +169,15 @@ export const JOB = {
   projects: [
     {
       title: "Travel booking website",
-      did: "Built the frontend from the design: trip search, tours and activities, connected to live APIs.",
+      did: "Engineered the entire frontend: trip search, tours and activities, integrated with live APIs.",
     },
     {
       title: "Agent dashboard",
-      did: "Built the frontend from the design, for travel agents: trips, wallet, reports and package pricing.",
+      did: "Engineered the frontend travel agents rely on: trips, wallet, reports and package pricing.",
     },
     {
       title: "CRM system",
-      did: "Designed about 70% of the screens, then built the whole frontend, the form checks and some of the .NET backend.",
+      did: "Shaped about 70% of the interface, then engineered the whole frontend, rigorous validation and part of the .NET backend.",
     },
   ],
 };

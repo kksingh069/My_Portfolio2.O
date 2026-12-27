@@ -20,16 +20,16 @@ export const metadata = {
   metadataBase: new URL("https://my-portfolio2-o.vercel.app"),
   title: "Krishna Kant Singh — Software Developer",
   description:
-    "Software developer building fast, scalable web apps — clean code, solid APIs and polished interfaces.",
+    "Software developer engineering web products end to end: resilient architecture, dependable APIs and refined interfaces.",
   openGraph: {
     title: "Krishna Kant Singh — Software Developer",
-    description: "Full-stack web apps, APIs and polished interfaces. Selected work, process and contact.",
+    description: "Full-stack products, resilient APIs and refined interfaces. Selected work, process and contact.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Krishna Kant Singh — Software Developer",
-    description: "Full-stack web apps, APIs and polished interfaces.",
+    description: "Full-stack products, resilient APIs and refined interfaces.",
   },
 };
 
