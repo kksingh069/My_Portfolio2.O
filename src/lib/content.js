@@ -90,6 +90,7 @@ export const PROJECTS = [
     index: "01",
     title: "Evendoor",
     kind: "Rent deposit app for tenants",
+    folder: "paper", // colour of its folder: paper, blue or red
     year: "2026",
     tags: ["Next.js", "Express", "PostgreSQL"],
     cover: "",
@@ -115,6 +116,7 @@ export const PROJECTS = [
     index: "02",
     title: "Tracewise",
     kind: "LLM observability platform",
+    folder: "blue",
     year: "2026",
     tags: ["Next.js", "Express", "PostgreSQL"],
     cover: "pulse",
@@ -140,6 +142,7 @@ export const PROJECTS = [
     index: "03",
     title: "Career OS",
     kind: "AI career planning app",
+    folder: "red",
     year: "2026",
     tags: ["Next.js", "LangGraph", "MongoDB"],
     cover: "aether",
@@ -213,5 +216,12 @@ export const PRINCIPLES = [
 ];
 
 /* ── Toolkit marquee ───────────────────────────────────────── */
+/* Small tabs in the Code × Craft panel. A star marks the ones used most. */
+export const SKILLS = [
+  { title: "Frontend", items: ["React*", "Next.js*", "JavaScript*", "HTML", "CSS", "Tailwind CSS", "GSAP", "Three.js"] },
+  { title: "Backend & data", items: ["Node.js*", "Express", "REST APIs", ".NET", "PostgreSQL*", "MongoDB", "SQL"] },
+  { title: "AI & tools", items: ["LangGraph", "Gemini", "Groq", "Git & GitHub*", "GitHub Actions", "Vercel", "Figma*"] },
+];
+
 export const TOOLKIT_A = ["Next.js", "React", "JavaScript", "Node.js", "Express", "PostgreSQL", "MongoDB"];
 export const TOOLKIT_B = ["Tailwind", "shadcn/ui", "LangGraph", "Gemini", "GSAP", "Three.js", "Figma", "Vercel"];

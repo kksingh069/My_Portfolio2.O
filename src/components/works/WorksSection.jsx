@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { JOB, PROJECTS } from "@/lib/content";
@@ -10,62 +11,35 @@ import "./works.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** A project folder: its papers rise and fan out when you point at it. */
 function WorkCard({ project, onOpen }) {
-  const cardRef = useRef(null);
-
-  // Subtle 3D tilt toward the cursor
-  useEffect(() => {
-    const card = cardRef.current;
-    if (!card || window.matchMedia("(pointer: coarse)").matches) return;
-    const media = card.querySelector(".kks-work-frame");
-    const rx = gsap.quickTo(media, "rotationX", { duration: 0.8, ease: "power3.out" });
-    const ry = gsap.quickTo(media, "rotationY", { duration: 0.8, ease: "power3.out" });
-
-    const move = (e) => {
-      const r = media.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      ry(px * 8);
-      rx(-py * 8);
-    };
-    const leave = () => { rx(0); ry(0); };
-    card.addEventListener("mousemove", move);
-    card.addEventListener("mouseleave", leave);
-    return () => {
-      card.removeEventListener("mousemove", move);
-      card.removeEventListener("mouseleave", leave);
-    };
-  }, []);
-
   return (
     <a
-      ref={cardRef}
       href={`#${project.id}`}
       className="kks-work-card"
       data-cursor="Open"
       onClick={(e) => { e.preventDefault(); onOpen(project.id); }}
       aria-haspopup="dialog"
     >
-      <div className="kks-work-frame">
-        <div className="kks-work-reveal">
-          <div className="kks-work-media">
-            <ProjectMedia project={project} />
-          </div>
+      <div className="kks-folder" data-colour={project.folder}>
+        <span className="kks-folder-back" />
+        <div className="kks-sheet kks-sheet--cover"><ProjectMedia project={project} /></div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <div className="kks-sheet kks-sheet--app"><img src={project.screen} alt="" loading="lazy" /></div>
+        <div className="kks-sheet kks-sheet--note">{project.idea}</div>
+        <div className="kks-folder-front">
+          <h3 className="kks-work-title">{project.title}</h3>
+          <span className="kks-folder-go" aria-hidden="true"><ArrowUpRight size={18} weight="bold" /></span>
         </div>
-        <span className="kks-work-open" aria-hidden="true">View case study <i>+</i></span>
       </div>
-
-      <div className="kks-work-info">
-        <h3 className="kks-work-title">{project.title}</h3>
-        <p className="kks-work-kind">{project.kind}</p>
-      </div>
+      <p className="kks-work-kind">{project.kind}</p>
     </a>
   );
 }
 
 /**
- * Selected Work — small cards in a row. Each cover is unmasked by a clip-path wipe
- * while the image inside counter-scrolls. The details are in the drawer.
+ * Selected Work — each project is a folder with its papers inside.
+ * The details are in the drawer.
  */
 export default function WorksSection() {
   const sectionRef = useRef(null);
@@ -83,42 +57,11 @@ export default function WorksSection() {
         scrollTrigger: { trigger: sectionRef.current, start: "top 70%", once: true },
       });
 
-      gsap.utils.toArray(".kks-work-card").forEach((card) => {
-        const reveal = card.querySelector(".kks-work-reveal");
-        const media = card.querySelector(".kks-work-media");
-        const info = card.querySelectorAll(".kks-work-title, .kks-work-kind");
-
-        // Mask wipe up
-        gsap.fromTo(reveal,
-          { clipPath: "inset(100% 0% 0% 0%)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            duration: 1.4,
-            ease: "expo.out",
-            scrollTrigger: { trigger: card, start: "top 85%", once: true },
-          }
-        );
-        gsap.fromTo(media, { scale: 1.35 }, {
-          scale: 1.1, duration: 1.8, ease: "expo.out",
-          scrollTrigger: { trigger: card, start: "top 85%", once: true },
-        });
-
-        // Inner counter-parallax while scrolling past
-        gsap.fromTo(media, { yPercent: -6 }, {
-          yPercent: 6,
-          ease: "none",
-          scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true },
-        });
-
-        // Staggered meta
-        gsap.from(info, {
-          y: 24,
-          autoAlpha: 0,
-          duration: 0.9,
-          stagger: 0.06,
-          ease: "power3.out",
-          scrollTrigger: { trigger: card, start: "top 70%", once: true },
-        });
+      // The papers slide up into view. Without a mouse, a folder opens by itself mid-screen.
+      const touch = matchMedia("(hover: none)").matches;
+      gsap.utils.toArray(".kks-folder").forEach((folder) => {
+        ScrollTrigger.create({ trigger: folder, start: "top 80%", once: true, onEnter: () => folder.classList.add("is-in") });
+        if (touch) ScrollTrigger.create({ trigger: folder, start: "center 68%", end: "center 18%", toggleClass: "is-open" });
       });
     }, sectionRef);
 

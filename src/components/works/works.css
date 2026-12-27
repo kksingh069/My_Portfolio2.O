@@ -55,67 +55,117 @@
 /* ── Grid ─────────────────────────────── */
 .kks-works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem 2.25rem; max-width: 66rem; }
 
-/* ── Card ─────────────────────────────── */
-.kks-work-card {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  cursor: none;
-}
-
-.kks-work-frame {
+/* ── Folder ───────────────────────────── */
+.kks-work-card { display: block; color: inherit; text-decoration: none; cursor: none; }
+.kks-folder {
+  --in: 0;   /* 1 = the papers have come up */
+  --fan: 0;  /* 1 = open: the papers fan out and the front leans forward */
+  --ease: 0.8s var(--kks-ease-out);
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 0.86;
   container-type: inline-size;
-  perspective: 1200px;
-  transform-style: preserve-3d;
-  will-change: transform;
+  perspective: 900px;
 }
-.kks-work-reveal {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 4px;
-  will-change: clip-path;
-}
-.kks-work-media {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-  transition: filter 0.6s var(--kks-ease-out);
-}
-.kks-work-card:hover .kks-work-media { filter: saturate(1.15) brightness(1.05); }
+.kks-folder[data-colour="paper"] { --folder: #f2f1ec; --behind: #c9c7bd; --on: var(--kks-ink); }
+.kks-folder[data-colour="blue"] { --folder: #2b4bff; --behind: #1b32b8; --on: #fff; }
+.kks-folder[data-colour="red"] { --folder: #ff5a36; --behind: #bf3a1c; --on: var(--kks-ink); }
+.kks-folder.is-in { --in: 1; }
+.kks-folder.is-open,
+.kks-work-card:hover .kks-folder,
+.kks-work-card:focus-visible .kks-folder { --fan: 1; }
 
-.kks-work-info { margin-top: 1rem; }
+/* The back and the front have the same shape: a sheet with a tab on its left */
+.kks-folder-back,
+.kks-folder-front { position: absolute; inset: 24% 0 0; border-radius: 0 12px 12px 12px; background: var(--behind); }
+.kks-folder-back::before,
+.kks-folder-front::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 46%;
+  height: 7cqw;
+  border-radius: 12px 0 0 0;
+  background: inherit;
+  clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%);
+}
+.kks-folder-front {
+  inset: 43% 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 6cqw;
+  background: var(--folder);
+  color: var(--on);
+  box-shadow: 0 -10px 24px rgba(10, 10, 10, 0.22);
+  transform-origin: 50% 100%;
+  transform: rotateX(calc(var(--fan) * -20deg));
+  transition: transform var(--ease);
+}
+.kks-folder-front::before { left: 0; width: 38%; }
+
+.kks-sheet {
+  position: absolute;
+  left: 6%;
+  top: 9%;
+  width: 76%;
+  height: 74%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(10, 10, 10, 0.28);
+  transform:
+    translate(calc(var(--x) * var(--fan)), calc((1 - var(--in)) * 45% + var(--y) * var(--fan)))
+    rotate(calc(var(--in) * var(--lean) + var(--fan) * var(--more)));
+  transition: transform var(--ease);
+}
+.kks-sheet img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.kks-sheet--cover { --x: -5%; --y: -13%; --lean: -4deg; --more: -6deg; }
+.kks-sheet--app { left: 20%; top: 6%; --x: 5%; --y: -20%; --lean: 4deg; --more: 5deg; transition-delay: 0.05s; }
+.kks-sheet--note {
+  left: 12%;
+  top: 21%;
+  padding: 4cqw 5cqw;
+  --x: 0%;
+  --y: -20%;
+  --lean: -1deg;
+  --more: 0deg;
+  transition-delay: 0.1s;
+  color: var(--kks-ink);
+  font-family: var(--font-inter-tight), Arial, sans-serif;
+  font-weight: 600;
+  font-size: 5.6cqw;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
 .kks-work-title {
   margin: 0;
   font-family: var(--font-inter-tight), Arial, sans-serif;
   font-weight: 600;
-  font-size: 1.45rem;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  position: relative;
-  width: fit-content;
+  font-size: 9.5cqw;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
-.kks-work-title::after {
-  content: "↗";
-  display: inline-block;
-  margin-left: 0.3em;
-  font-size: 0.6em;
-  vertical-align: top;
-  opacity: 0;
-  transform: translate(-6px, 6px);
-  transition: all 0.5s var(--kks-ease-out);
+.kks-folder-go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 11cqw;
+  height: 11cqw;
+  border-radius: 4px;
+  background: var(--on);
+  color: var(--folder);
 }
-.kks-work-card:hover .kks-work-title::after { opacity: 1; transform: none; }
-
 .kks-work-kind {
-  margin: 0.25rem 0 0;
+  margin: 1rem 0 0;
   font-family: var(--font-albert-sans), sans-serif;
   font-weight: 400;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: rgba(242, 241, 236, 0.68);
 }
+.kks-work-card:focus-visible { outline: 2px solid var(--kks-blue-soft); outline-offset: 10px; border-radius: 6px; }
 
 /* ── At work: a quiet list, in words only ── */
 .kks-works-job { max-width: 66rem; margin-top: 6.5rem; }
@@ -175,7 +225,6 @@
   color: #fff;
   mix-blend-mode: difference;
 }
-.kks-work-frame .kks-cover-word { left: 10%; bottom: 13%; font-size: 17cqw; } /* clear of the zoom */
 .kks-cover-word--ink { color: var(--kks-ink); mix-blend-mode: normal; }
 
 /* Monolith — Swiss grid */
@@ -196,7 +245,6 @@
 .kks-mono-grid .is-ink  { background: var(--kks-ink); border-color: var(--kks-ink); }
 .kks-mono-grid .is-red  { background: #ff5a36; border-color: #ff5a36; grid-row: span 2; }
 .kks-mono-grid .is-blue { background: var(--kks-blue); border-color: var(--kks-blue); grid-column: span 2; }
-.kks-work-card:hover .kks-mono-grid .is-ink { transform: rotate(90deg) scale(0.6); }
 .kks-cover-meta {
   position: absolute;
   right: 6%;
@@ -249,49 +297,9 @@
 /* Phones: one card is still the main thing, but the next one shows */
 @media (max-width: 640px) {
   .kks-works-grid { grid-template-columns: 1fr 1fr; }
-  .kks-work-card .kks-work-open { display: none; }
-  .kks-work-title { font-size: 1.15rem; }
   .kks-work-kind { font-size: 0.8rem; }
   .kks-works-job { margin-top: 4.5rem; padding-right: 2rem; } /* the cable runs on the right */
   .kks-job-list li { grid-template-columns: 1fr; }
   .kks-job-list h4 { font-size: 1.2rem; }
 }
 
-/* "View case study +" glass chip that rises on hover */
-.kks-work-open {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.55rem 0.6rem 0.55rem 1rem;
-  border-radius: 999px;
-  font-family: var(--font-space-mono), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(14px) saturate(160%);
-  opacity: 0;
-  transform: translateY(12px) translateZ(50px);
-  transition: opacity 0.5s var(--kks-ease-out), transform 0.5s var(--kks-ease-out);
-}
-.kks-work-open i {
-  display: grid;
-  place-items: center;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--kks-ink);
-  font-style: normal;
-  font-size: 0.8rem;
-}
-.kks-work-card:hover .kks-work-open,
-.kks-work-card:focus-visible .kks-work-open { opacity: 1; transform: translateY(0) translateZ(50px); }
-.kks-work-card:focus-visible { outline: 2px solid var(--kks-blue-soft); outline-offset: 8px; border-radius: 6px; }
-@media (pointer: coarse) { .kks-work-open { opacity: 1; transform: none; } }
