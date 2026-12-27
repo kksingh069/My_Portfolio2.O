@@ -17,7 +17,7 @@ export const SITE = {
 export const SOCIALS = [
   { label: "GitHub",   href: "https://github.com/kksingh069" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/krishna-kant2/" },
-  { label: "X", href: "" }, // no link yet: shows "soon". Write "https://x.com/your-name" here
+  { label: "X", href: "https://x.com/kksingh069" },
   // Hidden for now: write the profile link and remove the two slashes
   // { label: "LeetCode", href: "https://leetcode.com/u/your-name" },
 ];
