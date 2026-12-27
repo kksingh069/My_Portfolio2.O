@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROJECTS } from "@/lib/content";
+import { JOB, PROJECTS } from "@/lib/content";
 import ProjectDrawer, { ProjectMedia } from "./ProjectDrawer";
 import { CableLayer } from "@/components/cable/CableRun";
 import "./works.css";
@@ -147,6 +147,19 @@ export default function WorksSection() {
 
       <div className="kks-works-grid">
         {PROJECTS.map((p) => <WorkCard key={p.id} project={p} onOpen={open} />)}
+      </div>
+
+      <div className="kks-works-job">
+        <h3 className="kks-job-title">{JOB.title}</h3>
+        <p className="kks-job-role">{JOB.role}</p>
+        <ul className="kks-job-list">
+          {JOB.projects.map((p) => (
+            <li key={p.title}>
+              <h4>{p.title}</h4>
+              <p>{p.did}</p>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <ProjectDrawer projects={PROJECTS} activeId={activeId} onClose={close} onChange={setActiveId} />

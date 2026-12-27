@@ -6,6 +6,6 @@
 .kks-process-track { position: relative; }
 .kks-process-track > .kks-cable { left: 0; width: 100%; margin: 0; }
 /* The words and cards lie on top of it */
-.kks-works-header, .kks-works-grid, .kks-process-intro { position: relative; z-index: 2; }
+.kks-works-header, .kks-works-grid, .kks-works-job, .kks-process-intro { position: relative; z-index: 2; }
 /* It takes the place of the thin blue ring */
 .kks-about-arc { display: none; }

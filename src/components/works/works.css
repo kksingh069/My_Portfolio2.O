@@ -116,6 +116,45 @@
   font-size: 0.85rem;
   color: rgba(242, 241, 236, 0.68);
 }
+
+/* ── At work: a quiet list, in words only ── */
+.kks-works-job { max-width: 66rem; margin-top: 6.5rem; }
+.kks-job-title {
+  margin: 0;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.kks-job-role,
+.kks-job-list p {
+  margin: 0;
+  font-family: var(--font-albert-sans), sans-serif;
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(242, 241, 236, 0.68);
+}
+.kks-job-role { margin-top: 0.7rem; }
+.kks-job-list p { text-wrap: balance; }
+.kks-job-list { list-style: none; margin: 2.25rem 0 0; padding: 0; }
+.kks-job-list li {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0.4rem 2.25rem;
+  align-items: baseline;
+  padding: 1.35rem 0;
+  border-top: 1px solid rgba(242, 241, 236, 0.16);
+}
+.kks-job-list h4 {
+  margin: 0;
+  font-family: var(--font-inter-tight), Arial, sans-serif;
+  font-weight: 600;
+  font-size: 1.45rem;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
 /* ═══ Covers ═══════════════════════════ */
 .kks-cover {
   position: absolute;
@@ -213,6 +252,9 @@
   .kks-work-card .kks-work-open { display: none; }
   .kks-work-title { font-size: 1.15rem; }
   .kks-work-kind { font-size: 0.8rem; }
+  .kks-works-job { margin-top: 4.5rem; padding-right: 2rem; } /* the cable runs on the right */
+  .kks-job-list li { grid-template-columns: 1fr; }
+  .kks-job-list h4 { font-size: 1.2rem; }
 }
 
 /* "View case study +" glass chip that rises on hover */

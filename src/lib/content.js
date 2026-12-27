@@ -162,6 +162,26 @@ export const PROJECTS = [
   },
 ];
 
+/* ── Work done at the job: words only, no company name, links or screens ── */
+export const JOB = {
+  title: "At work",
+  role: "Software Designer at a travel company, 2024 to now",
+  projects: [
+    {
+      title: "Travel booking website",
+      did: "Built the frontend from the design: trip search, tours and activities, connected to live APIs.",
+    },
+    {
+      title: "Agent dashboard",
+      did: "Built the frontend from the design, for travel agents: trips, wallet, reports and package pricing.",
+    },
+    {
+      title: "CRM system",
+      did: "Designed about 70% of the screens, then built the whole frontend, the form checks and some of the .NET backend.",
+    },
+  ],
+};
+
 /* ── Process (pinned horizontal scroll) ────────────────────── */
 export const PROCESS = [
   {

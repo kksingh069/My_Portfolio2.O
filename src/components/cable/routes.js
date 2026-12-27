@@ -113,8 +113,8 @@ export function secondPart(r) {
     left: panel.offsetLeft, wide: panel.offsetWidth, top: c + panel.offsetTop, bottom: c + panel.offsetTop + panel.offsetHeight,
     text: place(process, `.kks-process-panel:nth-of-type(${i + 1}) .kks-pp-body`),
   }));
-  const [title, cards, idea, speaks, count] = [
-    [work, ".kks-works-title"], [work, ".kks-works-grid"],
+  const [title, cards, job, idea, speaks, count] = [
+    [work, ".kks-works-title"], [work, ".kks-works-grid"], [work, ".kks-works-job"],
     [process, ".kks-process-title"], [stats, ".kks-stats-headline"], [stats, ".kks-stats-grid"],
   ].map(([layer, name]) => place(layer, name));
   let points;
@@ -137,8 +137,10 @@ export function secondPart(r) {
       [(between + side) / 2, (title.bottom + cards.top) / 2 + r * 0.4],
       [side - r * 2, cards.top + r * 3],
       [side + r, (cards.top * 2 + cards.bottom) / 3],
-      [side - r * 1.6, cards.bottom - r * 3],
-      [w * 0.72, (cards.bottom + c) / 2 + r],
+      [side - r * 1.6, (cards.bottom + job.top) / 2],
+      [side + r * 0.4, (job.top + job.bottom) / 2],
+      [side - r * 1.6, job.bottom - r * 3],
+      [w * 0.72, (job.bottom + c) / 2 + r],
       [turn + r * 5, c + r * 1.2],
       [turn, c + h * 0.3],
       [turn, c + h * 0.62],
@@ -177,6 +179,9 @@ export function secondPart(r) {
         [w * 0.68, alone.top - top + alone.height * 0.3],
         [w * 0.82, alone.top - top + alone.height * 0.75],
       ] : [[right, cards.bottom]]),
+      [right - r * 2, job.top],
+      [right - r * 0.5, (job.top + job.bottom) / 2],
+      [right, job.bottom - r * 2],
       [w * 0.76, c - r * 4],
       [w * 0.36, c + r * 5],
       [side(0), c + r * 18],
