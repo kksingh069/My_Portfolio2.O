@@ -38,7 +38,7 @@
 }
 .kks-cap-header .kks-eyebrow {
   grid-column: 1 / -1;
-  color: rgba(10, 10, 10, 0.55);
+  color: rgba(10, 10, 10, 0.68);
 }
 
 .kks-cap-title {
@@ -59,7 +59,7 @@
   font-family: var(--font-albert-sans), sans-serif;
   font-size: 0.95rem;
   line-height: 1.55;
-  font-weight: 300;
+  font-weight: 400;
   color: rgba(10, 10, 10, 0.6);
   margin: 0;
 }
@@ -92,10 +92,10 @@
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(10, 10, 10, 0.5);
+  color: rgba(10, 10, 10, 0.68);
   background: var(--kks-paper-2);
   padding: 0.45rem 0.7rem;
   min-width: 15rem;
@@ -136,7 +136,7 @@
 }
 .kks-cap-tags span {
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   border: 1px solid rgba(10, 10, 10, 0.2);

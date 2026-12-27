@@ -54,7 +54,7 @@
 .kks-menu-number {
   font-family: var(--font-space-mono), monospace;
   font-size: 0.75rem;
-  color: rgba(0, 0, 0, 0.35);
+  color: rgba(0, 0, 0, 0.68);
   letter-spacing: 0.05em;
   position: absolute;
   left: 0;
@@ -184,14 +184,14 @@
   gap: 2rem;
   border-top: 1px solid rgba(0, 0, 0, 0.1);
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.65rem;
-  color: rgba(0, 0, 0, 0.4);
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.68);
   letter-spacing: 0.04em;
   line-height: 1.7;
 }
 
 .kks-menu-footer a {
-  color: rgba(0, 0, 0, 0.55);
+  color: rgba(0, 0, 0, 0.68);
   text-decoration: none;
   transition: color 0.3s ease;
 }
@@ -218,8 +218,8 @@
 
 .kks-menu-trigger-label {
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   /* same white-floor-shadow system, scaled for smaller text */
   text-shadow:

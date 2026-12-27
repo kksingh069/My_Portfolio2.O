@@ -165,7 +165,8 @@ export default function Menu() {
               </span>
               <span style={{ textAlign: "right" }}>
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
-                India &mdash; Open to Collaborations
+                {SITE.resume && <><a href={SITE.resume} download>Download resume</a><br /></>}
+                India &mdash; Open to remote work
               </span>
             </motion.div>
           </motion.div>

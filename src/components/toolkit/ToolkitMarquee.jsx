@@ -87,7 +87,7 @@ export default function ToolkitMarquee() {
   return (
     <section ref={sectionRef} className="kks-tk-section" data-no-fade data-header="dark" aria-label="Toolkit">
       <div className="kks-tk-label">
-        <span className="kks-eyebrow">(06) — Toolkit</span>
+        <span className="kks-eyebrow">(05) — Toolkit</span>
         <span className="kks-tk-label-right">Scroll faster ↓</span>
       </div>
       <Row items={TOOLKIT_A} />

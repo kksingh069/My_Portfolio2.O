@@ -1,4 +1,4 @@
-import { interTight, jetbrainsMono, instrumentSerif, inter, playfairDisplay, bebasNeue, spaceMono, urbanist, albertSans } from "@/lib/fonts";
+import { interTight, playfairDisplay, bebasNeue, spaceMono, albertSans } from "@/lib/fonts";
 import "./globals.css";
 import "./kks-theme.css";
 import "../components/menu/menu.css";
@@ -17,6 +17,7 @@ import ScrollHUD from "@/components/fx/ScrollHUD";
 import EasterEgg from "@/components/fx/EasterEgg";
 
 export const metadata = {
+  metadataBase: new URL("https://my-portfolio2-o.vercel.app"),
   title: "Krishna Kant Singh — Software Developer",
   description:
     "Software developer building fast, scalable web apps — clean code, solid APIs and polished interfaces.",
@@ -41,7 +42,7 @@ export default function RootLayout({ children }) {
     <html
       suppressHydrationWarning
       lang="en"
-      className={`${interTight.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} ${inter.variable} ${playfairDisplay.variable} ${bebasNeue.variable} ${spaceMono.variable} ${urbanist.variable} ${albertSans.variable} h-full antialiased`}
+      className={`${interTight.variable} ${playfairDisplay.variable} ${bebasNeue.variable} ${spaceMono.variable} ${albertSans.variable} h-full antialiased`}
     >
       <head>
         {/* Runs before paint: skip the loader instantly on repeat visits (no flash) */}

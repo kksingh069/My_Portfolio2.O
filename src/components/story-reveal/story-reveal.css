@@ -23,7 +23,7 @@
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   z-index: 5;
@@ -99,8 +99,8 @@
 }
 .kks-story-mono {
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.6);
 }
@@ -170,5 +170,5 @@ html[data-soft-ground] header * { backdrop-filter: none !important; }
 
   .kks-story-statement { padding: 0 1.5rem; text-align: center; }
   .kks-story-big { font-size: 17vw; }
-  .kks-story-mono { font-size: 0.6rem; letter-spacing: 0.14em; white-space: normal; }
+  .kks-story-mono { font-size: 0.75rem; letter-spacing: 0.1em; white-space: normal; }
 }

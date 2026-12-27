@@ -35,8 +35,8 @@ html[data-ground="light"] .kks-hud { color: var(--kks-ink); }
   display: flex;
   flex-direction: column;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
 }
@@ -75,7 +75,7 @@ html[data-ground="light"] .kks-hud { color: var(--kks-ink); }
   top: 6.5rem;
   left: 6px;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   color: var(--kks-blue);
 }
 
@@ -94,7 +94,7 @@ html[data-ground="light"] .kks-hud { color: var(--kks-ink); }
   background: var(--kks-ink);
   color: var(--kks-paper);
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -116,8 +116,8 @@ html[data-ground="light"] .kks-hud { color: var(--kks-ink); }
   align-items: center;
   justify-content: center;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #000;
   white-space: nowrap;

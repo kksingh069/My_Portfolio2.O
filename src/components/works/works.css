@@ -46,10 +46,10 @@
 .kks-works-sub {
   margin: 0;
   font-family: var(--font-albert-sans), sans-serif;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 0.95rem;
   line-height: 1.55;
-  color: rgba(242, 241, 236, 0.55);
+  color: rgba(242, 241, 236, 0.68);
 }
 
 /* ── Grid ─────────────────────────────── */
@@ -112,9 +112,9 @@
 .kks-work-kind {
   margin: 0.25rem 0 0;
   font-family: var(--font-albert-sans), sans-serif;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 0.85rem;
-  color: rgba(242, 241, 236, 0.5);
+  color: rgba(242, 241, 236, 0.68);
 }
 /* ═══ Covers ═══════════════════════════ */
 .kks-cover {
@@ -163,9 +163,9 @@
   right: 6%;
   bottom: 5%;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.14em;
-  color: rgba(10, 10, 10, 0.5);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: rgba(10, 10, 10, 0.68);
   writing-mode: vertical-rl;
 }
 
@@ -227,8 +227,8 @@
   padding: 0.55rem 0.6rem 0.55rem 1rem;
   border-radius: 999px;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #fff;
   background: rgba(255, 255, 255, 0.12);

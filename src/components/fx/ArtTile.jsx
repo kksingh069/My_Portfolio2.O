@@ -103,9 +103,6 @@ export default function ArtTile({ kind, fit }) {
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          <text x="14" y="60" fill="#5cff9d" fontFamily="monospace" fontSize="34" fontWeight="700">98</text>
-          <text x="14" y="78" fill="#5cff9d" fillOpacity="0.6" fontFamily="monospace" fontSize="8" letterSpacing="2">LIGHTHOUSE</text>
-          <text x="14" y="244" fill="#5cff9d" fontFamily="monospace" fontSize="9" letterSpacing="2">60 FPS</text>
         </Svg>
       );
   }

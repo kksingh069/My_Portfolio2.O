@@ -11,19 +11,20 @@ export const SITE = {
   location: "India",
   timezone: "Asia/Kolkata",
   available: true,
+  resume: "", // put the PDF in /public and write its path here, like "/krishna-kant-singh-resume.pdf": the download buttons then appear
 };
 
 export const SOCIALS = [
   { label: "GitHub",   href: "https://github.com/kksingh069" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/krishna-kant2/" },
-  { label: "X / Twitter", href: "https://x.com/" },
-  { label: "LeetCode", href: "https://leetcode.com/" },
+  // Hidden until the accounts are ready: write the profile link and remove the two slashes
+  // { label: "X", href: "https://x.com/your-name" },
+  // { label: "LeetCode", href: "https://leetcode.com/u/your-name" },
 ];
 
 export const NAV = [
   { label: "About",   target: "#about" },
   { label: "Work",    target: "#work" },
-  { label: "Principles", target: "#principles" },
   { label: "Process", target: "#process" },
   { label: "Contact", target: "#contact" },
 ];
@@ -39,8 +40,8 @@ export const CAPABILITIES = [
   },
   {
     title: "Frontend Engineering",
-    note: "Fast, typed, accessible interfaces",
-    tags: ["TypeScript", "Tailwind", "a11y"],
+    note: "Fast, accessible interfaces",
+    tags: ["JavaScript", "Tailwind", "a11y"],
     art: "mesh",
     indent: 3,
   },
@@ -103,6 +104,9 @@ export const PROJECTS = [
       "A private link for the landlord, in English and Hindi",
       "Every cut needs a reason, an amount and a bill",
     ],
+    hard:
+      "Rent agreements hold Aadhaar and PAN numbers, so the agreement is read inside the browser and never leaves the device. That ruled out AI. Plain rules do the reading, and the page says what they can miss.",
+    screen: "/work/evendoor-app.webp", // the real app, shown in the drawer
     live: "https://evendoor.vercel.app",
     code: "https://github.com/kksingh069/evendoor",
   },
@@ -125,6 +129,9 @@ export const PROJECTS = [
       "Alerts and budgets that warn before the bill does",
       "A Prompt Lab that finds the cheapest good answer",
     ],
+    hard:
+      "A server on Vercel can freeze the moment it replies, before its trace is sent. So the app sends the trace after the reply, and the user never waits for it.",
+    screen: "/work/tracewise-app.webp", // the real app, shown in the drawer
     live: "https://tracewise-web.vercel.app",
     code: "https://github.com/kksingh069/tracewise",
   },
@@ -147,6 +154,9 @@ export const PROJECTS = [
       "Three AI providers, so planning goes on when one is full",
       "A weekly coach that reads what slipped and suggests changes",
     ],
+    hard:
+      "Free AI models are often busy. Each one gets 25 seconds, then the next one tries. If all are busy, plain rules write the weekly review from the real numbers.",
+    screen: "/work/career-os-app.webp", // the real app, shown in the drawer
     live: "https://career-os-beige-tau.vercel.app",
     code: "",
   },
@@ -156,38 +166,32 @@ export const PROJECTS = [
 export const PROCESS = [
   {
     no: "01",
-    title: "Plan",
-    body: "I start with the why — goals, users, constraints. Requirements turn into a clear architecture and tech stack.",
-    deliverables: ["Requirements", "Architecture", "Tech audit"],
+    title: "Ask",
+    body: "Who needs it, and what can go wrong? I write the edge cases down before the code.",
+    proof: "Evendoor began with a survey, not an app",
   },
   {
     no: "02",
-    title: "Prototype",
-    body: "Quick wireframes and a working prototype, plus API contracts — so we can test the idea before writing the real thing.",
-    deliverables: ["Wireframes", "Prototype", "API contracts"],
+    title: "Build",
+    body: "Small phases. Each one works, is tested and goes online before the next one starts.",
+    proof: "Tracewise was built in 12 phases",
   },
   {
     no: "03",
-    title: "Build",
-    body: "Clean, typed, component-driven code with tests. Front end, back end and data, tuned for real devices, not just my laptop.",
-    deliverables: ["Full-stack build", "Tests & CI", "QA on devices"],
-  },
-  {
-    no: "04",
-    title: "Ship",
-    body: "Deployment, monitoring and performance budgets locked in. Then we ship — and I stay around to iterate.",
-    deliverables: ["Deployment", "Lighthouse 90+", "Docs & handover"],
+    title: "Improve",
+    body: "After launch I look at real use, and fix what is slow or unclear.",
+    proof: "Career OS: 8 database trips became 1",
   },
 ];
 
-/* ── Swiss "Principles" section ──────────────────────────── */
+/* ── Swiss "Principles" section (hidden: not on the page now) ──────────────────────────── */
 export const PRINCIPLES = [
-  { no: "01", title: "Readable code first", body: "Code is read far more than it's written. Clear names, small functions and types do the talking." },
+  { no: "01", title: "Readable code first", body: "Code is read far more than it's written. Clear names, small functions do the talking." },
   { no: "02", title: "Systems over screens", body: "Components, APIs and tests — so the hundredth feature is as solid as the first." },
   { no: "03", title: "Ship, then sharpen", body: "Working software beats perfect plans. Ship small, measure, then improve what matters." },
   { no: "04", title: "Fast is a feature", body: "Beautiful is pointless at 4 seconds. Performance budgets are part of the build." },
 ];
 
 /* ── Toolkit marquee ───────────────────────────────────────── */
-export const TOOLKIT_A = ["Next.js", "React", "TypeScript", "JavaScript", "Node.js", "Express", "PostgreSQL", "MongoDB"];
+export const TOOLKIT_A = ["Next.js", "React", "JavaScript", "Node.js", "Express", "PostgreSQL", "MongoDB"];
 export const TOOLKIT_B = ["Tailwind", "shadcn/ui", "LangGraph", "Gemini", "GSAP", "Three.js", "Figma", "Vercel"];

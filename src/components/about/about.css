@@ -54,7 +54,7 @@
 }
 
 .kks-about-eyebrow {
-  color: rgba(10, 10, 10, 0.55);
+  color: rgba(10, 10, 10, 0.68);
   margin-bottom: 2.5rem;
 }
 
@@ -119,8 +119,8 @@
   padding: 0.9rem 0;
   border-top: 1px solid var(--kks-line-dark);
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .kks-about-fact:last-child { border-bottom: 1px solid var(--kks-line-dark); }

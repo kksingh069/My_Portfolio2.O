@@ -17,8 +17,8 @@
   align-items: center;
   padding: 0 3rem 2rem;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .kks-tk-label .kks-eyebrow { color: rgba(255, 255, 255, 0.85); }

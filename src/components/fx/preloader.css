@@ -58,7 +58,7 @@ html.kks-seen .kpl { display: none; }
 
 /* ── Logotype ──────────────────────────── */
 .kpl-word {
-  font-family: var(--font-inter-tight), var(--font-inter), sans-serif;
+  font-family: var(--font-inter-tight), sans-serif;
   font-weight: 800;
   font-size: min(16.5vw, 34vh);
   line-height: 0.78;
@@ -113,7 +113,7 @@ html.kks-seen .kpl { display: none; }
   display: flex;
   align-items: flex-start;
   gap: 0.15em;
-  font-family: var(--font-jetbrains-mono), var(--font-space-mono), monospace;
+  font-family: var(--font-space-mono), monospace;
   font-weight: 500;
   font-size: clamp(1.6rem, 2.6vw, 2.4rem);
   letter-spacing: -0.02em;
@@ -139,7 +139,7 @@ html.kks-seen .kpl { display: none; }
   color: var(--kpl-dim);
 }
 .kpl-tag em {
-  font-family: var(--font-instrument-serif), serif;
+  font-family: var(--font-playfair-display), serif;
   font-style: italic;
   font-weight: 400;
   font-size: 1.25em;
@@ -152,9 +152,9 @@ html.kks-seen .kpl { display: none; }
   transform: translateX(-50%);
   height: 1.2em;
   overflow: hidden;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
+  font-family: var(--font-space-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--kpl-dim);
   white-space: nowrap;
@@ -178,9 +178,9 @@ html.kks-seen .kpl { display: none; }
 .kpl-meta { position: absolute; inset: 0; pointer-events: none; }
 .kpl-m {
   position: absolute;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-space-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--kpl-dim);
 }
@@ -197,7 +197,7 @@ html.kks-seen .kpl { display: none; }
   .kpl-dot { top: 64vh; }
   .kpl-count { top: calc(64vh + 1.2rem); }
   .kpl-tag { top: calc(64vh + 4.2rem); font-size: 0.85rem; }
-  .kpl-m { font-size: 0.55rem; letter-spacing: 0.12em; }
+  .kpl-m { font-size: 0.75rem; letter-spacing: 0.12em; }
   .kpl-m--tl { top: 1.4rem; left: 1.25rem; }
   .kpl-m--tr { top: 1.4rem; right: 1.25rem; }
   .kpl-m--bl { bottom: 1.4rem; left: 1.25rem; }

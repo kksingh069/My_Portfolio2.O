@@ -11,10 +11,10 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin, Observer);
 const LiquidEther = dynamic(() => import("./LiquidEther"), { ssr: false });
 
 const STATEMENT =
-  "I build and ship web applications end to end — clean, typed code, reliable APIs and fast, accessible interfaces. Design is my second language: it keeps everything I engineer simple to use and a pleasure to look at.";
+  "I build and ship web applications end to end — clean code, reliable APIs and fast, accessible interfaces. Design is my second language: it keeps everything I engineer simple to use and a pleasure to look at.";
 
 const FACTS = [
-  { k: "Currently", v: "Building Tracewise — LLM observability" },
+  { k: "Currently", v: "Building Evendoor — rent deposit app" },
   { k: "Focus", v: "Full-stack · AI apps · Clean UI" },
   { k: "Based in", v: `${SITE.location} — remote friendly` },
 ];

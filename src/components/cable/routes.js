@@ -102,9 +102,9 @@ export function firstPart(r) {
 
 /** From the panel to the end of the numbers. */
 export function secondPart(r) {
-  const layers = stack(["#work", "#principles", "#process", ".kks-stats-section"]);
-  const [work, principles, process, stats] = layers;
-  const [w, h, b, c, d] = [innerWidth, innerHeight, principles.top, process.top, stats.top];
+  const layers = stack(["#work", "#process", ".kks-stats-section"]);
+  const [work, process, stats] = layers;
+  const [w, h, c, d] = [innerWidth, innerHeight, process.top, stats.top];
   const end = d + stats.section.offsetHeight;
   const wide = isWide();
   const track = process.box.parentElement;
@@ -113,8 +113,8 @@ export function secondPart(r) {
     left: panel.offsetLeft, wide: panel.offsetWidth, top: c + panel.offsetTop, bottom: c + panel.offsetTop + panel.offsetHeight,
     text: place(process, `.kks-process-panel:nth-of-type(${i + 1}) .kks-pp-body`),
   }));
-  const [title, cards, rules, foot, idea, speaks, count] = [
-    [work, ".kks-works-title"], [work, ".kks-works-grid"], [principles, ".kks-sw-list"], [principles, ".kks-sw-foot"],
+  const [title, cards, idea, speaks, count] = [
+    [work, ".kks-works-title"], [work, ".kks-works-grid"],
     [process, ".kks-process-title"], [stats, ".kks-stats-headline"], [stats, ".kks-stats-grid"],
   ].map(([layer, name]) => place(layer, name));
   let points;
@@ -125,7 +125,6 @@ export function secondPart(r) {
     const grid = work.section.querySelector(".kks-works-grid").getBoundingClientRect();
     const side = Math.max((grid.right + w) / 2, w - r * 2); // the empty side, right of the cards
     const between = (title.right + sub.left) / 2;
-    const edge = w - r * 0.4; // along the right edge, half outside
     const turn = (idea.right + steps[0].left) / 2;
     const low = c + h * 0.88;
     const last = place(stats, ".kks-stat-item:last-child");
@@ -138,14 +137,8 @@ export function secondPart(r) {
       [(between + side) / 2, (title.bottom + cards.top) / 2 + r * 0.4],
       [side - r * 2, cards.top + r * 3],
       [side + r, (cards.top * 2 + cards.bottom) / 3],
-      [side - r * 3, cards.bottom - r * 3],
-      [w * 0.83, b],
-      [w * 0.79, b + (rules.top - b) * 0.42],
-      [w * 0.86, b + (rules.top - b) * 0.78],
-      [edge, rules.top + r * 2],
-      [edge, (rules.top + foot.bottom) / 2],
-      [edge - r * 0.6, foot.bottom - r * 2],
-      [w * 0.76, c - r * 1.4],
+      [side - r * 1.6, cards.bottom - r * 3],
+      [w * 0.72, (cards.bottom + c) / 2 + r],
       [turn + r * 5, c + r * 1.2],
       [turn, c + h * 0.3],
       [turn, c + h * 0.62],
@@ -169,6 +162,7 @@ export function secondPart(r) {
     ];
   } else {
     const [left, right] = [r * 2.1, w - r * 2.1];
+    const side = (step) => ((steps.length - step) % 2 ? left : right); // right after the last step
     const all = [...work.section.querySelectorAll(".kks-work-card")];
     const alone = all.length % 2 && w <= 640 && all.at(-1).getBoundingClientRect();
     const top = work.box.getBoundingClientRect().top;
@@ -183,16 +177,13 @@ export function secondPart(r) {
         [w * 0.68, alone.top - top + alone.height * 0.3],
         [w * 0.82, alone.top - top + alone.height * 0.75],
       ] : [[right, cards.bottom]]),
-      [w * 0.76, b - r * 4],
-      [w * 0.88, b + r * 14],
-      [right, rules.top - r * 12],
-      [right, (rules.top + foot.bottom) / 2],
-      [right, foot.bottom],
-      [w * 0.8, c + r * 2],
-      [right, idea.top],
+      [w * 0.76, c - r * 4],
+      [w * 0.36, c + r * 5],
+      [side(0), c + r * 18],
+      [side(0), idea.top],
       // From one side to the other, always in the space between two steps
       ...steps.flatMap((s, i) => {
-        const [from, to] = i % 2 ? [left, right] : [right, left];
+        const [from, to] = [side(i), side(i + 1)];
         return [
           ...(i ? [] : [[from, s.text.top]]),
           [from, (s.text.top + s.text.bottom) / 2],
@@ -213,7 +204,7 @@ export function secondPart(r) {
   return {
     layers, points,
     // Never plain blue on dark ground: the change is right at the edge
-    lights: [[r * 4, 1], [b - r * 8, 0.32], [b + r * 3, 0], [d - r * 5, 0], [d + r * 6, 0.28], [end - r * 8, 1]],
+    lights: [[r * 4, 1], [c - r * 8, 0.32], [c + r * 3, 0], [d - r * 5, 0], [d + r * 6, 0.28], [end - r * 8, 1]],
     // While the process section is held and moves sideways, that way counts too.
     scrolled: () => {
       const s = -work.section.getBoundingClientRect().top;

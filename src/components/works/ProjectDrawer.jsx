@@ -110,13 +110,15 @@ export default function ProjectDrawer({ projects, activeId, onClose, onChange })
                   <motion.h3 className="kks-drawer-idea" variants={rise}>{project.idea}</motion.h3>
 
                   <motion.div className="kks-drawer-media" variants={rise}>
-                    <ProjectMedia project={project} />
+                    <img className="kks-media-img" src={project.screen} alt={`${project.title}, the real app`} />
                   </motion.div>
 
                   <motion.p className="kks-drawer-summary" variants={rise}>{project.summary}</motion.p>
                   <motion.ul className="kks-drawer-list" variants={rise}>
                     {project.highlights.map((h) => <li key={h}>{h}</li>)}
                   </motion.ul>
+                  <motion.h4 className="kks-drawer-hard" variants={rise}>The hard part</motion.h4>
+                  <motion.p className="kks-drawer-story" variants={rise}>{project.hard}</motion.p>
                   <motion.p className="kks-drawer-made" variants={rise}>
                     {project.role}. Made with {project.tags.join(", ")}, {project.year}.
                   </motion.p>

@@ -10,9 +10,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
   { value: 3,   suffix: "",  label: "Full-stack products\nlive in production" },
-  { value: 216, suffix: "",  label: "Automated tests in\nEvendoor and Tracewise" },
+  { value: 294, suffix: "",  label: "Automated tests across\nall three products" },
   { value: 3,   suffix: "",  label: "AI providers with\nautomatic fallback" },
-  { value: 100, suffix: "%", label: "Free & open-source\nstack, $0 to run" },
+  { value: 2,   suffix: "",  label: "SDKs I wrote, for\nJavaScript and Python" },
 ];
 
 export default function StatsSection() {

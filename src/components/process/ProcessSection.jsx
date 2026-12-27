@@ -103,13 +103,13 @@ export default function ProcessSection() {
       <div ref={trackRef} className="kks-process-track">
         <CableLayer />
         <div className="kks-process-intro">
-          <span className="kks-eyebrow">(05) — Process</span>
+          <span className="kks-eyebrow">(04) — Process</span>
           <h2 className="kks-process-title">
             How an idea<br />becomes a <em>product</em>.
           </h2>
           <p className="kks-process-hint">
             <span className="kks-process-arrow" aria-hidden="true">→</span>
-            Four steps. Keep scrolling.
+            Three steps. Keep scrolling.
           </p>
         </div>
 
@@ -121,9 +121,7 @@ export default function ProcessSection() {
               <h3 className="kks-pp-title kks-pp-stagger">{step.title}</h3>
               <p className="kks-pp-text kks-pp-stagger">{step.body}</p>
               <ul className="kks-pp-list">
-                {step.deliverables.map((d) => (
-                  <li key={d} className="kks-pp-stagger"><span>+</span>{d}</li>
-                ))}
+                <li className="kks-pp-stagger"><span>+</span>{step.proof}</li>
               </ul>
             </div>
           </article>

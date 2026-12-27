@@ -85,7 +85,7 @@ export default function Header() {
               data-cursor-hover
             >
               <span
-                className="text-black text-[9px] tracking-[0.22em] uppercase"
+                className="text-black text-[12px] tracking-[0.08em] uppercase"
                 style={{ fontFamily: "var(--font-albert-sans)" }}
               >
                 Let&apos;s talk
@@ -102,7 +102,7 @@ export default function Header() {
               data-cursor-hover
             >
               <span
-                className="text-white text-[9px] tracking-[0.22em] uppercase"
+                className="text-white text-[12px] tracking-[0.08em] uppercase"
                 style={{ fontFamily: "var(--font-albert-sans)" }}
               >
                 Menu

@@ -22,8 +22,8 @@
   align-items: center;
   gap: 0.8rem;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.24em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .kks-eyebrow::before {

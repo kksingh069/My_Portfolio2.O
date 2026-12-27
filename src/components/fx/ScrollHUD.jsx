@@ -12,9 +12,8 @@ const SECTIONS = [
   ["about", "01 / About"],
   ["capabilities", "02 / Capabilities"],
   ["work", "03 / Work"],
-  ["principles", "04 / Principles"],
-  ["process", "05 / Process"],
-  ["contact", "07 / Contact"],
+  ["process", "04 / Process"],
+  ["contact", "06 / Contact"],
 ];
 
 /** Fixed bottom-left HUD: live scroll percentage + a progress hairline. */

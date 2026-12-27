@@ -135,7 +135,7 @@ export default function Footer() {
 
         <div className="kks-ft-inner">
           <div className="kks-ft-top">
-            <span className="kks-eyebrow">(07) — Contact</span>
+            <span className="kks-eyebrow">(06) — Contact</span>
             <Badge />
           </div>
 
@@ -171,6 +171,8 @@ export default function Footer() {
               <span className="kks-ft-email-icon">{copied ? <Check size={16} weight="bold" /> : <Copy size={16} />}</span>
               <span className={`kks-ft-email-tip${copied ? " is-on" : ""}`}>{copied ? "Copied!" : "Click to copy"}</span>
             </button>
+
+            {SITE.resume && <a href={SITE.resume} download className="kks-ft-resume">Download resume</a>}
           </div>
 
           <div className="kks-ft-cols" data-trail-off>
@@ -204,7 +206,7 @@ export default function Footer() {
             <div className="kks-ft-col">
               <span className="kks-ft-col-label">Local time</span>
               <p className="kks-ft-time"><LocalTime /> <small>IST · UTC+5:30</small></p>
-              <p className="kks-ft-note">Based in {SITE.location}.<br />Working with teams worldwide.</p>
+              <p className="kks-ft-note">Based in {SITE.location}.<br />Open to remote work.</p>
             </div>
 
             <div className="kks-ft-col kks-ft-col--end">

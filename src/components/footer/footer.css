@@ -148,10 +148,10 @@
   gap: 0.7rem;
   margin: 0 0 3.5rem;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(242, 241, 236, 0.45);
+  color: rgba(242, 241, 236, 0.68);
 }
 .kks-ft-hint-dot {
   width: 6px;
@@ -293,18 +293,26 @@
 .kks-ft-email-text {
   font-family: var(--font-albert-sans), sans-serif;
   font-size: clamp(1rem, 1.5vw, 1.35rem);
-  font-weight: 300;
+  font-weight: 400;
 }
 .kks-ft-email-icon { opacity: 0.6; display: inline-flex; }
+.kks-ft-resume {
+  font-family: var(--font-albert-sans), sans-serif;
+  font-size: 1.05rem;
+  color: var(--kks-paper);
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+.kks-ft-resume:hover { color: var(--kks-blue-soft); }
 .kks-ft-email-tip {
   position: absolute;
   left: 0;
   top: -1.8rem;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.55rem;
-  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(242, 241, 236, 0.5);
+  color: rgba(242, 241, 236, 0.68);
   opacity: 0;
   transform: translateY(6px);
   transition: all 0.4s var(--kks-ease-out);
@@ -326,10 +334,10 @@
   display: block;
   margin-bottom: 1.2rem;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(242, 241, 236, 0.4);
+  color: rgba(242, 241, 236, 0.68);
 }
 .kks-ft-col--end { display: flex; align-items: flex-end; justify-content: flex-end; }
 
@@ -377,17 +385,17 @@
 .kks-ft-time small {
   display: block;
   margin-top: 0.3rem;
-  font-size: 0.55rem;
-  letter-spacing: 0.2em;
-  color: rgba(242, 241, 236, 0.4);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: rgba(242, 241, 236, 0.68);
 }
 .kks-ft-note {
   margin: 0;
   font-family: var(--font-albert-sans), sans-serif;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 0.85rem;
   line-height: 1.5;
-  color: rgba(242, 241, 236, 0.55);
+  color: rgba(242, 241, 236, 0.68);
 }
 
 .kks-ft-top-btn {
@@ -413,10 +421,10 @@
   padding: 1.4rem 3rem 1.6rem;
   border-top: 1px solid var(--kks-line-light);
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(242, 241, 236, 0.45);
+  color: rgba(242, 241, 236, 0.68);
   background: var(--kks-ink);
   cursor: auto;
 }
@@ -435,10 +443,10 @@
   padding-top: 1.4rem;
   text-align: center;
   font-family: var(--font-space-mono), monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(242, 241, 236, 0.4);
+  color: rgba(242, 241, 236, 0.68);
   border-top: 1px solid var(--kks-line-light);
   cursor: auto;
 }

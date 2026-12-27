@@ -79,7 +79,7 @@ export default function StoryReveal() {
             <div className="kks-story-statement">
               <span className="kks-story-mono">// where code meets craft</span>
               <span className="kks-story-big">Code <em>×</em> Craft</span>
-              <span className="kks-story-mono kks-story-mono--right">clean · tested · 60fps</span>
+              <span className="kks-story-mono kks-story-mono--right">clean · tested · live</span>
             </div>
           </div>
           <div ref={lightRef} className="kks-story-light" aria-hidden="true">
