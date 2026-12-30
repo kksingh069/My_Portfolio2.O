@@ -1,6 +1,8 @@
 // Where the cable runs. It is in two parts: from the hero into the Code × Craft panel, and out of
-// that panel down to the end of "The work speaks". Every part is a list of points, for a wide
-// screen and for a phone. All places are measured from the top left of the part's first section.
+// that panel down to the footer. There a third, short cable comes from the side with a socket, and
+// the two join. Every part is a list of corners, for a wide screen and for a phone; drawCable.js
+// makes round arcs of them. All places are measured from the top left of the part's first section.
+import HERO from "../hero/cable.json";
 
 const AHEAD = 0.76; // the plug stays about this far down the screen
 const AHEAD_X = 0.62; // and this far across it, where the page moves sideways
@@ -19,10 +21,32 @@ function stack(names) {
   });
 }
 
+/** How far the page has to be for the plug to get to height `y`. Where a part comes out of an edge
+    it starts together with that edge, or there would be a cable with a piece missing. */
+const reachY = (y) => y - innerHeight * (AHEAD + 0.28 * clamp(1 - y / (innerHeight * 0.4), 0, 1));
+
+// The part of the hero's cable that comes in from below, from the bottom to its highest point.
+const RISE = HERO.wide.points.slice(0, HERO.wide.points.findIndex(([, y], i, all) => i && all[i + 1][1] > y) + 1);
+
+/** The hero's cable where the hero ends: a point a little above the edge, and the one on the edge. */
+function heroEnd(about) {
+  const s = document.querySelector(".kks-hero-stage").getBoundingClientRect();
+  const unit = s.width / 100;
+  const edge = about.section.getBoundingClientRect().top;
+  const at = (y) => {
+    const i = clamp(RISE.findIndex((p) => p[1] <= y), 1, RISE.length - 1);
+    const [a, b] = [RISE[i - 1], RISE[i]];
+    return s.left + (a[0] + ((b[0] - a[0]) * (a[1] - y)) / (a[1] - b[1])) * unit;
+  };
+  const cut = (edge - s.top) / unit;
+  return [[at(cut - 5), -5 * unit], [at(cut), 0]];
+}
+
 /** Where an element is. `left` and `right` are as wide as its words, not as their column. */
 function place(layer, name) {
   const el = layer.section.querySelector(name);
   const from = layer.box.getBoundingClientRect();
+  const down = layer.top + layer.box.offsetTop - from.top;
   const r = el.getBoundingClientRect();
   const text = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
@@ -32,7 +56,7 @@ function place(layer, name) {
     const words = range.getBoundingClientRect();
     if (words.width) [left, right] = [Math.min(left, words.left), Math.max(right, words.right)];
   }
-  return { left: left - from.left, right: right - from.left, top: r.top - from.top + layer.top, bottom: r.bottom - from.top + layer.top };
+  return { left: left - from.left, right: right - from.left, top: r.top + down, bottom: r.bottom + down };
 }
 
 /** From the hero to the panel. `lights`: at which height the cable has how much of the panel's colours. */
@@ -48,27 +72,20 @@ export function firstPart(r) {
   if (wide) {
     const lane = head.left * 0.52; // the empty margin left of the words
     const middle = (title.right + intro.left) / 2;
-    const right = Math.min(w - r * 2.4, Math.max(list.left + w * 0.86, w * 0.88));
-    const gap = (intro.bottom + list.top) / 2;
-    const over = Math.max(r * 1.3, eyebrow.top - r * 2.4);
+    const right = clamp(list.right + r * 4, w * 0.9, w - r * 2.4);
+    const [above, over, under] = [eyebrow.top * 0.56, a + (title.top - a) * 0.36, (intro.bottom + list.top) / 2];
+    const low = Math.max(list.bottom + r * 2.4, (list.bottom + b) / 2);
+    const hero = heroEnd(about);
     points = [
-      [head.left + r, over * 0.8],
-      [lane + r * 1.3, over + r * 0.9],
-      [lane, head.top + r],
-      [lane * 1.02, (head.bottom + a) / 2],
-      [lane * 1.3, a - r * 1.5],
-      [title.left + (title.right - title.left) * 0.42, a + (title.top - a) * 0.3],
-      [middle - r * 2.6, a + (title.top - a) * 0.52],
-      [middle, title.top + r],
-      [middle, title.bottom - r * 3.5],
-      [middle + r * 3.2, gap - r * 0.6],
-      [right - r * 8, gap + r * 0.2],
-      [right, list.top + r * 5],
-      [right + r * 0.4, (list.top + list.bottom) / 2],
-      [right - r * 2.2, list.bottom - r * 3],
-      [w * 0.74, b - r * 2.8],
-      [w * 0.62, b + r * 1.6],
-      [w * 0.6, door - r * 7],
+      ...hero,
+      [hero[1][0], above],
+      [lane, above],
+      [lane, over],
+      [middle, over],
+      [middle, under],
+      [right, under],
+      [right, low],
+      [w * 0.6, low],
       [w * 0.6, door - r * 3.6],
     ];
   } else {
@@ -76,19 +93,12 @@ export function firstPart(r) {
     const [left, right] = [r * 2.1, w - r * 2.1];
     const x = w * (w > 600 ? 0.64 : 0.83);
     points = [
-      [w + r * 5, eyebrow.top * 0.2],
-      [w * 0.72, eyebrow.top * 0.42],
-      [w * 0.3, eyebrow.top * 0.5],
-      [left, eyebrow.top + r * 2],
-      [left, (eyebrow.top + a) / 2],
-      [left, a - r * 12],
-      [w * 0.3, a + (title.top - a) * 0.2],
-      [w * 0.75, a + (title.top - a) * 0.4],
-      [right, title.top],
-      [right, (title.top + list.bottom) / 2],
-      [right, list.bottom - r * 2],
-      [x, b + r * 2],
-      [x, door - r * 7],
+      [w + r * 8, eyebrow.top * 0.45],
+      [left, eyebrow.top * 0.45],
+      [left, a + (title.top - a) * 0.3],
+      [right, a + (title.top - a) * 0.3],
+      [right, (list.bottom + b) / 2],
+      [x, (list.bottom + b) / 2],
       [x, door - r * 3.6],
     ];
   }
@@ -96,17 +106,34 @@ export function firstPart(r) {
     layers, points,
     lights: [[list.bottom - r * 6, 0], [door - r * 6, 1]],
     scrolled: () => -about.section.getBoundingClientRect().top,
-    reach: ([, y]) => y - innerHeight * AHEAD,
+    reach: ([, y]) => reachY(y),
   };
 }
 
-/** From the panel to the end of the numbers. */
+/** Where plug and socket meet in the footer, measured from the footer's top. `out` is the height at
+    which the socket's own cable leaves the screen. */
+function joint(footer, r) {
+  const top = footer.section.getBoundingClientRect().top;
+  const [line, eyebrow] = [".kks-ft-hl-clip", ".kks-ft-top .kks-eyebrow"].map((q) => place(footer, q));
+  const badge = footer.section.querySelector(".kks-ft-badge").getBoundingClientRect();
+  const [lineTop, lineBottom, badgeBottom] = [line.top - footer.top, line.bottom - footer.top, badge.bottom - top];
+  if (isWide()) {
+    const out = Math.max(badgeBottom + r * 2.6, (lineTop + lineBottom) / 2);
+    return { x: Math.min(Math.max(line.right + r * 7, innerWidth * 0.7), badge.left - r * 4), y: out - r * 10, out };
+  }
+  const out = (badgeBottom + lineTop) / 2;
+  return { x: (eyebrow.right + badge.left) / 2, y: out - r * 11, out };
+}
+export const GRIP = 2.8; // how long plug and socket are, in parts of the cable's radius
+
+/** From the panel to the footer. */
 export function secondPart(r) {
-  const layers = stack(["#work", "#process", ".kks-stats-section"]);
-  const [work, process, stats] = layers;
-  const [w, h, c, d] = [innerWidth, innerHeight, process.top, stats.top];
-  const end = d + stats.section.offsetHeight;
+  const layers = stack(["#work", "#process", ".kks-stats-section", ".kks-tk-section", ".kks-footer"]);
+  const [work, process, stats, tools, footer] = layers;
+  const [w, h, c, d, f] = [innerWidth, innerHeight, process.top, stats.top, footer.top];
+  const end = tools.top;
   const wide = isWide();
+  const meet = joint(footer, r);
   const track = process.box.parentElement;
   const across = wide ? track.scrollWidth - w : 0; // how far the process section moves sideways
   const steps = [...track.querySelectorAll(".kks-process-panel")].map((panel, i) => ({
@@ -120,47 +147,41 @@ export function secondPart(r) {
   let points;
   if (wide) {
     process.across = true;
-    stats.left = across; // the page has moved on by this much when the numbers come
+    for (const l of [stats, tools, footer]) l.left = across; // the page has moved on by this much when they come
     const sub = place(work, ".kks-works-sub");
     const grid = work.section.querySelector(".kks-works-grid").getBoundingClientRect();
-    const side = Math.max((grid.right + w) / 2, w - r * 2); // the empty side, right of the cards
+    const side = clamp((grid.right + w) / 2, grid.right + r * 2, w - r * 2.4); // the empty side, right of the cards
     const between = (title.right + sub.left) / 2;
+    const over = (Math.max(title.bottom, sub.bottom) + cards.top) / 2;
+    const under = (job.bottom + c) / 2;
     const turn = (idea.right + steps[0].left) / 2;
     const low = c + h * 0.88;
     const last = place(stats, ".kks-stat-item:last-child");
-    const lane = across + Math.min((last.right + w) / 2, w - r * 2);
+    const lane = across + clamp((last.right + w) / 2, w * 0.9, w - r * 2.4);
+    const gap = (speaks.bottom + count.top) / 2;
     points = [
-      [w * 0.6, -r * 4],
-      [w * 0.6, r * 2],
-      [between, title.top + r * 2],
-      [between + r, title.bottom - r * 4],
-      [(between + side) / 2, (title.bottom + cards.top) / 2 + r * 0.4],
-      [side - r * 2, cards.top + r * 3],
-      [side + r, (cards.top * 2 + cards.bottom) / 3],
-      [side - r * 1.6, (cards.bottom + job.top) / 2],
-      [side + r * 0.4, (job.top + job.bottom) / 2],
-      [side - r * 1.6, job.bottom - r * 3],
-      [w * 0.72, (job.bottom + c) / 2 + r],
-      [turn + r * 5, c + r * 1.2],
-      [turn, c + h * 0.3],
-      [turn, c + h * 0.62],
-      [turn + r * 4, low - r * 0.6],
-      ...steps.flatMap((s, i) => {
-        // Under the words, and up through the free space after them. The last time it goes down.
-        const [from, to] = [Math.max(s.text.right, s.left + r * 4), s.left + s.wide];
-        const middle = (from + to) / 2 + r;
-        const up = clamp((to - from) / (r * 11), 0, 1) * h * 0.42;
-        const under = [[s.left + s.wide * 0.22, low + r * 0.3], [from - r * 3.5, low]];
-        return i < steps.length - 1
-          ? [...under, [middle - r * 2.4, low - up * 0.62], [middle, low - up * 0.96], [middle + r * 2.6, low - up * 0.94], [middle + r * 4.6, low - up * 0.56], [to + r * 4.4, low - r * 0.5]]
-          : [...under, [Math.min(middle, across + w - r * 3), d - r * 0.5]];
+      [between, -r * 6],
+      [between, over],
+      [side, over],
+      [side, under],
+      [turn, under],
+      [turn, low],
+      // Under the words, and over the free space between two steps in a round arch
+      ...steps.slice(0, -1).flatMap((s, i) => {
+        const [from, to] = [Math.max(s.text.right, s.left + r * 4), steps[i + 1].text.left];
+        const half = clamp((to - from) / 2 - r * 1.6, r * 2.6, r * 6);
+        const middle = (from + to) / 2;
+        const top = low - h * 0.42;
+        return [[middle - half, low], [middle - half, top], [middle + half, top], [middle + half, low]];
       }),
-      [across + w * 0.86, d + (speaks.top - d) * 0.6],
-      [across + w * 0.66, (speaks.top + speaks.bottom) / 2],
-      [across + w * 0.72, (speaks.bottom + count.top) / 2],
-      [lane, count.top + r * 3],
-      [lane, count.bottom],
-      [lane, end - r * 3.6],
+      [across + w * 0.88, low],
+      [across + w * 0.88, speaks.top + r],
+      [across + w * 0.6, speaks.top + r],
+      [across + w * 0.6, gap],
+      [lane, gap],
+      [lane, (count.bottom + end) / 2],
+      [across + meet.x, (count.bottom + end) / 2],
+      [across + meet.x, f + meet.y - r * GRIP],
     ];
   } else {
     const [left, right] = [r * 2.1, w - r * 2.1];
@@ -169,43 +190,30 @@ export function secondPart(r) {
     const alone = all.length % 2 && w <= 640 && all.at(-1).getBoundingClientRect();
     const top = work.box.getBoundingClientRect().top;
     const x = w * (w > 600 ? 0.64 : 0.83);
+    const under = (job.bottom + c) / 2;
     points = [
       [x, -r * 6],
-      [x, r * 4],
-      [right, title.top],
-      [right, (title.top + cards.bottom) / 2],
+      [x, title.top * 0.6],
+      [right, title.top * 0.6],
       ...(alone ? [
-        [right, alone.top - top - r * 2],
-        [w * 0.68, alone.top - top + alone.height * 0.3],
-        [w * 0.82, alone.top - top + alone.height * 0.75],
-      ] : [[right, cards.bottom]]),
-      [right - r * 2, job.top],
-      [right - r * 0.5, (job.top + job.bottom) / 2],
-      [right, job.bottom - r * 2],
-      [w * 0.76, c - r * 4],
-      [w * 0.36, c + r * 5],
-      [side(0), c + r * 18],
-      [side(0), idea.top],
+        [right, alone.top - top + alone.height * 0.12],
+        [w * 0.72, alone.top - top + alone.height * 0.12],
+        [w * 0.72, alone.top - top + alone.height * 0.85],
+        [right, alone.top - top + alone.height * 0.85],
+      ] : []),
+      [right, under],
+      [side(0), under],
       // From one side to the other, always in the space between two steps
-      ...steps.flatMap((s, i) => {
-        const [from, to] = [side(i), side(i + 1)];
-        return [
-          ...(i ? [] : [[from, s.text.top]]),
-          [from, (s.text.top + s.text.bottom) / 2],
-          [from, s.text.bottom],
-          [w * 0.5, s.bottom],
-          [to, s.bottom + r * 14],
-        ];
-      }),
-      [right, speaks.top],
-      [w * 0.7, speaks.bottom + r * 6],
-      [w * 0.8, count.top + (count.bottom - count.top) * 0.25],
-      [w * 0.68, count.top + (count.bottom - count.top) * 0.5],
-      [w * 0.8, count.top + (count.bottom - count.top) * 0.75],
-      [w * 0.74, end - r * 12],
-      [w * 0.74, end - r * 3.6],
+      ...steps.flatMap((s, i) => [[side(i), s.bottom], [side(i + 1), s.bottom]]),
+      [right, (speaks.bottom + count.top) / 2],
+      [w * 0.74, (speaks.bottom + count.top) / 2],
+      [w * 0.74, end - r * 10],
+      [meet.x, end - r * 10],
+      [meet.x, f + meet.y - r * GRIP],
     ];
   }
+  // The very end waits a little before the socket, and then jumps in.
+  const [join, last] = [f + meet.y - r * GRIP, footer.top + footer.section.offsetHeight + across - h - 4];
   return {
     layers, points,
     // Never plain blue on dark ground: the change is right at the edge
@@ -218,9 +226,30 @@ export function secondPart(r) {
       return s - clamp(s - c, 0, across) + moved;
     },
     reach: ([x, y]) => {
-      const at = y - h * AHEAD;
+      if (y > f) {
+        const at = y > join - r * 7 ? join : y;
+        return Math.min(at - h * (AHEAD - 0.24 * ((at - f) / (join - f))) + across, last);
+      }
+      const at = reachY(y);
       if (!across || y < c) return at;
       return y < d ? Math.min(at, c) + clamp(x - w * AHEAD_X, 0, across) : at + across;
     },
+  };
+}
+
+/** The short cable with the socket: from the right edge of the footer up to where the two meet. */
+export function thirdPart(r) {
+  const layers = stack([".kks-footer"]);
+  const [footer] = layers;
+  const meet = joint(footer, r);
+  const h = innerHeight;
+  const last = footer.section.offsetHeight - h - 8;
+  return {
+    layers, meet, socket: true,
+    points: [[innerWidth + r * 9, meet.out], [meet.x, meet.out], [meet.x, meet.y + r * GRIP]],
+    lights: [[meet.y, 1], [meet.out + r, 0.45]],
+    scrolled: () => -footer.section.getBoundingClientRect().top,
+    // It is there before the plug comes
+    reach: (_, part) => Math.min(meet.out - h * (1.02 - part * 0.14), last),
   };
 }

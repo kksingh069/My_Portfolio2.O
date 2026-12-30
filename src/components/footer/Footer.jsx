@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ArrowUp, Copy, Check } from "@phosphor-icons/react";
 import Magnetic from "@/components/fx/Magnetic";
 import { SITE, SOCIALS, NAV } from "@/lib/content";
+import { CableLayer } from "@/components/cable/CableRun";
 import { openTalk } from "@/components/talk/TalkModal";
 import { scrollToTarget } from "@/lib/scrollTo";
 import Starfield from "./Starfield";
@@ -129,6 +130,9 @@ export default function Footer() {
   return (
     <footer ref={rootRef} className="kks-footer" id="contact" data-header="dark">
       <div className="kks-ft-dome" aria-hidden="true" />
+
+      <CableLayer />
+      <p className="kks-ft-status" aria-hidden="true"><span><b>&gt;</b> connected</span></p>
 
       <div ref={stageRef} className="kks-ft-clip">
         <Starfield />

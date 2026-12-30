@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TOOLKIT_A, TOOLKIT_B } from "@/lib/content";
+import { CableLayer } from "@/components/cable/CableRun";
 import "./toolkit.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -86,6 +87,7 @@ export default function ToolkitMarquee() {
 
   return (
     <section ref={sectionRef} className="kks-tk-section" data-no-fade data-header="dark" aria-label="Toolkit">
+      <CableLayer />
       <div className="kks-tk-label">
         <span className="kks-eyebrow">(05) — Toolkit</span>
         <span className="kks-tk-label-right">Scroll faster ↓</span>

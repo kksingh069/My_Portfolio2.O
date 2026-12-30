@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger, ScrollSmoother, ScrollToPlugin, Observer } from "gsap/all";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import dynamic from "next/dynamic";
 import { SITE } from "@/lib/content";
 import { CableLayer } from "@/components/cable/CableRun";
 
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin, Observer);
+gsap.registerPlugin(ScrollTrigger);
 
 const LiquidEther = dynamic(() => import("./LiquidEther"), { ssr: false });
 
@@ -27,8 +27,6 @@ export default function AboutSection() {
   const descRef    = useRef(null);
 
   useEffect(() => {
-    let obs;
-
     const ctx = gsap.context(() => {
       const path = pathRef.current;
       if (!path) return;
@@ -61,31 +59,6 @@ export default function AboutSection() {
         end: "top 15%",     // fully drawn when section top is at 15%
         scrub: 1.5,
         animation: arcAnim,
-      });
-
-      // ── Observer + ScrollTo: snap-scroll to section on first entry ──
-      let snapped = false;
-      obs = Observer.create({
-        type: "wheel,touch",
-        onDown: () => {
-          if (snapped) return;
-          const rect = sectionRef.current?.getBoundingClientRect();
-          if (!rect) return;
-          if (rect.top > 0 && rect.top < window.innerHeight * 0.6) {
-            snapped = true;
-            const smoother = ScrollSmoother.get();
-            if (smoother) {
-              smoother.scrollTo(sectionRef.current, true);
-            } else {
-              gsap.to(window, {
-                scrollTo: { y: sectionRef.current },
-                duration: 0.9,
-                ease: "power2.inOut",
-              });
-            }
-          }
-        },
-        onUp: () => { snapped = false; },
       });
 
       // ── Headline: each line rises out of its own mask ──
@@ -133,31 +106,13 @@ export default function AboutSection() {
         ease: "none",
         scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: true },
       });
-
-      // ── Full-width expansion on scroll ──
-      // Expands the inset card to a full-bleed section as it reaches the top
-      gsap.to(sectionRef.current, {
-        width: "100%",
-        borderTopLeftRadius: "0rem",
-        borderTopRightRadius: "0rem",
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 40%",
-          end: "top top",
-          scrub: true,
-        },
-      });
     }, sectionRef);
 
-    return () => {
-      ctx.revert();
-      obs?.kill();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} className="kks-about-section" id="about" data-header="light">
+    <section ref={sectionRef} className="kks-about-section" id="about" data-no-fade data-header="light">
 
       {/* Navier-Stokes fluid simulation background */}
       <LiquidEther

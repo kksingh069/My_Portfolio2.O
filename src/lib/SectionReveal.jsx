@@ -12,13 +12,10 @@ export default function SectionReveal() {
     const sections = gsap.utils.toArray("main section");
 
     const ctx = gsap.context(() => {
-      sections.forEach((el, i) => {
-
-
+      sections.forEach((el) => {
         // ── Fade-away: section fades out as its bottom leaves the viewport ──
-        // Only apply standard fade if it doesn't have the custom parallax exit
         // Sections marked data-no-fade (pinned / full-bleed bands) keep full opacity
-        if (!el.hasAttribute("data-parallax-exit") && !el.hasAttribute("data-no-fade")) {
+        if (!el.hasAttribute("data-no-fade")) {
           gsap.to(el, {
             autoAlpha: 0,
             ease: "power1.in",
@@ -30,20 +27,6 @@ export default function SectionReveal() {
             },
           });
         }
-      });
-
-      // ── Reusable Overlapping Parallax Exit Transition ──
-      // Any section with data-parallax-exit="true" will pin in place while the next section 
-      // scrolls over it. No fading or scaling, just a clean overlap.
-      const parallaxExits = gsap.utils.toArray("[data-parallax-exit='true']");
-      parallaxExits.forEach((el) => {
-        ScrollTrigger.create({
-          trigger: el,
-          start: "top top",     // Pin exactly when it hits the top of the viewport
-          end: "bottom top",    // Unpin after scrolling the height of the section
-          pin: true,
-          pinSpacing: false,    // Allows the NEXT section to naturally scroll over this one!
-        });
       });
     });
 

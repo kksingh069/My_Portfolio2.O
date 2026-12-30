@@ -121,15 +121,17 @@ export const PROJECTS = [
     tags: ["Next.js", "Express", "PostgreSQL"],
     cover: "pulse",
     image: "",
-    role: "Full-stack: interface, API, database, SDK",
+    role: "Full-stack: interface, API, database, SDKs",
     duration: "Built in phases, Dec 2026",
     idea: "When an AI app fails, it rarely says so. Tracewise does.",
     summary:
-      "Tracewise records every AI call an app makes: the prompt, the answer, the time, the cost, and every silent switch from one model to another.",
+      "Tracewise records every AI call an app makes: the prompt, the answer, the time, the cost, and every silent switch from one model to another. When something breaks, its Investigator says what happened and why.",
     highlights: [
-      "A small SDK that hides emails and keys before anything is sent",
+      "An Investigator that reports what broke, since when, and whether it was the AI company, the prompt or the traffic. It uses plain rules, not AI",
+      "Better prompts, proven: the old and the new one both run on the real failed calls, and only a winner can be approved",
       "Alerts and budgets that warn before the bill does",
       "A Prompt Lab that finds the cheapest good answer",
+      "SDKs for JavaScript and Python that hide emails and keys before anything is sent",
     ],
     hard:
       "A server on Vercel can freeze the moment it replies, before its trace is sent. So the app sends the trace after the reply, and the user never waits for it.",

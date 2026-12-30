@@ -151,7 +151,7 @@ export default function HeroSection() {
   const go = (e) => { e.preventDefault(); scrollToTarget("#work"); };
 
   return (
-    <section ref={root} className="kks-hero" data-shape={shape} data-parallax-exit="true" data-header="light">
+    <section ref={root} className="kks-hero" data-shape={shape} data-no-fade data-header="light">
       <div className="kks-hero-stage" style={{ "--h": CABLE[shape].height }}>
         <Cable side="back" shape={shape} drawn={drawn} />
 

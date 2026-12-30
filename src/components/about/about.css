@@ -4,11 +4,7 @@
 
 .kks-about-section {
   position: relative;
-  width: 96%;           /* Gap on left and right — expands to full on scroll */
-  margin: 0 auto;
-  border-top-left-radius: 2rem;
-  border-top-right-radius: 2rem;
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.06);
+  width: 100%;
   min-height: 100vh;
   background: var(--kks-paper);
   color: var(--kks-ink);
@@ -48,12 +44,8 @@
 .kks-about-content {
   position: relative;
   z-index: 2;
-  /* As wide as the window from the start: if the words wrapped again while the section grows,
-     the page would change its height and the pinned sections below would stop at the wrong place */
-  flex: none;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  padding: 9rem 4rem 7rem clamp(4rem, 14vw, 13rem);
+  width: 100%;
+  padding: 12rem 4rem 7rem clamp(4rem, 14vw, 13rem);
   pointer-events: none; /* let fluid sim get mouse, text stays readable */
 }
 
